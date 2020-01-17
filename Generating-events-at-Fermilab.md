@@ -12,7 +12,7 @@ DD/MM/YY HH:MM:SS  DD/MM/YY HH:MM:SS     krbtgt/FNAL.GOV@FNAL.GOV
 ```
 Note that you can destroy your Kerberos keyring before the expiration time by running `kdestroy`.
 
-To log into a dunegpvm machine (07 is an arbitrary machine number):
+To log into a dunegpvm machine (07 is an arbitrary machine number, but note lowercase `fnal.gov` here):
 ```
 ssh -XY yourusername@dunegpvm07.fnal.gov
 ```
