@@ -88,7 +88,7 @@ To start generating events, run:
 ```
 lar -c prodgenie_nu_dune10kt.fcl -n 10
 ```
-Once complete, you should have an output root file that you can `scp` to your Warwick machine for further processing.
-scp the output .root file to your Warwick machine
-
-
+Once complete, you should have an output root file that you can `scp` to your Warwick machine for further processing. If you want to avoid typing passwords, you can execute the `scp` from Warwick (assuming your using a session in which you've run `kinit`):
+```
+scp yourusername@dunegpvm07.fnal.gov:/dune/app/users/yourusername/yourpath/myrootfile.root .
+```
