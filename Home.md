@@ -6,4 +6,4 @@ These pages are here to provide useful information on a variety of topics releva
 [Maria's event generation guide](https://github.com/imawby/Warwick-Group/blob/master/GenerateEventsOnFermilabMachines.rtf)
 
 ## Miscellaneous bash stuff
-[Enhanced bash history search](bash)
+[Enhanced bash history search](bash_history)
