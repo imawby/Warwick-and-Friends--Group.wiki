@@ -61,6 +61,7 @@ echo "Have you setup dune before running this?."
 echo "Searching for "$1"..."
 find $DUNETPC_DIR -name $1
 find $LARSIM_DIR -name $1
+find $LARDATA_DIR -name $1
 ```
 Execute this script as:
 ```
