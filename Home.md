@@ -3,13 +3,9 @@
 These pages are here to provide useful information on a variety of topics relevant to Pandora development.
 
 ## dunetpc
-### Quick setup of dunetpc
-[Instructions for setting up dunetpc with a single command](https://github.com/imawby/Warwick-Group/wiki/Setting-up-dunetpc-in-one-line)
+[Quick setup of dunetpc](https://github.com/imawby/Warwick-Group/wiki/Setting-up-dunetpc-in-one-line) Instructions for setting up dunetpc with a single command
 ## Fermilab
-### Event generation @ Fermilab
-[How to generate events at Fermilab](https://github.com/imawby/Warwick-Group/wiki/Generating-events-at-Fermilab)
-### dunegpvm system specs
-[OS and hardware details for dunegpvm systems (incomplete)](https://github.com/imawby/Warwick-Group/wiki/Fermilab-machine-specs)
+[Event generation @ Fermilab](https://github.com/imawby/Warwick-Group/wiki/Generating-events-at-Fermilab) How to generate events at Fermilab
+[dunegpvm system specs](https://github.com/imawby/Warwick-Group/wiki/Fermilab-machine-specs) OS and hardware details for dunegpvm systems (incomplete)
 ## bash
-### Enhanced history search
-[Focused navigation through command history](bash_history)
+[Enhanced history search](bash_history) Focused navigation through command history
