@@ -2,8 +2,11 @@
 
 These pages are here to provide useful information on a variety of topics relevant to Pandora development.
 
-## Event generation @ Fermilab
+## Fermilab
+### Event generation @ Fermilab
 [Maria's event generation guide](https://github.com/imawby/Warwick-Group/wiki/Generating-events-at-Fermilab)
-
-## Miscellaneous bash stuff
-[Enhanced bash history search](bash_history)
+### dunegpvm system specs
+[OS and hardware details for dunegpvm systems (incomplete)](https://github.com/imawby/Warwick-Group/wiki/Fermilab-machine-specs)
+## bash
+### Enhanced history search
+[Focused navigation through command history](bash_history)
