@@ -1,3 +1,30 @@
+# The Fermilab GPVMs
+Fermilab has 15 GPVMs (General Purpose Virtual Machines) for users to do their work on. There are also 2 build machines to be used for building code on.
+
+To connect to these machines simply ssh like: 
+```bash
+ssh -KY <user>@dunegpvmXX.fnal.gov
+``` 
+or 
+```bash
+ssh -KY <user>@dunebuildXX.fnal.gov
+```
+and replace `<user>` with your Fermilab username, and `XX` with the machine number. The `-K` forwards your kerberos ticket with your session. The `-Y` is for X-11 forwarding.
+
+You can copy this bash function into your `~/.bashrc` 
+```bash
+function fnal() { ssh -KY <user>@dunegpvm$@.fnal.gov; }
+```
+and then use it like
+```bash
+~ $ fnal 12
+```
+to ssh to any of the GPVMs without typing out the whole ssh command every time.
+
+
+## GPVMs
+**NOTE:** **DO _NOT_** build code on these machines. Doing so slows down the machine for everyone else using it. For building code purposes please use one of the two build machines (located near the bottom of this page).
+
 `dunegpvm01` (as of 21/01/2020):
 ```
 OS: SLF 6.7 (Ramsey)
@@ -133,7 +160,8 @@ Virtual: rhev
 Load avg: 1.11 1.04 1.03
 ```
 
-# Build servers
+## Build machines
+**NOTE:** These machines are for building code only. Do not run interactive jobs on these machines.
 
 `dunebuild01` (as of 22/01/2020):
 ```
