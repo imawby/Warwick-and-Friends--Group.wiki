@@ -39,14 +39,32 @@ alongside many other data files.
 
 The samweb output may also contain locations outside of Fermilab, which will have their directories prefixed with things like `castor:` `cern-eos:`. These aren't accessible from Fermilab, so can be ignored.
 
+### XRootD
 You can also do this using [xrootd](https://xrootd.slac.stanford.edu). To use xrootd you'll need to setup your security credentials using
 ```
 setup_fnal_security
 ```
-if you've setup your dunetpc work area. This script just does `kx509` and sets up your voms-proxy all in one.
+if you've setup your dunetpc work area. This script just does 
+```bash
+kx509
+export EXPERIMENT=dune
+export ROLE=Analysis
+voms-proxy-init -rfc -noregen -voms dune:/dune/Role=$ROLE -valid 24:00
+```
 
-Once you've done that, you can access the xrootd url for files that are stored on dcache
-
+Once you've done that, you can access the xrootd url for files that are stored on dcache, which can provide faster access. To find the xrootd url, simply type in the samweb command
+```
+samweb get-file-access-url <filename>.root --schema=root
+```
+So for the example file used above, you get an output
+```
+root://fndca1.fnal.gov:1094/pnfs/fnal.gov/usr/dune/tape_backed/dunepro/physics/full-reconstructed/2019/mc/out1/PDSPProd2/22/65/48/51/PDSPProd2_protoDUNE_sp_reco_35ms_sce_datadriven_23964456_0_62ead15c-1418-4f45-b0ed-006f8e19b6b9.root
+```
+You can also localise your samweb command to Fermilab (and so it won't print out locations at CERN for example) using 
+```
+samweb get-file-access-url <filename>.root --schema=root --location=enstore
+```
+where `enstore` is Fermilab.
 
 ## SAMWeb Definitions
 A samweb definiti
