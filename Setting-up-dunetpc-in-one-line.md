@@ -81,7 +81,7 @@ The function for this is basically identical to the one above, except it doesn't
 
 The reason why I have two functions is simply because I find it faster to type `dune 8 36` rather than having another argument and making the command `dune 0 8 36` - where the `0` might tell the function to not create the work area and to only set it up. 
 
-If you would prefer having one function and for creating and subsequently setting areas up, then feel free to through in an `if` statement!
+If you would prefer having one function and for creating and subsequently setting areas up, then feel free to throw in an `if` statement!
 
 ```bash
 function dune()  {
