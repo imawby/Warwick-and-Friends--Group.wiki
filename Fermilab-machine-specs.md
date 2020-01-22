@@ -23,7 +23,7 @@ to ssh to any of the GPVMs without typing out the whole ssh command every time.
 
 
 ## GPVMs
-**NOTE:** **DO _NOT_** build code on these machines. Doing so slows down the machine for everyone else using it. For building code purposes please use one of the two build machines (located near the bottom of this page).
+**NOTE:** **DO _NOT_** build code on these machines. Doing so slows down the machine for everyone else using it. For building code purposes please use one of the two build machines (located near the bottom of this page). The build machines both have 16 cores, so can build your code faster anyway!
 
 `dunegpvm01` (as of 21/01/2020):
 ```
