@@ -17,7 +17,7 @@ which I'll briefly detail below.
 
 ## Finding Files With SAMWeb
 SAMWeb's most basic functionality is finding files for the user using the command 
-```
+```bash
 $ samweb locate-file <filename>.root
 ```
 and samweb will print out all the locations this file might be held. 
@@ -53,7 +53,7 @@ voms-proxy-init -rfc -noregen -voms dune:/dune/Role=$ROLE -valid 24:00
 ```
 
 Once you've done that, you can access the xrootd url for files that are stored on dcache, which can provide faster access. To find the xrootd url, simply type in the samweb command
-```
+```bash
 samweb get-file-access-url <filename>.root --schema=root
 ```
 So for the example file used above, you get an output
@@ -61,10 +61,82 @@ So for the example file used above, you get an output
 root://fndca1.fnal.gov:1094/pnfs/fnal.gov/usr/dune/tape_backed/dunepro/physics/full-reconstructed/2019/mc/out1/PDSPProd2/22/65/48/51/PDSPProd2_protoDUNE_sp_reco_35ms_sce_datadriven_23964456_0_62ead15c-1418-4f45-b0ed-006f8e19b6b9.root
 ```
 You can also localise your samweb command to Fermilab (and so it won't print out locations at CERN for example) using 
-```
+```bash
 samweb get-file-access-url <filename>.root --schema=root --location=enstore
 ```
 where `enstore` is Fermilab.
+
+### Metadata
+You can also get the metadata for a file with SAMWeb using 
+```bash
+samweb get-metadata <filename>.root
+```
+Using the example file from before, we get an output of
+```
+                File Name: PDSPProd2_protoDUNE_sp_reco_35ms_sce_off_23514739_0_2a1dc978-5e17-49fe-8863-1121f8da54bd.root
+                  File Id: 35433522
+              Create Date: 2019-09-06T15:43:06+00:00
+                     User: dunepro
+              Update Date: 2019-09-06T16:14:46+00:00
+              Update User: dunepro
+                File Size: 1935457041
+                 Checksum: enstore:103562874
+                           adler32:840a3e7b
+           Content Status: good
+                File Type: mc
+              File Format: artroot
+                    Group: dune
+                Data Tier: full-reconstructed
+              Application: art reco v08_27_01
+              Event Count: 10
+              First Event: 991
+               Last Event: 1000
+               Start Time: 2019-09-06T14:47:45+00:00
+                 End Time: 2019-09-06T15:42:47+00:00
+              Data Stream: out1
+      art.file_format_era: ART_2011a
+  art.file_format_version: 13.0
+          art.first_event: 991.0
+           art.last_event: 1000.0
+         art.process_name: Reco
+             art.run_type: physics
+            beam.momentum: 1.0
+            beam.polarity: 1
+            DUNE.campaign: PDSPProd2
+   DUNE.production_status: final
+      DUNE_MC.beam_energy: 1.0
+    DUNE_MC.detector_type: protoDUNE SP
+DUNE_MC.electron_lifetime: 3ms
+      DUNE_MC.liquid_flow: no
+     DUNE_MC.space_charge: yes
+     DUNE_MC.with_cosmics: 1
+           MC.liquid_flow: no
+          MC.space_charge: yes
+          MC.with_cosmics: 1
+                     Runs: 23387439.0001 (physics)
+                  Parents: PDSPProd2_protoDUNE_sp_detsim_p1GeV_35ms_sce_datadriven_23387439_99_76185e5f-e162-41b8-96d1-d7ac9d514e2c.root
+```
+The important lines of information in this output, at least for the end analyser, are most likely to be
+```
+                File Type: mc
+                Data Tier: full-reconstructed
+              Application: art reco v08_27_01
+              Event Count: 10
+              First Event: 991
+               Last Event: 1000
+            DUNE.campaign: PDSPProd2
+      DUNE_MC.beam_energy: 1.0
+    DUNE_MC.detector_type: protoDUNE SP
+DUNE_MC.electron_lifetime: 3ms
+     DUNE_MC.space_charge: yes
+                     Runs: 23387439.0001 (physics)
+```
+This tells me there are 10 events in this file from run 23387439, SCE is turned on, the events are in ProtoDUNE-SP, the beam momentum, it's fully reconstructed, and which MCC campaign it is from. Knowing the first and last event in the file is also handy if you want to find specific events to single out.
+
+### Finding Lists of Files
+Being able to get the location and metadata for a file is all very handy, unless of course you don't have a file. So to get files, we can ask SAMWeb to list files that fit a set of criteria using the `list-files` command.
+
+The `list-files` command will take a string of data conditions, and then return you a list of files that fulfil all of the conditions. So for example, let's find 
 
 ## SAMWeb Definitions
 A samweb definiti
