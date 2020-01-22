@@ -163,6 +163,8 @@ Load avg: 1.11 1.04 1.03
 ## Build machines
 **NOTE:** These machines are for building code only. Do not run interactive jobs on these machines.
 
+These machines have 16 cores, so feel free to use `-j 16` when building to speed it all up!
+
 `dunebuild01` (as of 22/01/2020):
 ```
 OS: SLF 7.7 (Nitrogen)
