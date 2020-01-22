@@ -136,10 +136,24 @@ This tells me there are 10 events in this file from run 23387439, SCE is turned 
 ### Finding Lists of Files
 Being able to get the location and metadata for a file is all very handy, unless of course you don't have a file. So to get files, we can ask SAMWeb to list files that fit a set of criteria using the `list-files` command.
 
-The `list-files` command will take a string of data conditions, and then return you a list of files that fulfil all of the conditions. So for example, let's find 
+The `list-files` command will take a string of data conditions, and then return you a list of files that fulfil all of the conditions. So for example, let's find - I'll come back to this at some point. If I haven't, give me a nudge.
 
 ## SAMWeb Definitions
-A samweb definiti
+A SAMWeb definition is simply assigning a name to a group of 1 or more files that you might want grouped together. If you run the command
+```
+samweb list-definitions
+```
+you'll be given back a list of the current 37,127 SAMWeb definitions available (as of 22/01/2020). You can also filter this command by group
+```
+samweb list-definitions --group=dune
+```
+to see the 28,947 SAMWeb definitions made by people on DUNE. Or you could also filter by user like
+```
+samweb list-definitions --user=jpillow
+```
+to see the 1,613 SAMWeb definitions I have - although realistically I only have 677, I have no idea what the SAMWeb definitions starting with `snapshot` are, they just seem to appear every now and then.
+
+
 
 ***
 
