@@ -1,5 +1,5 @@
 # What is SAMWeb?
-SAMWeb is your friendly Fermilab file/dataset curator at Fermilab. SAMWeb can be used to find the location of specific files, list all the files in a samweb definition, and also create samweb definitions for you. 
+SAMWeb is your friendly Fermilab file/dataset curator. SAMWeb can be used to find the location of specific files, list all the files in a samweb definition, and also create samweb definitions for you. 
 
 Once you've set-up your working environment on a GPVM, type in `samweb` to get a long list of all the possible things SAMWeb is able to do. If that doesn't work try typing `setup sam_web_client` and then try `samweb` again.
 
@@ -42,7 +42,7 @@ The samweb output may also contain locations outside of Fermilab, which will hav
 ### XRootD
 You can also do this using [xrootd](https://xrootd.slac.stanford.edu). To use xrootd you'll need to setup your security credentials using
 ```
-setup_fnal_security
+$ setup_fnal_security
 ```
 if you've setup your dunetpc work area. This script just does 
 ```bash
@@ -54,7 +54,7 @@ voms-proxy-init -rfc -noregen -voms dune:/dune/Role=$ROLE -valid 24:00
 
 Once you've done that, you can access the xrootd url for files that are stored on dcache, which can provide faster access. To find the xrootd url, simply type in the samweb command
 ```bash
-samweb get-file-access-url <filename>.root --schema=root
+$ samweb get-file-access-url <filename>.root --schema=root
 ```
 So for the example file used above, you get an output
 ```
@@ -62,14 +62,14 @@ root://fndca1.fnal.gov:1094/pnfs/fnal.gov/usr/dune/tape_backed/dunepro/physics/f
 ```
 You can also localise your samweb command to Fermilab (and so it won't print out locations at CERN for example) using 
 ```bash
-samweb get-file-access-url <filename>.root --schema=root --location=enstore
+$ samweb get-file-access-url <filename>.root --schema=root --location=enstore
 ```
 where `enstore` is Fermilab.
 
 ### Metadata
 You can also get the metadata for a file with SAMWeb using 
 ```bash
-samweb get-metadata <filename>.root
+$ samweb get-metadata <filename>.root
 ```
 Using the example file from before, we get an output of
 ```
@@ -141,18 +141,58 @@ The `list-files` command will take a string of data conditions, and then return 
 ## SAMWeb Definitions
 A SAMWeb definition is simply assigning a name to a group of 1 or more files that you might want grouped together. If you run the command
 ```
-samweb list-definitions
+$ samweb list-definitions
 ```
 you'll be given back a list of the current 37,127 SAMWeb definitions available (as of 22/01/2020). You can also filter this command by group
 ```
-samweb list-definitions --group=dune
+$ samweb list-definitions --group=dune
 ```
 to see the 28,947 SAMWeb definitions made by people on DUNE. Or you could also filter by user like
 ```
-samweb list-definitions --user=jpillow
+$ samweb list-definitions --user=jpillow
 ```
-to see the 1,613 SAMWeb definitions I have - although realistically I only have 677, I have no idea what the SAMWeb definitions starting with `snapshot` are, they just seem to appear every now and then.
+to see the 1,613 SAMWeb definitions I have.
 
+Now that we can see definitions, let's take a look at what files it has grouped together. We'll take one of my SAMWeb definitions - `jpillow_mcc11_prod2_1GeV_sce_setTest`. A short note here, you'll notice that my definitions begin with my Fermilab username, this is general practice to follow when creating SAMWeb definitions. 
+
+So lets list the files in this definition
+```
+$ samweb list-definition-files jpillow_mcc11_prod2_1GeV_sce_setTest
+```
+which returns the output
+```
+PDSPProd2_protoDUNE_sp_reco_35ms_sce_off_23477359_0_bb42a602-24f4-474f-ab96-e56553195869.root
+PDSPProd2_protoDUNE_sp_reco_35ms_sce_off_23503890_0_36071db6-c065-4999-8ab1-69567053169d.root
+PDSPProd2_protoDUNE_sp_reco_35ms_sce_off_23504740_0_adea721d-9d31-4784-b895-1a8c2f0160e9.root
+PDSPProd2_protoDUNE_sp_reco_35ms_sce_datadriven_23964456_0_62ead15c-1418-4f45-b0ed-006f8e19b6b9.root
+PDSPProd2_protoDUNE_sp_reco_35ms_sce_datadriven_23966119_0_00b6d003-1619-4ee8-b553-3b17322da1ca.root
+```
+So we can see that this SAMWeb definition contains 5 files, and which ones they are. 
+
+Now to create your own definition all you just need to pass a new SAMWeb definition name along with the argument `file_name` followed by a comma separated list of files you want to be in the SAMWeb definition, like so
+```bash
+$ samweb create-definition <user>_definition_name "file_name file1.root, file2.root, ....., fileN.root"
+```
+Note that `file_name` and the list of files must be contained in single or double quotes.
+
+You can also get a short summary of a SAMWeb definition by using the `--summary` argument like
+```
+$ samweb list-definition-files PDSPProd2_MC_1GeV_reco_sce_datadriven --summary
+```
+which should return 
+```
+File count:	9569
+Total size:	19332579342772
+Event count:	95690
+```
+which is handy for getting the file and event count in your SAMWeb definition quickly.
+
+For lists of the collaboration SAMWeb definition names you can see [here](https://dune-data.fnal.gov) and [here](https://wiki.dunescience.org/wiki/ProtoDUNE-SP)
+
+Finally, if you decide you no longer want a definition you made around, simply do
+```
+$ samweb delete-definition definition_name
+```
 
 
 ***
