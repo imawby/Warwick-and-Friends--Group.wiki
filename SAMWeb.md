@@ -136,10 +136,27 @@ This tells me there are 10 events in this file from run 23387439, SCE is turned 
 ### Finding Lists of Files
 Being able to get the location and metadata for a file is all very handy, unless of course you don't have a file. So to get files, we can ask SAMWeb to list files that fit a set of criteria using the `list-files` command.
 
-The `list-files` command will take a string of data conditions, and then return you a list of files that fulfil all of the conditions. So for example, let's find - I'll come back to this at some point. If I haven't, give me a nudge.
+The `list-files` command will take a string of data conditions, and then return you a list of files that fulfil all of the conditions. Some handy conditions are
+```
+file_type  detector, mc 
+run_type   protodune-sp, protodune-dp
+data_tier  raw, full-reconstructed, detector-simulated
+data_stream  physics, cosmics, commissioning, calibration, test
+beam.momentum: X.X
+DUNE.campaign  MCC11, MCC10, PDSPProd2
+version        v07_08_00_03, v07_08_00_04, v08_03_00
+```
+
+So for example you could do a search for all the PDSPProd2 files at 2GeV and fully reconstructed with
+```
+$ samweb list-files "file_type mc and data_tier full-reconstructed and DUNE.campaign PDSPProd2 and beam.momentum 2.0 and DUNE_MC.space_charge yes"
+```
+And we get back a long list of filenames which belong to these conditions.
 
 ## SAMWeb Definitions
-A SAMWeb definition is simply assigning a name to a group of 1 or more files that you might want grouped together. If you run the command
+A SAMWeb definition is simply assigning a name to a group of 1 or more files that you might want grouped together. You then use SAMWeb definitions to submit multiple files to the grid to be run on.
+
+If you run the command
 ```
 $ samweb list-definitions
 ```
