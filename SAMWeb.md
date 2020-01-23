@@ -138,13 +138,13 @@ Being able to get the location and metadata for a file is all very handy, unless
 
 The `list-files` command will take a string of data conditions, and then return you a list of files that fulfil all of the conditions. Some handy conditions are
 ```
-file_type  detector, mc 
-run_type   protodune-sp, protodune-dp
-data_tier  raw, full-reconstructed, detector-simulated
-data_stream  physics, cosmics, commissioning, calibration, test
+    file_type: detector, mc 
+     run_type: protodune-sp, protodune-dp
+    data_tier: raw, full-reconstructed, detector-simulated
+  data_stream: physics, cosmics, commissioning, calibration, test
 beam.momentum: X.X
-DUNE.campaign  MCC11, MCC10, PDSPProd2
-version        v07_08_00_03, v07_08_00_04, v08_03_00
+DUNE.campaign: MCC11, MCC10, PDSPProd2
+      version: v07_08_00_03, v07_08_00_04, v08_03_00
 ```
 
 So for example you could do a search for all the PDSPProd2 files at 2GeV and fully reconstructed with
