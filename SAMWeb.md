@@ -40,7 +40,7 @@ alongside many other data files.
 The samweb output may also contain locations outside of Fermilab, which will have their directories prefixed with things like `castor:` `cern-eos:`. These aren't accessible from Fermilab, so can be ignored.
 
 ### XRootD
-You can also do this using [xrootd](https://xrootd.slac.stanford.edu). To use xrootd you'll need to setup your security credentials using
+You can also do this using xrootd. To use xrootd you'll need to setup your security credentials using
 ```
 $ setup_fnal_security
 ```
