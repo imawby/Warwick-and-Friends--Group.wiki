@@ -63,7 +63,7 @@ The final option, which should work on the SCRTP is rather more involved, but if
 
    `USE_NNPACK=0`
 
-   Now you need to ensure your Python environment has a number fo required modules installed. When you checked out PyTorch it should have created a `pytorch` folder which covers most of the requirements for LibTorch, except the MKL BLAS library, which it assumed would be provided by Conda:
+   Now you need to ensure your Python environment has a number of required modules installed. When you checked out PyTorch it should have created a `pytorch` folder which covers most of the requirements for LibTorch, except the MKL BLAS library, which it assumed would be provided by Conda:
 
    `pip install -r pytorch/requirements.txt`
 
@@ -72,6 +72,8 @@ The final option, which should work on the SCRTP is rather more involved, but if
    `pip install mkl-include`
 
    Now we're ready to build LibTorch (this will take a while):
+
+   `cd pytorch`
 
    `python ../tools/build_libtorch.py`
 
