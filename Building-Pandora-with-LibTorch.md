@@ -32,6 +32,71 @@ In each new session in which you want to use (or update) your Python environment
 At this point you can confirm that your new installation is the version of Python that will run:
 
 `which python`
+
 `which pip`
 
 Hopefully this will point to something in `$PYENV/torchenv`. Note that scripts like `dune_setup.sh` will override your environment, so if you do run this setup, be sure to reactivate your Python environment afterwards, if you want to use it (typically the CVMFS version is fine, you only need this Python version for the LibTorch build process).
+
+3. The actual LibTorch build
+
+Now you'll want to choose a location for your LibTorch install. Probably inside your project directory again. You will need `cmake 3.5+` for this, if you get it via the usual CVMFS setup, you'll need to reactivate your Python environment, as noted above.
+
+Get the PyTorch source code, checkout the relevant version (v1.4.0 is the latest at the time of writing) and then update all the submodules (this is an important step that will need to follow any checkout).
+
+`git clone https://github.com/pytorch/pytorch.git --recursive`
+
+`cd pytorch`
+
+`git checkout v1.4.0`
+
+`git submodule update --init --recursive`
+
+Next you need to set a number of environment variables. Note that CUDA and NNPACK are set to zero, because, at the moment, we want a CPU-only build (this may change in the future, in which case, just set them to 1):
+
+`USE_OPENCV=1`
+
+`BUILD_TORCH=ON`
+
+`CMAKE_PREFIX_PATH="$PYENV/torchenv/bin/"`
+
+`USE_CUDA=0`
+
+`USE_NNPACK=0`
+
+Now you need to ensure your Python environment has a number fo required modules installed. When you checked out PyTorch it should have created a `pytorch` folder which covers most of the requirements for LibTorch, except the MKL BLAS library, which it assumed would be provided by Conda:
+
+`pip install -r pytorch/requirements.txt`
+
+`pip install mkl`
+
+`pip install mkl-include`
+
+Now we're ready to build LibTorch (this will take a while):
+
+`python ../tools/build_libtorch.py`
+
+Hopefully, this worked and you now have LibTorch built on the SCRTP!
+
+Now we need to update the dependencies section of the `LArContent` `CMakeLists.txt`. You should add
+
+`if(TORCHLIB)`
+
+`find_package(Torch REQUIRED)`
+
+`   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${TORCH_CXX_FLAGS}")`
+
+`   include_directories(${TORCH_INCLUDE_DIRECTORIES})`
+
+`   link_libraries(${TORCH_LIBRARIES})`
+
+`endif()`
+
+Next, when building `LArContent` you'll need to update your call to `cmake` to include the command line argument (this version assumes that you checked out PyTorch into your project directory, defined in `$MY_TEST_AREA`):
+
+` -DCMAKE_PREFIX_PATH="${MY_TEST_AREA}/pytorch/torch/share/cmake"`
+
+and you'll also want to add an extra command line option to the `cmake` call to tell it you want to link against LibTorch:
+
+` -DTORCHLIB`
+
+That should be everything to get Pandora built with LibTorch support.
