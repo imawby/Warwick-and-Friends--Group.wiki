@@ -2,6 +2,8 @@
 
 These pages are here to provide useful information on a variety of topics relevant to Pandora development.
 
+## Pandora
+[Building Pandora with TorchLib support](https://github.com/imawby/Warwick-Group/wiki/Setting-up-dunetpc-in-one-line) Instructions for building Pandora with TorchLib.
 ## dunetpc
 [Quick setup of dunetpc](https://github.com/imawby/Warwick-Group/wiki/Setting-up-dunetpc-in-one-line) Instructions for setting up dunetpc with a single command.
 ## Fermilab
