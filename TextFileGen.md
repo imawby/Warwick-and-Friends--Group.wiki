@@ -1,4 +1,4 @@
-Thanks to Isobel for documenting the use of TextFileGen.
+Thanks to Isobel for documenting the use of TextFileGen and producing the Python script to generate suitably formatted files (all references to 'I' mean Isobel!).
 
 This event construction allows you to have complete control over event generation, including being able to set 
 linked parameters (such as opening angle).
