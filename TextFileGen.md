@@ -26,13 +26,20 @@ I have created a python script to create this kind of HEP event file for events 
 
 1. Create the HEP file and save it under the filename 'MCParticleData.txt'.
 2. Setup larsoft
-3. To create the initial particles, run the command ([prodtext_dunefd_1x2x6.fcl](https://github.com/imawby/Warwick-Group/blob/master/prodtext_dunefd_1x2x6.fcl)) 
+3. To create the initial particles, run the command ([prodtext_dunefd_1x2x6.fcl](https://github.com/imawby/Warwick-Group/blob/master/prodtext_dunefd_1x2x6.fcl))
+
 `lar -c prodtext_dunefd_1x2x6.fcl -n 'NUMBER OF EVENTS IN HEP FILE'`
+
 4. To propagate the particles through the detector volume, run the command
+
 `lar -c standard_g4_dune10kt_1x2x6.fcl textfile_gen.root -n 'NUMBER OF EVENTS IN HEP FILE'`
+
 5. To simulate the detector response, run the command 
+
 `lar -c standard_detsim_dune10kt_1x2x6.fcl textfile_gen_g4.root -n 'NUMBER OF EVENTS IN HEP FILE'`
+
 6. To reconstruct the event, run the command
+
 `lar -c standard_detsim_dune10kt_1x2x6.fcl textfile_gen_g4.root -n 'NUMBER OF EVENTS IN HEP FILE'`
 
 Notes:
