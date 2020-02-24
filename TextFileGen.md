@@ -26,17 +26,17 @@ I have created a python script to create this kind of HEP event file for events 
 
 1. Create the HEP file and save it under the filename 'MCParticleData.txt'.
 2. Setup larsoft
-3. To create the initial particles, run the command (fcl file described below) 
-lar -c prodtext_dunefd_1x2x6.fcl -n 'NUMBER OF EVENTS IN HEP FILE'
+3. To create the initial particles, run the command ([prodtext_dunefd_1x2x6.fcl](https://github.com/imawby/Warwick-Group/blob/master/prodtext_dunefd_1x2x6.fcl)) 
+`lar -c prodtext_dunefd_1x2x6.fcl -n 'NUMBER OF EVENTS IN HEP FILE'`
 4. To propagate the particles through the detector volume, run the command
-lar -c standard_g4_dune10kt_1x2x6.fcl textfile_gen.root -n 'NUMBER OF EVENTS IN HEP FILE'
+`lar -c standard_g4_dune10kt_1x2x6.fcl textfile_gen.root -n 'NUMBER OF EVENTS IN HEP FILE'`
 5. To simulate the detector response, run the command 
-lar -c standard_detsim_dune10kt_1x2x6.fcl textfile_gen_g4.root -n 'NUMBER OF EVENTS IN HEP FILE'
+`lar -c standard_detsim_dune10kt_1x2x6.fcl textfile_gen_g4.root -n 'NUMBER OF EVENTS IN HEP FILE'`
 6. To reconstruct the event, run the command
-lar -c standard_detsim_dune10kt_1x2x6.fcl textfile_gen_g4.root -n 'NUMBER OF EVENTS IN HEP FILE'
+`lar -c standard_detsim_dune10kt_1x2x6.fcl textfile_gen_g4.root -n 'NUMBER OF EVENTS IN HEP FILE'`
 
 Notes:
-* The file 'prodtext_dunefd_1x2x6.fcl' is found at the end of the bottom of this file
+* The file 'prodtext_dunefd_1x2x6.fcl' can be found [here](https://github.com/imawby/Warwick-Group/blob/master/prodtext_dunefd_1x2x6.fcl)
 * Can call the HEP file something else, but you need to match it with line 8 of 'prodtext_dunefd_1x2x6.fcl'. 
 * I think I ran into issues when I didn't include -n 'NUMBER OF EVENTS IN HEP FILE'
 * Sometimes there is an error 'no sim channel found' which occurs at stage 6 
@@ -45,8 +45,4 @@ but all events will be reconstructed up to the event that went wrong)
 
 Good luck!
 
-More information found at https://nusoft.fnal.gov/larsoft/doxsvn/html/classevgen_1_1TextFileGen.html
-
-////////////////////////////////////////////////////////////////////////////////////
-prodtext_dunefd_1x2x6.fcl
-////////////////////////////////////////////////////////////////////////////////////
+More information found [here](https://nusoft.fnal.gov/larsoft/doxsvn/html/classevgen_1_1TextFileGen.html).
