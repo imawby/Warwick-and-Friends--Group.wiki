@@ -6,9 +6,11 @@ These pages are here to provide useful information on a variety of topics releva
 [Building Pandora with LibTorch support](https://github.com/imawby/Warwick-Group/wiki/Building-Pandora-with-LibTorch) Instructions for building Pandora with LibTorch.
 ## dunetpc
 [Quick setup of dunetpc](https://github.com/imawby/Warwick-Group/wiki/Setting-up-dunetpc-in-one-line) Instructions for setting up dunetpc with a single command.
-## Fermilab
-[Event generation @ Fermilab](https://github.com/imawby/Warwick-Group/wiki/Generating-events-at-Fermilab) How to generate events at Fermilab.
+## Event generation
+[Standard process @ Fermilab](https://github.com/imawby/Warwick-Group/wiki/Generating-events-at-Fermilab) How to generate events at Fermilab.
 
+[Using TextFileGen](https://github.com/imawby/Warwick-Group/wiki/TextFileGen)
+## Fermilab
 [dunegpvm system specs](https://github.com/imawby/Warwick-Group/wiki/Fermilab-machine-specs) OS and hardware details for dunegpvm systems.
 
 [SAMWeb](https://github.com/imawby/Warwick-Group/wiki/SAMWeb) file searching/listing, and definitions. 
