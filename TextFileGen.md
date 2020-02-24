@@ -40,7 +40,7 @@ I have created a python script to create this kind of HEP event file for events 
 
 6. To reconstruct the event, run the command
 
-`lar -c standard_detsim_dune10kt_1x2x6.fcl textfile_gen_g4.root -n 'NUMBER OF EVENTS IN HEP FILE'`
+`lar -c standard_reco_dune10kt_1x2x6.fcl textfile_gen_g4_detsim.root -n 'NUMBER OF EVENTS IN HEP FILE'`
 
 Notes:
 * The file 'prodtext_dunefd_1x2x6.fcl' can be found [here](https://github.com/imawby/Warwick-Group/blob/master/prodtext_dunefd_1x2x6.fcl)
