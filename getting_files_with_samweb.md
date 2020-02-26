@@ -1,4 +1,4 @@
-This is a work in progress!
+This is a work in progress and will likely merge with the details provided by James!
 
 # Finding where the files you need are stored
 
