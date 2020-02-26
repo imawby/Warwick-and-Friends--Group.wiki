@@ -8,10 +8,11 @@ These pages are here to provide useful information on a variety of topics releva
 [Quick setup of dunetpc](https://github.com/imawby/Warwick-Group/wiki/Setting-up-dunetpc-in-one-line) Instructions for setting up dunetpc with a single command.
 ## Event generation
 [Standard process @ Fermilab](https://github.com/imawby/Warwick-Group/wiki/Generating-events-at-Fermilab) How to generate events at Fermilab.
+
+[Using TextFileGen](https://github.com/imawby/Warwick-Group/wiki/TextFileGen)
 ## Data sets
 [ProtoDUNE - requires Fermilab service account login](https://wiki.dunescience.org/wiki/ProtoDUNE-SP_datasets)
 
-[Using TextFileGen](https://github.com/imawby/Warwick-Group/wiki/TextFileGen)
 ## Fermilab
 [dunegpvm system specs](https://github.com/imawby/Warwick-Group/wiki/Fermilab-machine-specs) OS and hardware details for dunegpvm systems.
 
