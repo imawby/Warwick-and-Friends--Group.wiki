@@ -16,7 +16,32 @@ The use of underscores between (lowercase) words and abbreviations in phrases is
 
 # Variable initialisation
 
-...
+Local variables should be initialised at the time of declaration (i.e. when you state the variable name and its type), while class member variables should be initialised in the constructor initialisation list. Historically direct initialisation has been preferred over copy initialisation, as it is more efficient:
+
+```
+int myVariableName = 0;   // Copy initialisation
+int myVariableName(0);    // Direct initialisation
+```
+
+Unfortunately, direct initialisation is not always syntactically correct - it can't be used for arrays for example. A solution to this is to use brace initialisation, which is functionally equivalent to direct initialisation:
+
+`int myVariableName{0};    // Brace initialisation`
+
+This allows for a consistent form of initialisation across variable types.
+
+Constructor initialisation lists are defined for each constructor of a class and have the form:
+
+```
+MyClassName::MyClassName() :
+   m_myVariable1{0},
+   m_myVariable2{0},
+   m_myVariable3{0}
+{
+   ...
+}
+```
+
+with each variable initialised in the order in which it was declared in the class.
 
 # Formatting
 
