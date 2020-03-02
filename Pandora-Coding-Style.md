@@ -20,7 +20,7 @@ int m_myMemberVariableName;
 
 The use of underscores between (lowercase) words and abbreviations in phrases is known as [snake case](https://en.wikipedia.org/wiki/Snake_case) (which is the preferred coding style for Python variables and functions, with upper camel case used for class names).
 
-More generally, names should be as descriptive as reasonable possible. So a Monte Carlo particle list might be called `mcParticleList`. Variables that are pointers are prefixed with a lowercase `p` to indicate that they are pointer types, so a pointer to a Monte Carlo particle list might take the name `pMCParticleList`.
+More generally, names should be as descriptive as reasonably possible. So a Monte Carlo particle list might be called `mcParticleList`. Variables that are pointers are prefixed with a lowercase `p` to indicate that they are pointer types, so a pointer to a Monte Carlo particle list might take the name `pMCParticleList`.
 
 # Variable initialisation
 
