@@ -12,6 +12,12 @@ For member variables in classes, the camel case convention is followed, but with
 
 `int m_myMemberVariableName;`
 
+The use of underscores between (lowercase) words and abbreviations in phrases is known as snake case (which is the preferred coding style for Python variables and functions, with upper camel case used for class names).
+
 # Variable initialisation
 
+...
+
 # Formatting
+
+...
