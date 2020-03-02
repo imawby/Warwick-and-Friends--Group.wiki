@@ -8,8 +8,8 @@ void MyClassName::MyFunctionName();
 
 Non-class member variables use **lower camel case**, starting with a lower case letter:
 
-```
-C++int myVariableName{};
+```C++
+int myVariableName{};
 ```
 
 For member variables in classes, the camel case convention is followed, but with a `m_` prefix to denote the member variable status:
