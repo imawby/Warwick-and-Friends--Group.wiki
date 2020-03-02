@@ -77,3 +77,10 @@ It's also useful to add new lines around variable declaration blocks (no leading
     // Next code block starts here
     ...
 ```
+
+If code blocks related to `for` loops or conditional statements are only a single line long, the curly braces should be omitted around the associated block, for example:
+
+```
+if (condition)
+    return;
+```
