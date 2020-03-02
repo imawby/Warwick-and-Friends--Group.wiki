@@ -84,3 +84,7 @@ If code blocks related to `for` loops or conditional statements are only a singl
 if (condition)
     return;
 ```
+
+# Scope
+
+In general, declare variables where you need them, don't simply declare all variables at the beginning of a function (for example). If a variable is only to be used within a particular loop, declare it there (or immediately before it, if it has to be initialised only once prior to the loop). By limiting the scope you reduce the risk of errors, you'll get useful error messages if you do use the variable outside of its intended scope and the compiler will be better able to optimise your code.
