@@ -47,7 +47,7 @@ MyClassName::MyClassName() :
    m_myVariable2{0},
    m_myVariable3{0}
 {
-   ...
+    ...
 }
 ```
 
@@ -55,4 +55,25 @@ with each variable initialised in the order in which it was declared in the clas
 
 # Formatting
 
+Tab indentations should be 4 spaces wide (and should be converted to spaces - any half-way decent editor will have settings to do this for you). White space should be used sparingly and to aid code readability. When starting code blocks (e.g. functions, for loops), the curly braces should reside on a line on their own, for example:
+
+```
+for (const auto element : list)
+{
+    ...
+}
+```
+
+Note also the space between `for` and the opening parenthesis (do not include a space between the end of a function name and the opening parenthesis for the argument list).
+
+It's also useful to add new lines around variable declaration blocks (no leading newline is required if the preceding line contains a curly brace):
+
+```
 ...
+{
+    int myVariable1{0};
+    int myVariable2{0};
+
+    // Next code block starts here
+    ...
+```
