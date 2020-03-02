@@ -78,6 +78,8 @@ It's also useful to add new lines around variable declaration blocks (no leading
     ...
 ```
 
+One exception to this is for loop variables requiring declaration prior to a loop, where a newline between the variable declaration block and the `for` loop is unnecessary.
+
 If code blocks related to `for` loops or conditional statements are only a single line long, the curly braces should be omitted around the associated block, for example:
 
 ```
