@@ -4,6 +4,10 @@ These pages are here to provide useful information on a variety of topics releva
 
 ## Pandora
 [Building Pandora with LibTorch support](https://github.com/imawby/Warwick-Group/wiki/Building-Pandora-with-LibTorch) Instructions for building Pandora with LibTorch.
+
+[How-To](https://github.com/imawby/Warwick-Group/wiki/Pandora-How-To) Guides (placeholder, nothing here yet, feel free to add!) to various useful procedures for getting things done in Pandora.
+
+[Code Style Guide](https://github.com/imawby/Warwick-Group/wiki/Pandora-Coding-Style) The Pandora coding style (under construction)
 ## dunetpc
 [Quick setup of dunetpc](https://github.com/imawby/Warwick-Group/wiki/Setting-up-dunetpc-in-one-line) Instructions for setting up dunetpc with a single command.
 ## Event generation
