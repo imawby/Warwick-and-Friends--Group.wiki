@@ -24,7 +24,7 @@ Notice that a bash script (defined below) is passed to `sbatch`, this script wil
 
 ## node_script.sh
 
-This script assigns the arguments passed from the previous script to `$job` and `$mom`. The script then creates a (randomly named) temporary directory on the worker node's local disk and assigns the name to the `$tdir` variable. This script then runs `setup.sh` and `env.sh` - for me these happen to contain the standard environment setup that I run to use PandoraInterface (sourcing dune_setup.sh, setting up FW_SEARCH_PATH, etc), so you can replace these steps with whatever you do to setup Pandora.
+This script assigns the arguments passed from the previous script to `$job` and `$mom`. The script then creates a (randomly named) temporary directory on the worker node's local disk and assigns the name to the `$tdir` variable. This script then runs `setup.sh` and `env.sh` - I submit from a directory below `$MY_TEST_AREA`, so I need to cd up to run the scripts, which for me happen to contain the standard environment setup that I run to use PandoraInterface (sourcing dune_setup.sh, setting up FW_SEARCH_PATH, etc), so you can replace these steps with whatever you do to setup Pandora, which may not need to change directories.
 
 I then define some convenience variables relating to the file I want to process. In this step I include the two variables passed into the script to identify the specific file to be processed by the current job. I then copy this file to the worker node's local disk - this isn't strictly necessary, but can improve I/O and network performance if your job performs a lot of I/O.
 
@@ -44,8 +44,10 @@ mom=$2
 
 tdir=$(mktemp -d)
 
+cd ..
 source setup.sh
 source env.sh
+cd $SLURM_SUBMIT_DIR
 
 pndr_dir=<The path to the directory on /storage containing my input files>
 pndr_file=<Input filename - this contains ${job} and ${mom} references to get a job-specifc file>
