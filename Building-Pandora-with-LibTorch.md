@@ -99,6 +99,6 @@ The final option, which should work on the SCRTP is rather more involved, but if
 
    and you'll also want to add an extra command line option to the `cmake` call to tell it you want to link against LibTorch:
 
-   ` -DTORCHLIB`
+   ` -DTORCHLIB=ON`
 
    That should be everything to get Pandora built with LibTorch support.
