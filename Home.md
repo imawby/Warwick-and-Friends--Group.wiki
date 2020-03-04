@@ -3,7 +3,7 @@
 These pages are here to provide useful information on a variety of topics relevant to Pandora development.
 
 ## Pandora
-[EPP CoW example scripts](https://github.com/imawby/Warwick-Group/wiki/EPP-CoW)
+[EPP CoW example scripts](https://github.com/imawby/Warwick-Group/wiki/EPP-CoW) A simple example using the dedicated EPP CoW, making use of disk local to the worker node.
 
 [How-To](https://github.com/imawby/Warwick-Group/wiki/Pandora-How-To) Guides (placeholder, nothing here yet, feel free to add!) to various useful procedures for getting things done in Pandora.
 
