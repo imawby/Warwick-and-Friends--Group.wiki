@@ -1,12 +1,10 @@
-In progress...
-
 The EPP group has its own dedicated nodes on the Warwick cluster of workstations (CoW). The following sections provide example bash scripts that can make use of the CoW, using both the 'standard' procedure and the more efficient job array procedure. They also demonstrate how to use the local disk of the node, which can be useful if there is a significant amount of I/O - probably not too problematic for Pandora. Note that memory and cpu-time specifications are purely indicative and will vary depending on your job.
 
 # Standard job submission
 
 ## cow_script.sh
 
-This is the main job submission script that issues calls to `sbatch`. Here I request ~4GB memory per CPU (the maximum on the EPP CoW at the time of writing) and assume each job will be finished within 10 hours. `-p epp` ensures the use of the EPP CoW rather than the broader Warwick CoW taskfarm. This example happens to be for ProtoDUNE-SP events and so there is one job for each of 304 pndr files to be looped over and also a specification of the momentum of the events (just one value in this case, so a loop is not strictly necessary), because files are organised by momentum as well:
+This is the main job submission script that issues calls to `sbatch`. Here I request ~2GB memory per CPU (the maximum on the EPP CoW at the time of writing is 3997) and assume each job will be finished within 10 hours. `-p epp` ensures the use of the EPP CoW rather than the broader Warwick CoW taskfarm, though omitting this will simply send the jobs to the standard Warwick taskfarm instead. This example happens to be for ProtoDUNE-SP events and so there is one job for each of 304 pndr files to be looped over and also a specification of the momentum of the events (just one value in this case, so a loop is not strictly necessary), because files are organised by momentum as well:
 
 ```
 #!/bin/bash
