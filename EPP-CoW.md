@@ -47,11 +47,6 @@ mom=$2
 
 tdir=$(mktemp -d)
 
-cd ..
-source setup.sh
-source env.sh
-cd $SLURM_SUBMIT_DIR
-
 pndr_dir=<The path to the directory on /storage containing my input files>
 pndr_file=<Input filename - this contains ${job} and ${mom} references to get a job-specifc file>
 cp ${pndr_dir}/${pndr_file} ${tdir}/
@@ -85,7 +80,6 @@ As in the standard case, you split the tasks into two scripts: the script that y
 #SBATCH --tmp=1G
 #SBATCH --time=10:00:00
 
-# For job array spec, use the $SLURM_ARRAY_TASK_ID (specified in array arg) in the node script to represent the job
 sbatch -p epp --array=1-304 ./node_array_script.sh 7GeV
 ```
 
@@ -94,5 +88,26 @@ The preliminary `SBATCH` calls are identical to the standard case, but then, ins
 ## node_script.sh
 
 ```
+#!/bin/bash
 
+job=$SLURM_ARRAY_TASK_ID
+mom=$2
+
+tdir=$(mktemp -d)
+
+pndr_dir=<The path to the directory on /storage containing my input files>
+pndr_file=<Input filename - this contains ${job} and ${mom} references to get a job-specifc file>
+cp ${pndr_dir}/${pndr_file} ${tdir}/
+
+output_dir="${tdir}/run_${job}"
+mkdir $output_dir && cd $output_dir
+
+$MY_TEST_AREA/LArReco/bin/PandoraInterface <various arguments> -e ${tdir}/${pndr_file}
+
+cd $SLURM_SUBMIT_DIR
+cp ${tdir}/run_${job}/<output_filename> <target_filename>
+
+rm -rf ${tdir}
 ```
+
+The execution node script is almost identical to the standard version, but instead of picking up the job ID from a variable passed through, we use an environment variable set by Slurm, specifically `SLURM_ARRAY_TASK_ID`, which contains the task number from the `--array` argument corresponding to the current job. This allows the input file to be varied according to this value and similarly output can be redirected based on this as well.
