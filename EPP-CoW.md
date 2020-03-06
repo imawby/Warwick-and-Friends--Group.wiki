@@ -1,6 +1,6 @@
 In progress...
 
-The EPP group has its own dedicated nodes on the Warwick cluster of workstations (CoW). The follow two blocks represent example bash scripts that can make use of the CoW and in particular use the local disk of the node, which can be useful if there is a significant amount of I/O - probably not too problematic for Pandora.
+The EPP group has its own dedicated nodes on the Warwick cluster of workstations (CoW). The following sections provide example bash scripts that can make use of the CoW, using both the 'standard' procedure and the more efficient job array procedure. They also demonstrate how to use the local disk of the node, which can be useful if there is a significant amount of I/O - probably not too problematic for Pandora. Note that memory and cpu-time specifications are purely indicative and will vary depending on your job.
 
 # Standard job submission
 
@@ -68,3 +68,31 @@ rm -rf ${tdir}
 ```
 
 # Job array submission
+
+If your jobs are run with largely identical parameters (usually true for Pandora), then you can make use of job array submission to improve the efficiency of cluster job management.
+
+Often, the only thing that changes between Pandora job submissions is the input file you choose to run over and as such, Pandora job submissions are typically good candidates for this approach to job submission.
+
+## cow_script.sh
+
+As in the standard case, you split the tasks into two scripts: the script that you run and the script run on the execution node.
+
+```
+#!/bin/bash
+
+#SBATCH --ntasks=1
+#SBATCH --mem=2012
+#SBATCH --tmp=1G
+#SBATCH --time=10:00:00
+
+# For job array spec, use the $SLURM_ARRAY_TASK_ID (specified in array arg) in the node script to represent the job
+sbatch -p epp --array=1-304 ./node_array_script.sh 7GeV
+```
+
+The preliminary `SBATCH` calls are identical to the standard case, but then, instead of looping over a set of variables and submitting a job for each one, you submit every job in a single call by using the the `--array` argument. So, in this case I submit 304 jobs, with task IDs from 1 to 304. The task ID specification is flexible and can take any non-negative integer value, up to some (very large) maximum value determined by the cluster. So, if you want to submit 10 jobs with task IDs for 20-29, you can - you can even specify step sizes like 1-10:2, or individual IDs as comma separated lists (very useful for rerunning specific failed jobs). Note that I now only pass the momentum as an argument, the job variable is now handled by the execution node's script.
+
+## node_script.sh
+
+```
+
+```
