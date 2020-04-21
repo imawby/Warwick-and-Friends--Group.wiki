@@ -17,3 +17,7 @@ The options specified here act to define external parameters within a standalone
 | CFRemHitsSliceNu | x | x | x | x | x |  |  |
 | AllHitsSliceCR |  |  |  | x |  | x |  |
 | AllHitsSliceNu |  |  |  | x | x |  |  |
+
+# Continuous Integration tests
+
+In progress
