@@ -38,3 +38,7 @@ CI_CERT=/tmp/ci_cert.pem
 kx509 -o ${CI_CERT}
 ```
 The final step is to trigger the CI build itself, for which you need the details of the dunetpc feature branch you want to test against and the Pandora feature branch to be tested...
+
+## Concrete example
+
+`trigger --cert ${CI_CERT} --build-delay 0 --revisions "dunetpc@feature/jahmed_HitWidths PandoraPFA/LArContent>larpandoracontent@feature/larpandoracontent_v03_16_00" --force-platform slf7 --quals "e19:prof" --workflow dunetpc_wf --jobname dune_ci`
