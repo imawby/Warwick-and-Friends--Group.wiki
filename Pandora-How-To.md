@@ -49,23 +49,23 @@ These options, respectively, set the certificate you obtained earlier, reduce th
 The remaining option of interest is the `revisions` option, which is the key thing we need to change each time. This is where you specify the branches being tested. For the dunetpc branch, the format is just `dunetpc@<feature to test against>`, whereas the Pandora-specific branches need a slightly different specification to reflect the different github repository. The CI system assumes a base URL of [github.com](github.com), so we need only provide the relative URL as, for example `PandoraPFA/LArContent` and then the feature can be specified in the form `>larpandoracontent@<feature to test>`. All of the repositories relevant to the test can be specified within double quotes, separated by spaces as the argument to `revisions` (in general, we'll only need to specify dunetpc and larpandoracontent branches). So, in general we have:
 
 ```
-`trigger \
+trigger \
    --cert ${CI_CERT} \
    --build-delay 0 \
    --force-platform slf7 \
    --quals "e19:prof" \
    --workflow dunetpc_wf \
    --jobname dune_ci \
-   --revisions "dunetpc@<feature> PandoraPFA/LArContent>larpandoracontent@<feature>"`
+   --revisions "dunetpc@<feature> PandoraPFA/LArContent>larpandoracontent@<feature>"
 ```
 and as a concrete example we have:
 ```
-`trigger \
+trigger \
    --cert ${CI_CERT} \
    --build-delay 0 \
    --force-platform slf7 \
    --quals "e19:prof" \
    --workflow dunetpc_wf \
    --jobname dune_ci \
-   --revisions "dunetpc@feature/jahmed_HitWidths PandoraPFA/LArContent>larpandoracontent@feature/larpandoracontent_v03_16_00"`
+   --revisions "dunetpc@feature/jahmed_HitWidths PandoraPFA/LArContent>larpandoracontent@feature/larpandoracontent_v03_16_00"
 ```
