@@ -20,4 +20,21 @@ The options specified here act to define external parameters within a standalone
 
 # Continuous Integration tests
 
-In progress
+In progress...
+
+First, ssh into one of the dunegpvms. Next, to set up the CI system, you'll need to run the following commands to get a proxy required by CI tests and validation workflow to access files from dCache and submit jobs:
+
+```
+source /cvmfs/fermilab.opensciencegrid.org/products/common/etc/setups.sh
+kinit
+setup cigetcert
+cigetcert -s fifebatch.fnal.gov
+voms-proxy-init -noregen -rfc -voms dune:/dune/Role=Analysis
+```
+Next you can setup the CI system itself:
+```
+setup lar_ci
+CI_CERT=/tmp/ci_cert.pem
+kx509 -o ${CI_CERT}
+```
+The final step is to trigger the CI build itself, for which you need the details of the dunetpc feature branch you want to test against and the Pandora feature branch to be tested...
