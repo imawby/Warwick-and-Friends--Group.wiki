@@ -18,6 +18,34 @@ The options specified here act to define external parameters within a standalone
 | AllHitsSliceCR |  |  |  | x |  | x |  |
 | AllHitsSliceNu |  |  |  | x | x |  |  |
 
+***
+# Creating PNDR files from ROOT reco files
+
+Sadly for us, the standard reconstruction doesn't produce pndr files alongside the ART ROOT files, so we have to make them. A number of datasets have already been through this process and can be found in `/storage/dune` within the appropriate `*_samples` folders. However, if the events you are looking for aren't available there are a small number of steps you can take to make them yourself. This will be a minimal guide based on fully reconstructed ROOT files. This could be optimised to avoid repeating some reconstruction steps unnecessarily. This guide will also assume you've copied the ROOT files you need to Warwick SCRTP, if you're not sure how to do this, check out James' [SAMWeb guide](https://github.com/imawby/Warwick-Group/wiki/SAMWeb).
+
+Setup larsoft in the usual way:
+
+```
+source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
+setup dunetpc <vXX_YY_ZZ> -q <profile>
+```
+
+We only need to edit a suitable fcl file, so you should copy the relevant fcl file to your working directory (and ensure that your `FHICL_FILE_PATH` starts with `.`). Now this file should be edited in three places. First, you need to add the Pandora writer to the list of `producers`, it doesn't really matter where, but it probably makes sense to group it with the other pandora modules. The line to add in the `producers` block is:
+
+`pandoraWriter:   @local::dune_pandorawriter`
+
+Next, the writer needs to be called in the `reco` block. This line should be added as follows:
+
+```
+pandora, pandoraTrack, pandoraShower,      # <- already in the fcl file
+pandoraWriter,                             # <- add the pandoraWriter here
+```
+
+Finally, because we're working from a fully reconstructed ROOT file, we can't reuse the standard `process_name` (Reco), so we should edit the `process_name` at the start of the fcl file. You can change this to anything you like, but here I'll suggest
+
+`process_name: RecoPW`
+
+***
 # Continuous Integration tests
 
 First, ssh into one of the dunegpvms. Next, to set up the CI system, you'll need to run the following commands to get a proxy required by CI tests and validation workflow to access files from dCache and submit jobs:
