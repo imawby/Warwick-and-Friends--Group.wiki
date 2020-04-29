@@ -23,11 +23,11 @@ These pages are here to provide useful information on a variety of topics releva
 
 [ProtoDUNE](https://wiki.dunescience.org/wiki/ProtoDUNE-SP_datasets) Where to find information about ProtoDUNE data sets - requires Fermilab service account login
 
-[Getting files with samweb](https://github.com/imawby/Warwick-Group/wiki/getting_files_with_samweb)
+[SAMWeb](https://github.com/imawby/Warwick-Group/wiki/SAMWeb) File searching/listing, and definitions. 
 
 ## Fermilab
 [dunegpvm system specs](https://github.com/imawby/Warwick-Group/wiki/Fermilab-machine-specs) OS and hardware details for dunegpvm systems.
 
-[SAMWeb](https://github.com/imawby/Warwick-Group/wiki/SAMWeb) file searching/listing, and definitions. 
+[SAMWeb](https://github.com/imawby/Warwick-Group/wiki/SAMWeb) File searching/listing, and definitions. 
 ## bash
 [Enhanced history search](bash_history) Focused navigation through command history.
