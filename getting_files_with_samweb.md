@@ -16,8 +16,18 @@ From here, I shall assume that we're interested in the ProtoDUNE SP Production 2
 
 `samweb list-definition-files PDSPProd2_MC_7GeV_reco_sce_datadriven | head -n 1`
 
-This should return the file `PDSPProd2_protoDUNE_sp_reco_p6GeV_35ms_sce_datadriven_23739153_61_f2c209d1-2dcf-4f7d-8641-9701606c0964.root`, so we can now look for the location of this file:
+This should return a filename of the form `PDSPProd2_protoDUNE_sp_reco_p6GeV_35ms_sce_datadriven_XYZ.root`, so we can now look for the location of this file:
 
-`samweb locate-file PDSPProd2_protoDUNE_sp_reco_p6GeV_35ms_sce_datadriven_23739153_61_f2c209d1-2dcf-4f7d-8641-9701606c0964.root`
+`samweb locate-file <filename>`
 
+This will return the locations in which the file is stored, for example:
 
+`echo.stfc.ac.uk:/protodune/RSE/np04_pdspprod2_mc/49/c8`
+
+However, if you want to copy files, it's likely to be more useful to get a file access URL, which you can obtain via
+
+`samweb -e dune get-file-access-url <filename>`
+
+This will return a URL that will look something like `gsiftp://fndcal.fnal.gov/somepath/filename`, and it's this file access URL that you can pass to `ifdh` as:
+
+`ifdh cp -D <file access URL> .`
