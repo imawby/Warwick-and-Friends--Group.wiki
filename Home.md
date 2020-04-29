@@ -7,6 +7,7 @@ These pages are here to provide useful information on a variety of topics releva
 
 [How-To](https://github.com/imawby/Warwick-Group/wiki/Pandora-How-To) Guides (very much under construction, feel free to add!) to various useful procedures for getting things done in Pandora:
 * Reconstruction options - The basic flags and what gets set
+* Creating PNDR files from ROOT reco files
 * Continuous Integration tests - How to run the CI tests ahead of releasing new features
 
 [Code Style Guide](https://github.com/imawby/Warwick-Group/wiki/Pandora-Coding-Style) The Pandora coding style (please flag anything you think is missing)
