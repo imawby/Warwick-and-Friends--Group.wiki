@@ -45,6 +45,12 @@ Finally, because we're working from a fully reconstructed ROOT file, we can't re
 
 `process_name: RecoPW`
 
+With all of that done, you can now run larsoft in the usual way:
+
+`lar -c <your fcl file> -s <your root file> -n <number of events>`
+
+and you should now get a Pandora_Events.pndr file (and corresponding geometry file) output at the end of this run (which, if you didn't optimise anything and run over the typical 500 events, will take a while).
+
 ***
 # Continuous Integration tests
 
