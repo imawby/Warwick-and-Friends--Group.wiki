@@ -13,6 +13,11 @@ setup ifdhc                   # Copying files
 samweb list-definition-files <definition list name>`   # List files in a definition list,  e.g. prodgenie_nu_dune10kt_1x2x6_mcc11_lbl_reco
 samweb locate-file <filename>                          # Locate a specific file
 samweb -e dune get-file-access-url <filename>          # Get a URL for a file that you can use for copying
+samweb get-metadata <filename>.root                    # View the metadata for a file
+```
+
+## Copying files to local storage
+```
 ifdh cp -D <file access URL> .                         # Copy a file to local storage
 ```
 ***
