@@ -1,3 +1,21 @@
+# Quick reference
+If you know what SAMWeb is, here's a quick reminder of some key commands. Details of what SAMWeb is follow.
+
+## Getting setup
+```
+source /grid/fermiapp/products/dune/setup_dune.sh
+setup sam_web_client          # Finding files and querying metadata
+setup ifdhc                   # Copying files
+```
+
+## Finding files and querying metadata
+```
+samweb list-definition-files <definition list name>`   # List files in a definition list,  e.g. prodgenie_nu_dune10kt_1x2x6_mcc11_lbl_reco
+samweb locate-file <filename>                          # Locate a specific file
+samweb -e dune get-file-access-url <filename>          # Get a URL for a file that you can use for copying
+ifdh cp -D <file access URL> .                         # Copy a file to local storage
+```
+
 # What is SAMWeb?
 SAMWeb is your friendly Fermilab file/dataset curator. SAMWeb can be used to find the location of specific files, list all the files in a samweb definition, and also create samweb definitions for you. 
 
