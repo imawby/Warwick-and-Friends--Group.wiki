@@ -15,6 +15,7 @@ samweb locate-file <filename>                          # Locate a specific file
 samweb -e dune get-file-access-url <filename>          # Get a URL for a file that you can use for copying
 ifdh cp -D <file access URL> .                         # Copy a file to local storage
 ```
+***
 
 # What is SAMWeb?
 SAMWeb is your friendly Fermilab file/dataset curator. SAMWeb can be used to find the location of specific files, list all the files in a samweb definition, and also create samweb definitions for you. 
@@ -233,4 +234,4 @@ $ samweb delete-definition definition_name
 ***
 
 ### What Does SAMWeb Stand For?
-SAMWeb stands for integrity, for the preservation of import data files, for ease of access, and for the importance of a well organised life. As for what SAMWeb literally stands for - I can't remember. If you come across the actual definition of SAMWeb then feel free to put it here.
+SAMWeb stands for integrity, for the preservation of import data files, for ease of access, and for the importance of a well organised life. As for what SAMWeb literally stands for, it's Serial Access to Metadata.
