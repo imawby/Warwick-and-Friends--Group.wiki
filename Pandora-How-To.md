@@ -19,6 +19,29 @@ The options specified here act to define external parameters within a standalone
 | AllHitsSliceNu |  |  |  | x | x |  |  |
 
 ***
+# Accessing the Pandora event display in the LArSoft environment
+
+By default, the Pandora event display is turned off when running in the LArSoft environment, this section describes the procedure for accessing it. This will assume you have a local copy of dunetpc and that you are running in a directory $MRB_TOP/test. The most reliable way to ensure that the xml and fcl files you want to run with are the ones that actually get used is to copy the relevant files into $MRB_TOP/test and update your FW_SEARCH_PATH with
+
+`export FW_SEARCH_PATH=.:$FW_SEARCH_PATH`
+
+which ensures that the working directory is the first place that will be searched for your XML files (the FHICL_FILE_PATH should already have `.` as the first directory, but this is worth checking too and updating in the same manner if needed). You can find the standard Pandora configuration files corresponding to your larsoft version in `$MRB_TOP/srcs/dunetpc/dune/DUNEPandora/scripts` and the main reco fcl files in the appropriate sub-directories of `$MRB_TOP/srcs/dunetpc/fcl`. In this example we'll be working with the 1x2x6 geometry of DUNEFD, and so will perform the following copy operations:
+
+```
+cp $MRB_TOP/srcs/dunetpc/dune/DUNEPandora/scripts/PandoraSettings_*_DUNEFD.xml .
+cp $MRB_TOP/srcs/dunetpc/fcl/dunefd/reco/standard_reco_dune10kt_1x2x6.fcl .
+```
+
+We only need to change the process name in the fcl file (assuming we'll be running over a fully reconstructed Art ROOT file), so `process_name: Reco` will become `process_name: Reco2`, or some suitable alternative other than `Reco`.
+
+We then want to edit the `PandoraSettings_Master_DUNEFD.xml` to turn on the monitoring, and I'll also note another potentially useful, though not necessarily mandatory, change.
+
+Very early in the XML file you should see the line:
+
+`<IsMonitoringEnabled>false</IsMonitoringEnabled>`
+
+Change this to true. In principle, that's it, you should now see an event display pop up showing the input hits and subsequently the output PFOs. 
+***
 # Creating PNDR files from ROOT reco files
 
 Sadly for us, the standard reconstruction doesn't produce pndr files alongside the ART ROOT files, so we have to make them. A number of datasets have already been through this process and can be found in `/storage/dune` within the appropriate `*_samples` folders. However, if the events you are looking for aren't available there are a small number of steps you can take to make them yourself. This will be a minimal guide based on fully reconstructed ROOT files. This could be optimised to avoid repeating some reconstruction steps unnecessarily. This guide will also assume you've copied the ROOT files you need to Warwick SCRTP, if you're not sure how to do this, check out James' [SAMWeb guide](https://github.com/imawby/Warwick-Group/wiki/SAMWeb).
