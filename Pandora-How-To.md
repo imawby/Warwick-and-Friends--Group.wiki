@@ -40,7 +40,17 @@ Very early in the XML file you should see the line:
 
 `<IsMonitoringEnabled>false</IsMonitoringEnabled>`
 
-Change this to true. In principle, that's it, you should now see an event display pop up showing the input hits and subsequently the output PFOs. 
+Change this to true. In principle, that's it, you should now see an event display pop up showing the input hits and subsequently the output PFOs. However, if you want to be able to produce event displays with MC info (or run validation) by adding visual monitoring within the `PandoraSettings_Neutrino_DUNEFD.xml`, you need to ensure that MC particles are passed to the worker instances, you can do this by adding the following two tags to the end of the LArMaster algorithm block:
+
+```
+<PassMCParticlesToWorkerInstances>true</PassMCParticlesToWorkerInstances>
+<InputMCParticleListName>Input</InputMCParticleListName>
+```
+
+Now you can run the larsoft reconstruction in the usual way:
+
+`lar -c standard_reco_dune10kt_1x2x6.fcl -s <art root filename> [any other arguments you want]`
+
 ***
 # Creating PNDR files from ROOT reco files
 
