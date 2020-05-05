@@ -63,15 +63,15 @@ source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
 setup dunetpc <vXX_YY_ZZ> -q <profile>
 ```
 
-We only need to edit a suitable fcl file, so you should copy the relevant fcl file to your working directory (and ensure that your `FHICL_FILE_PATH` starts with `.`). Now this file should be edited in three places. First, you need to add the Pandora writer to the list of `producers`, it doesn't really matter where, but it probably makes sense to group it with the other pandora modules. The line to add in the `producers` block is:
+We only need to edit a suitable fcl file, so you should copy the relevant fcl file to your working directory (and ensure that your `FHICL_FILE_PATH` starts with `.`). Now this file should be edited in three places. First, you need to add the Pandora writer to the list of `producers`, it doesn't really matter where, but it probably makes sense to put it just before the other pandora modules (e.g. `pandora: @local::dunefd_pandora`). The line to add in the `producers` block is:
 
-`pandoraWriter:   @local::dune_pandorawriter`
+`pandoraWriter:      @local::dune_pandorawriter`
 
-Next, the writer needs to be called in the `reco` block. This line should be added as follows:
+Next, the writer needs to be called in the `reco` block. This line can be added just before the existing pandora reco (the writer is independent of the other pandora modules):
 
 ```
-pandora, pandoraTrack, pandoraShower,      # <- already in the fcl file
 pandoraWriter,                             # <- add the pandoraWriter here
+pandora, pandoraTrack, pandoraShower,      # <- already in the fcl file
 ```
 
 Finally, because we're working from a fully reconstructed ROOT file, we can't reuse the standard `process_name` (Reco), so we should edit the `process_name` at the start of the fcl file. You can change this to anything you like, but here I'll suggest
@@ -82,7 +82,7 @@ With all of that done, you can now run larsoft in the usual way:
 
 `lar -c <your fcl file> -s <your root file> -n <number of events>`
 
-and you should now get a Pandora_Events.pndr file (and corresponding geometry file) output at the end of this run (which, if you didn't optimise anything and run over the typical 500 events, will take a while).
+and you should now get a Pandora_Events.pndr file (and corresponding geometry file) output at the end of this run (which, if you didn't optimise anything and run over the typical 100-500 events, will take a while).
 
 ***
 # Continuous Integration tests
