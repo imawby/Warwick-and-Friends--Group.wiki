@@ -74,6 +74,10 @@ pandoraWriter,                             # <- add the pandoraWriter here
 pandora, pandoraTrack, pandoraShower,      # <- already in the fcl file
 ```
 
+Next, you want to ensure that the linecluster module results are used for the hits for the writer. If you search for `#Pandora configurations` you can add the following line anywhere within this block:
+
+`physics.producers.pandoraWriter.HitFinderModuleLabel: "linecluster"`
+
 Finally, because we're working from a fully reconstructed ROOT file, we can't reuse the standard `process_name` (Reco), so we should edit the `process_name` at the start of the fcl file. You can change this to anything you like, but here I'll suggest
 
 `process_name: RecoPW`
