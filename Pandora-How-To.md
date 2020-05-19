@@ -113,7 +113,6 @@ The final step is to trigger the CI build itself, for which you need the details
 --force-platform slf7
 --quals "e19:prof"
 --workflow dunetpc_wf
---jobname dune_ci
 ```
 These options, respectively, set the certificate you obtained earlier, reduce the default 900s build delay to zero, set the platform to Scientific Linux 7 (worth periodically checking the link above for any changes to this), the usual setup qualifiers, so update this as appropriate, the CI [workflow](https://cdcvs.fnal.gov/redmine/projects/lar_ci/wiki/LArCI_Workflows) and a suitable job name.
 
@@ -126,7 +125,6 @@ trigger \
    --force-platform slf7 \
    --quals "e19:prof" \
    --workflow dunetpc_wf \
-   --jobname dune_ci \
    --revisions "dunetpc@<feature> PandoraPFA/LArContent>larpandoracontent@<feature>"
 ```
 and as a concrete example we have:
@@ -137,6 +135,5 @@ trigger \
    --force-platform slf7 \
    --quals "e19:prof" \
    --workflow dunetpc_wf \
-   --jobname dune_ci \
    --revisions "dunetpc@feature/jahmed_HitWidths PandoraPFA/LArContent>larpandoracontent@feature/larpandoracontent_v03_16_00"
 ```
