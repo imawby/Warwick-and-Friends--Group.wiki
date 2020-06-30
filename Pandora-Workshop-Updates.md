@@ -89,3 +89,5 @@ We must now add the line `export FW_SEARCH_PATH=MY_TEST_AREA/LArMachineLearningD
 ## Exercise 2: Slide Updates
 
 * Slide 19: The xml script `PandoraSettings_Workshop.xml` is found in the directory `settings/PandoraSettings_Workshop.xml` as opposed to `scripts/PandoraSettings_Workshop.xml` 
+
+# Pandora Exercise 3: A New Algorithm
