@@ -55,15 +55,13 @@ After copying such a file to your local area you can now modify the file and set
 
 So that your computer sees this FHiCL file before the original, run the command `export FHICL_FILE_PATH=\path\to\your\directory:$FHICL_FILE_PATH` and to create your events run the command `lar -c prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6.fcl -n <number of events you wish to create>`. 
 
-Hopefully, you should now have created a file called `prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen.root`
+Hopefully, the line `Art has completed and will exit with status 0` was printed to your screen and you should now see a file called `prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen.root`.
 
 ### 2. Propagation of the particles through the detector volume
 
-Geant4 is used to propagate the created MC particles through the matter of the detector volume. Energy deposition at each step of the propagation and the produced ionisation electrons are determined. The ionisation electrons are then transported to the readout plane and their charge and time information is stored. Alongside this, the production of child particles is simulated and their information is stored.
+Geant4 is used to propagate the created MC particles through the matter of the detector volume. 
 
-To run this stage, run the command `lar -c standard_g4_dune10kt_1x2x6.fcl prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen.root -n <number of events created>`.
-
-You should now have created a file called `prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen_g4.root`.
+To run this stage, run the command `lar -c standard_g4_dune10kt_1x2x6.fcl prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen.root -n <number of events created>`. You should now have created a file called `prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen_g4.root`.
 
 ### 3. Detector response simulation
 
@@ -73,17 +71,13 @@ To perform this stage, run the command `lar -c standard_detsim_dune10kt_1x2x6.fc
 
 ### 4. The reconstruction
 
-In this stage LArSoft runs Pandora to reconstruct the input hits and output the reconstructed particle flow objects(pfos). The pfos are then used in analysis. In this stage, we can modify the reconstruction FHiCL file so that we can produce .pndr files to use in standalone Pandora. To do this, copy over the `standard_reco_dune10kt.fcl` file to your area and add the line `pandoraWriter: @local::dune_pandorawriter` to producers block and `pandoraWriter` into the reco block (add this after the other pandora named modules). 
+In this stage LArSoft runs Pandora to reconstruct the input hits and output the reconstructed particle flow objects(pfos) which are used in analysis. In this stage, we can modify the reconstruction FHiCL file so that we produce .pndr files to use in standalone Pandora. To do this, copy over the `standard_reco_dune10kt.fcl` file to your area and add the line `pandoraWriter: @local::dune_pandorawriter` to producers block and `pandoraWriter` into the reco block (add this after the other pandora named modules). 
 
-To perform this stage, run the command `lar -c standard_reco_dune10kt_1x2x6.fcl prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen_g4_detsim.root -n <number of events created>`
-
-You should now have a file called `prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen_g4_detsim_reco.root` and an event file called `Pandora_Events.pndr`. The `Pandora_Events.pndr` is the input event file required for Pandora. 
+To perform this stage, run the command `lar -c standard_reco_dune10kt_1x2x6.fcl prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen_g4_detsim.root -n <number of events created>`. You should now have a file called `prod_muminus_0.1-5.0GeV_isotropic_dune10kt_1x2x6_gen_g4_detsim_reco.root` and an event file called `Pandora_Events.pndr`. `Pandora_Events.pndr` is the input event file required for Pandora. 
 
 # Pandora Exercise 1: Input From LArSoft
 
-
-
-Sorry, I can't test this properly since I can't get the event display through ssh on my mac. But, hopefully this should work.  
+Sorry, I can't test this properly since I can't get the event display through ssh on my mac. But, hopefully this should work...  
 
 # Pandora Exercise 2: A New Algorithm
 
