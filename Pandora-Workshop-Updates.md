@@ -1,0 +1,1 @@
+The Pandora workshop has become quite outdated and so here I will try to catalogue the mistakes and their corrections, feel free to add anything else you find!
