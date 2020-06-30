@@ -13,7 +13,7 @@ source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
 setup dunetpc v08_43_00 -q e19:prof                                                                                                                           
 ```
 
-LArSoft uses FHiCL (pronounced fickle) files and those that are used in the event generation to reconstruction stages can be found in the`$DUNETPC_DIR/job/` directory. You can browse these by typing `ls $DUNETPC_DIR/job/` once dunetpc has been setup.
+LArSoft uses FHiCL (pronounced fickle) files and those that are used in the event generation to reconstruction stages can be found in the`$DUNETPC_DIR/job/` directory. Once dunetpc has been setup, you can browse these files by typing `ls $DUNETPC_DIR/job/`.
 
 Event creation is comprised of four stages...
 
