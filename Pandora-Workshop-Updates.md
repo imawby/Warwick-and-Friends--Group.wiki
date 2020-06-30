@@ -1,4 +1,4 @@
-In recent years the Pandora workshop has become quite outdated and so here I will try to catalogue the outdated sections and give suggestions for corrections. Please add any other mistakes you find and feel free to correct any mistakes I have made!
+In recent years the Pandora workshop has become quite outdated and so here I will try to catalogue the outdated sections and give suggestions for corrections. Please add any other mistakes you find and feel free to correct any mistakes that I have made!
 
 The original workshop demonstrated the use of the Pandora in the MicroBooNE experiment however, the Pandora pattern recognition software itself is detector independent so long as the detector uses LArTPC technology (although a linear collider version does exist...). Therefore, MicroBooNE specifics are only seen in the LArSoft exercises (exercises 1 and possibly 6) and in xml files. 
 
