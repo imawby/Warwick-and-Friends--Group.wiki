@@ -1,5 +1,8 @@
 The Pandora workshop has become quite outdated and so here I will try to catalogue mistakes and give suggestions for corrections. Please add any other mistakes you find and feel free to correct any mistakes I have made!
 
+# Pandora Exercise 1: LArSoft Inputs
+
+
 # Pandora Exercise 2: A New Algorithm
 
 ## The setup.sh script
