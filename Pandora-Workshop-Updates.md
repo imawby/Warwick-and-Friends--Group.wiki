@@ -163,8 +163,8 @@ We must now add the line `export FW_SEARCH_PATH=MY_TEST_AREA/LArMachineLearningD
 
 * Slide 22: Make sure you register the algorithm factory exactly where it tells you to!
 * Slide 23: You can use `make -j4 install` for a faster build.
-* Slide 24: Geometry xml files can be found in the `$MY_TEST_AREA/LArReco/geometry/` directory, pick the xml script that is relevant to your events (for this workshop use PandoraGeometry_DUNEFD_1x2x6.xml). For interest, this geometry file corresponds to the DUNE FD test volume, a much smaller version of the DUNE FD the dimensions are in units of APAs. 
-* Slide 24: Some event files have been created by Mousam and can be found in the `/storage/epp2/phrwdg/Dune/michel/event_samples` directory. Pick any file with the .pndr extension.
+* Slide 24: Geometry xml files can be found in the `$MY_TEST_AREA/LArReco/geometry/` directory, pick the xml script that is relevant to your events (for this workshop use PandoraGeometry_DUNEFD_1x2x6.xml). For interest, this geometry file corresponds to the DUNE FD test volume, a much smaller version of the DUNE FD. 
+* Slide 24: Some event files have been created by Mousam and can be found in the `/storage/epp2/phrwdg/Dune/michel/event_samples` directory - pick any file with the .pndr extension.
 
 ### Other Event Files
 
