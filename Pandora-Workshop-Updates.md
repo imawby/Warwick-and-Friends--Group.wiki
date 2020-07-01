@@ -96,7 +96,7 @@ export $MY_TEST_AREA=/path/to/your/test/area
 
 ## Build Standard Pandora + Workshop Pandora
 
-After you have sourced your setup script, we can now install and build Pandora. There are several build options (see https://github.com/PandoraPFA/Documentation) but below is my favourite. For the workshop, in addition to 'Standard Pandora' you will need to clone the workshop Pandora repository. The directory LArMachineLearningData is also required to run Pandora and so we must clone this too.
+After you have sourced your setup script, we can now install and build Pandora. There are several build options (see https://github.com/PandoraPFA/Documentation) but below is my favourite. For the workshop, in addition to 'Standard Pandora' you will need to clone the Pandora workshop repository. The directory LArMachineLearningData is also required to run Pandora and so we must clone this too.
 
 ```
 cd $MY_TEST_AREA
@@ -108,7 +108,7 @@ git clone https://github.com/PandoraPFA/PandoraSDK.git
 cd PandoraSDK
 mkdir build
 cd build
-cmake -DCMAKE_MODULE_PATH=$MY_TEST_AREA/PandoraPFA/cmakemodules  -DCMAKE_CXX_FLAGS=-std=c++17 ..
+cmake -DCMAKE_MODULE_PATH=$MY_TEST_AREA/PandoraPFA/cmakemodules -DCMAKE_CXX_FLAGS=-std=c++17 ..
 make -j4 install
 
 cd $MY_TEST_AREA
@@ -162,8 +162,9 @@ We must now add the line `export FW_SEARCH_PATH=MY_TEST_AREA/LArMachineLearningD
 ## Exercise 2: General Comments
 
 * Slide 22: Make sure you register the algorithm factory exactly where it tells you to!
-* Slide 23: You can use `make -j4 install` for a faster build
-* Slide 24: Geometry xml files can be found in the directory `$MY_TEST_AREA/LArReco/geometry/`, pick the xml script that is relevant to your events, event files can be found `/storage/epp2/phrwdg/Dune/michel/event_samples` pick a file with the .pndr extension
+* Slide 23: You can use `make -j4 install` for a faster build.
+* Slide 24: Geometry xml files can be found in the `$MY_TEST_AREA/LArReco/geometry/` directory, pick the xml script that is relevant to your events (for this workshop use PandoraGeometry_DUNEFD_1x2x6.xml). For interest, this geometry file corresponds to the DUNE FD test volume, a much smaller version of the DUNE FD the dimensions are in units of APAs. 
+* Slide 24: Event files can be found in the `/storage/epp2/phrwdg/Dune/michel/event_samples` directory. Pick any file with the .pndr extension.
 
 ## Exercise 2: Slide Updates
 
