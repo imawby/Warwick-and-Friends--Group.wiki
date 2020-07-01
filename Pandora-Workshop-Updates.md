@@ -193,4 +193,112 @@ As a group, we usually store the event files that we run our reconstruction on i
 
 * Slide 13: The sorting function `LArMCParticleHelper::SortBySource` no longer exists so we will have to sort the MCParticles another way. We can view our options by opening the file `$MY_TEST_AREA/LArContent/larpandoracontent/LArHelpers/LArMCParticleHelper.h`. It turns out we only have the option `LArMCParticleHelper::SortByMomentum`.
 * Slide 17: Change the line `parameters.m_caloHitList.insert(pCaloHit); to `parameters.m_caloHitList.push_back(pCaloHit);`.
-* Slide 19 (?): When you run your, now, clustering algorithm you're likely to get the error `PandoraContentApi::AddToCluster(*this, pCluster, pCaloHit) return STATUS_CODE_NOT_ALLOWED`. The reason for this is also why you were likely seeing the print statement `CaloHitList contains hits from multiple views` when trying to visualise the calo hits in the previous step. You cannot create a cluster that has hits from different views, clusters are really 2D objects so this has no physical meaning. Th error happens because you are calling the current calo hit list which is likely to be the `CaloHitList2D` list - this contains all 2D hits and so hits from different views. We need to instead call a calo hit list with hits from one view, let's get the W list (it's everyone favourite). To do this, replace the line `PANDORA_RETURN_RESULT_IF(STATUS_CODE_SUCCESS, !=, PandoraContentApi::GetCurrentList(*this, pCaloHitList))` with `PANDORA_RETURN_RESULT_IF(STATUS_CODE_SUCCESS, !=, PandoraContentApi::GetList(*this, "CaloHitListW", pCaloHitList));`.
+* Slide 19 (?): When you run your, now, cluster creation algorithm you're likely to get the error `PandoraContentApi::AddToCluster(*this, pCluster, pCaloHit) return STATUS_CODE_NOT_ALLOWED`. The reason for this is also why you were likely seeing the print statement `CaloHitList contains hits from multiple views` when trying to visualise the calo hits in the previous step. You cannot create a cluster that has hits from different views, clusters are really 2D objects so this has no physical meaning. Th error happens because you are calling the current calo hit list which is likely to be the `CaloHitList2D` list - this contains all 2D hits and so hits from different views. We need to instead call a calo hit list with hits from one view, let's get the W list (it's everyone favourite). To do this, replace the line `PANDORA_RETURN_RESULT_IF(STATUS_CODE_SUCCESS, !=, PandoraContentApi::GetCurrentList(*this, pCaloHitList))` with `PANDORA_RETURN_RESULT_IF(STATUS_CODE_SUCCESS, !=, PandoraContentApi::GetList(*this, "CaloHitListW", pCaloHitList));`.
+Slide 24: Okay so now in this slide we have created a more formal block of clustering algorithms. In this stage, we have made our CaloHitList input configurable (this is done in the line `<InputCaloHitListName>CaloHitListW</InputCaloHitListName>`). Although passing in this information is only half the story, we need to catch it in our algorithm. This is done in the ReadSettings function so add the line
+
+```
+PANDORA_RETURN_RESULT_IF_AND_IF(STATUS_CODE_SUCCESS, STATUS_CODE_NOT_FOUND, !=, XmlHelper::ReadValue(xmlHandle,
+     "InputCaloHitListName", m_inputCaloHitListName));  
+```
+to the MyTestAlgorithm.cc file. We also need to create the m_inputCaloHitListName member variable and initialise it in the constructor. We can then change the line `PANDORA_RETURN_RESULT_IF(STATUS_CODE_SUCCESS, !=, PandoraContentApi::GetList(*this, "CaloHitListW", pCaloHitList));` to `PANDORA_RETURN_RESULT_IF(STATUS_CODE_SUCCESS, !=, PandoraContentApi::GetList(*this, m_inputCaloHitListName, pCaloHitList));`. So now, we can cluster any CaloHit list we pass in!
+
+# Pandora Exercise 4: 
+
+## Exercise 4: General Comments
+
+* Slide 3: As more info to the statement 'These could be formed by your earlier Clustering test algorithm, or you could choose to use an existing Pandora algorithm'. Clustering algorithms are found in the `$MY_TEST_AREA/LArContent/larpandoracontent/LArTwoDReco/LArClusterCreation/` directory.
+* Slide 10: To run this, make sure you have added the constructor and required member variables to your .h file
+
+```
+/**
+ * @brief Default constructor
+ */
+MyClusterMergingAlgorithm(); 
+
+std::string m_inputClusterListName;
+unsigned int m_minClusterCaloHits;
+float m_maxClusterSeparation;
+```
+
+and to your .cc file 
+
+```
+MyClusterMergingAlgorithm::MyClusterMergingAlgorithm() :
+    m_inputClusterListName(),
+    m_minClusterCaloHits(5),
+    m_maxClusterSeparation(3.f)
+{
+}
+
+PANDORA_RETURN_RESULT_IF(STATUS_CODE_SUCCESS, !=, XmlHelper::ReadValue(xmlHandle,
+    "InputClusterListName", m_inputClusterListName));
+
+PANDORA_RETURN_RESULT_IF_AND_IF(STATUS_CODE_SUCCESS, STATUS_CODE_NOT_FOUND, !=, XmlHelper::ReadValue(xmlHandle,
+     "MinClusterCaloHits", m_minClusterCaloHits));
+    
+PANDORA_RETURN_RESULT_IF_AND_IF(STATUS_CODE_SUCCESS, STATUS_CODE_NOT_FOUND, !=, XmlHelper::ReadValue(xmlHandle,
+     "MaxClusterSeparation", m_maxClusterSeparation));
+```
+
+* I'll remind you to add `#include "workshopcontent/Algorithms/MyClusterMergingAlgorithm.h" and	``PANDORA_THROW_RESULT_IF(pandora::STATUS_CODE_SUCCESS, !=, PandoraApi::RegisterAlgorithmFactory(*pPandora, "MyClusterMerging", new workshop_content::MyTestAlgorithm::Factory));` to `$MY_TEST_AREA/WorkshopContent/workshopcontent/Test/PandoraWorkshop.cc` because I forgot... If you see the error `Algorithm type 'MyClusterMerging' not registered with pandora algorithm manager.` you've probably forgotten to do this. Also, don't forget to run the cmake command as well as `make -j4 install`!
+* Slide 17: If you've used my build you'll find the `LArTwoDSlidingFitResult` header in the `$MY_TEST_AREA/LArContent/larpandoracontent/LArObjects/` direction. Also, m_slidingFitWindow = 20 is usually a good value to use.
+* If you get the error `MyClusterMergingAlgorithm::AreClustersAssociated STATUS_CODE_NOT_FOUND` it is probably because the function `LArPointingClusterHelper::GetClosestVertices` cannot find a pair of closest vertices that make sense (for example if one cluster lies within another). This is probably because you've picked really high values of impactL and impactT. You can visualise the clusters and find a suitable value or just happily ignore the error...
+* Slide 18: The LArEventValidation algorithm has since been upgrade to two separate algorithms: the LArNeutrinoEventValidation algorithm and LArTestBeamEventValidation algorithm. You have to answer the question 'What is my event?'. If the answer is 'A neutrino event' then just put this in your .xml file
+
+```
+    <algorithm type = "LArNeutrinoEventValidation">
+        <CaloHitListName>CaloHitListW</CaloHitListName>
+        <MCParticleListName>Input</MCParticleListName>
+        <PfoListName>MyFirstParticlesW</PfoListName>
+        <UseTrueNeutrinosOnly>false</UseTrueNeutrinosOnly>
+        <PrintAllToScreen>true</PrintAllToScreen>
+        <PrintMatchingToScreen>true</PrintMatchingToScreen>
+        <MinPrimaryGoodViews>1</MinPrimaryGoodViews>
+        <WriteToTree>false</WriteToTree>
+        <OutputTree>Validation</OutputTree>
+        <OutputFile>Validation.root</OutputFile>
+    </algorithm>
+```
+
+If you are using a ProtoDUNE testbeam event OR an event that you have created, then simply put this in your .xml file
+
+```
+    <algorithm type = "LArTestBeamEventValidation">
+        <CaloHitListName>CaloHitListW</CaloHitListName>
+        <MCParticleListName>Input</MCParticleListName>
+        <PfoListName>MyFirstParticlesW</PfoListName>
+        <PrintAllToScreen>true</PrintAllToScreen>
+        <PrintMatchingToScreen>true</PrintMatchingToScreen>
+        <WriteToTree>false</WriteToTree>
+        <OutputTree>Validation</OutputTree>
+        <OutputFile>Validation.root</OutputFile>
+        <MinPrimaryGoodViews>1</MinPrimaryGoodViews>
+    </algorithm>    
+```
+
+## Exercise 4: Slide Updates
+
+* Slide 4: The vector method `count` no longer exists. The relevant code is asking 'is this cluster in this vector'. We can instead use std::find and create a bool such as `const bool isParentDefunct(std::find(defunctClusters.begin(), defunctClusters.end(), pParentCluster) != defunctClusters.end());`. If the cluster is found in the list, then std::find will return an iterator to that element. If not, std::find will return an iterator to the end of the list. So, change the if statement to use the boolean and make the same changes to the latter call to count.
+* Slide 4: Again, replace `insert` with `push_back`.
+* Slide 4: Again, you'll have to add the `"larpandoracontent/LArHelpers/LArClusterHelper.h"` header file and the `lar_content` namespace.
+* Slide 12: Add m_maxImpactL and m_maxImpactT to .h, ReadSettings, the constructor and the .xml.
+* Slide 13: Change insert to push_back
+* Slide 18: Change
+
+```
+<algorithm type = "LArEventValidation">
+ <CaloHitListName>CaloHitListW</CaloHitListName>
+ <MCParticleListName>MCParticleList3D</MCParticleListName>
+ <PfoListName>MyFirstParticlesW</PfoListName>
+ <NeutrinoInducedOnly>true</NeutrinoInducedOnly>
+ <PrintAllToScreen>true</PrintAllToScreen>
+ <PrintMatchingToScreen>true</PrintMatchingToScreen>
+ <VisualizeMatching>false</VisualizeMatching>
+ <MatchingMinPrimaryHits>15</MatchingMinPrimaryHits>
+ <MatchingMinSharedHits>5</MatchingMinSharedHits>
+ <WriteToTree>false</WriteToTree>
+ </algorithm>
+```
+
+
+# Pandora Exercise 4: 
