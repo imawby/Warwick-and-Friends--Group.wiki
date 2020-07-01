@@ -164,7 +164,17 @@ We must now add the line `export FW_SEARCH_PATH=MY_TEST_AREA/LArMachineLearningD
 * Slide 22: Make sure you register the algorithm factory exactly where it tells you to!
 * Slide 23: You can use `make -j4 install` for a faster build.
 * Slide 24: Geometry xml files can be found in the `$MY_TEST_AREA/LArReco/geometry/` directory, pick the xml script that is relevant to your events (for this workshop use PandoraGeometry_DUNEFD_1x2x6.xml). For interest, this geometry file corresponds to the DUNE FD test volume, a much smaller version of the DUNE FD the dimensions are in units of APAs. 
-* Slide 24: Event files can be found in the `/storage/epp2/phrwdg/Dune/michel/event_samples` directory. Pick any file with the .pndr extension.
+* Slide 24: Some event files have been created by Mousam and can be found in the `/storage/epp2/phrwdg/Dune/michel/event_samples` directory. Pick any file with the .pndr extension.
+
+### Other Event Files
+
+As a group, we usually store the event files that we run our reconstruction on in the area `/storage/dune`. Here is a brief overview of the contents of the directories you'll find in this area and the corresponding geometry files you'll need to use to run them:
+
+* dune10kt_1x2x6_mcc11-0_samples: MC neutrino events in the DUNE FD test volume. This directory includes event files with and without hit width information. The 'nu' directory refers to muon neutrinos. (PandoraGeometry_DUNEFD_1x2x6.xml)
+* protodune-sp_mcc12-0_samples: MC cosmic ray muon + testbeam events in the ProtoDUNE detector. In this directory the different energies correspond to the energy of the testbeam. (PandoraGeometry_ProtoDUNE.xml)
+* DUNEFD_FullGeometry_SingleCRMuons: MC single high energy CR muon events in the full geometry DUNE FD (I often refer to them as 'viktor's events'). As a heads up, a lot of the events are empty. (PandoraGeometry_DUNEFD.xml)
+* protodune_data: Real data cosmic ray muon + testbeam events in the ProtoDUNE detector. (PandoraGeometry_ProtoDUNE.xml)
+
 
 ## Exercise 2: Slide Updates
 
