@@ -11,7 +11,7 @@ This is the main job submission script that issues calls to `sbatch`. Here I req
 
 for job in {1..304}; do
     for mom in 7GeV; do
-        sbatch -p epp --ntasks=1 --mem-per-cpu=2012 --tmp=1G --time=10:00:00 ./node_script.sh $job $mom
+        sbatch -p epp --ntasks=1 --mem-per-cpu=2012 --time=10:00:00 ./node_script.sh $job $mom
     done
 done
 ```
@@ -68,7 +68,7 @@ As in the standard case, you split the tasks into two scripts: the script that y
 ```
 #!/bin/bash
 
-sbatch -p epp --ntasks=1 --mem-per-cpu=2012 --tmp=1G --time=10:00:00 --array=1-304 ./node_array_script.sh 7GeV
+sbatch -p epp --ntasks=1 --mem-per-cpu=2012 --time=10:00:00 --array=1-304 ./node_array_script.sh 7GeV
 ```
 
 Most of the arguments specified are identical to the standard case, but then, instead of looping over a set of variables and submitting a job for each one, you submit every job in a single call by using the the `--array` argument. So, in this case I submit 304 jobs, with task IDs from 1 to 304. The task ID specification is flexible and can take any non-negative integer value, up to some (very large) maximum value determined by the cluster. So, if you want to submit 10 jobs with task IDs for 20-29, you can - you can even specify step sizes like 1-10:2, or individual IDs as comma separated lists (very useful for rerunning specific failed jobs). Note that I now only pass the momentum as an argument, the job variable is now handled by the execution node's script.
