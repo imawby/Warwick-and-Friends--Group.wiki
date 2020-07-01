@@ -163,7 +163,7 @@ We must now add the line `export FW_SEARCH_PATH=MY_TEST_AREA/LArMachineLearningD
 
 * Slide 22: Make sure you register the algorithm factory exactly where it tells you to!
 * Slide 23: You can use `make -j4 install` for a faster build
-* Slide 24: Geometry xml files can be found in the directory `$MY_TEST_AREA/LArReco/geometry/`, pick the xml script that is relevant to your events
+* Slide 24: Geometry xml files can be found in the directory `$MY_TEST_AREA/LArReco/geometry/`, pick the xml script that is relevant to your events, event files can be found `/storage/epp2/phrwdg/Dune/michel/event_samples` pick a file with the .pndr extension
 
 ## Exercise 2: Slide Updates
 
