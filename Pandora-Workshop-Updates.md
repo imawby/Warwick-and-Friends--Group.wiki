@@ -157,7 +157,7 @@ cd $MY_TEST_AREA
 git clone https://github.com/PandoraPFA/LArMachineLearningData.git
 ```
 
-We must now add the line `export FW_SEARCH_PATH=MY_TEST_AREA/LArMachineLearningData:$FW_SEARCH_PATH` to our setup.sh script so that Pandora is able to 'see' the LArMachineLearningData repository. 
+We must now add the line `export FW_SEARCH_PATH=$MY_TEST_AREA/LArMachineLearningData:$FW_SEARCH_PATH` to our setup.sh script so that Pandora is able to 'see' the LArMachineLearningData repository. 
 
 ## Exercise 2: General Comments
 
@@ -300,3 +300,50 @@ If you are using a ProtoDUNE testbeam event OR an event that you have created, t
 * Slide 15: This code replaces that which you just added under the line `// TODO - Make decisions`.
 * Slide 15: Some more calls to `insert` to replace
 * Slide 18: See the above notes about the LArEventValidation algorithm, although hopefully you've left you code in the .xml file. We will have to change it.. First, remove the line `<MinPrimaryGoodViews>2</MinPrimaryGoodViews>` (we only had that in previously because we had created a pfo with hits in a single view). As we have now clustered the hits in all views we can now examine all 2D hits, so change `<CaloHitListName>CaloHitListW</CaloHitListName>` to `<CaloHitListName>CaloHitList2D</CaloHitListName>` and update the pfo list we are examining to `<PfoListName>MyParticles</PfoListName>`.
+
+# Pandora Exercise 7: 
+
+## Exercise 7: Slide Updates
+
+* Slide 4: The .xml file `PandoraSettings_MicroBooNE_SingleNeutrino.xml`. But we can get a similar one, copy over the file `$MY_TEST_AREA/LArReco/settings/PandoraSettings_Neutrino_DUNEFD.xml` into your `$MY_TEST_AREA/WorkshopContent/settings/` directory (i'm assuming that your events are in the DUNE FD. If this isn't true, pick the relevant .xml for your detector that contained the word `Neutrino` or `Testbeam`). Okay, now copy the LArEventReading section of code and paste it underneath the `<!-- GLOBAL SETTINGS -->` block of the `$MY_TEST_AREA/LArReco/settings/PandoraSettings_Neutrino_DUNEFD.xml` file. You should have this (Event (Geometry) file name will definitely (likely) be different to mine...).
+
+```
+<pandora>
+    <!-- GLOBAL SETTINGS -->
+    <IsMonitoringEnabled>true</IsMonitoringEnabled>
+    <ShouldDisplayAlgorithmInfo>false</ShouldDisplayAlgorithmInfo>
+    <SingleHitTypeClusteringMode>true</SingleHitTypeClusteringMode>
+
+    <!-- ALGORITHM SETTINGS -->
+    <algorithm type = "LArEventReading">
+        <EventFileNameList>/Users/isobelmawby/viktorEvents/stillToFix/1/Event483.xml</EventFileNameList>
+        <GeometryFileName>/Users/isobelmawby/Pandora/LArReco/geometry/PandoraGeometry_DUNEFD.xml</GeometryFileName>
+        <SkipToEvent>0</SkipToEvent>
+        <UseLArCaloHits>false</UseLArCaloHits>
+    </algorithm>
+    
+    <!-- ALGORITHM SETTINGS -->
+    <algorithm type = "LArPreProcessing">
+        <OutputCaloHitListNameU>CaloHitListU</OutputCaloHitListNameU>
+        <OutputCaloHitListNameV>CaloHitListV</OutputCaloHitListNameV>
+        <OutputCaloHitListNameW>CaloHitListW</OutputCaloHitListNameW>
+        <FilteredCaloHitListName>CaloHitList2D</FilteredCaloHitListName>
+        <CurrentCaloHitListReplacement>CaloHitList2D</CurrentCaloHitListReplacement>
+    </algorithm>
+
+    <!-- TwoDReconstruction -->
+    <algorithm type = "LArClusteringParent">
+        <algorithm type = "LArTrackClusterCreation" description = "ClusterFormation"/>
+        <InputCaloHitListName>CaloHitListU</InputCaloHitListName>
+        <ClusterListName>ClustersU</ClusterListName>
+        <ReplaceCurrentCaloHitList>true</ReplaceCurrentCaloHitList>
+        <ReplaceCurrentClusterList>true</ReplaceCurrentClusterList>
+    </algorithm>
+
+etc...
+
+```
+ 
+Now when we run Pandora, we will use type the command '$MY_TEST_AREA/WorkshopContent/bin/PandoraWorkshop -i $MY_TEST_AREA/WorkshopContent/settings/PandoraSettings_Neutrino_DUNEFD.xml -n 1' into our terminal. 
+
+If, you now see the line `Unable to find file  PandoraBdt_v03_15_02.xml in any path specified by environment variable FW_SEARCH_PATH` it is because you (like me) have forgotten to add `export FW_SEARCH_PATH=$MY_TEST_AREA/LArMachineLearningData:$FW_SEARCH_PATH` to your setup.sh script. So add it in, close your terminal and run `source setup.sh` (this should solve your problem, if not check typos!).
