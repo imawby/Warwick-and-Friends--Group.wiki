@@ -243,6 +243,14 @@ PANDORA_RETURN_RESULT_IF_AND_IF(STATUS_CODE_SUCCESS, STATUS_CODE_NOT_FOUND, !=, 
 * I'll remind you to add `#include "workshopcontent/Algorithms/MyClusterMergingAlgorithm.h" and	``PANDORA_THROW_RESULT_IF(pandora::STATUS_CODE_SUCCESS, !=, PandoraApi::RegisterAlgorithmFactory(*pPandora, "MyClusterMerging", new workshop_content::MyTestAlgorithm::Factory));` to `$MY_TEST_AREA/WorkshopContent/workshopcontent/Test/PandoraWorkshop.cc` because I forgot... If you see the error `Algorithm type 'MyClusterMerging' not registered with pandora algorithm manager.` you've probably forgotten to do this. Also, don't forget to run the cmake command as well as `make -j4 install`!
 * Slide 17: If you've used my build you'll find the `LArTwoDSlidingFitResult` header in the `$MY_TEST_AREA/LArContent/larpandoracontent/LArObjects/` direction. Also, m_slidingFitWindow = 20 is usually a good value to use.
 * If you get the error `MyClusterMergingAlgorithm::AreClustersAssociated STATUS_CODE_NOT_FOUND` it is probably because the function `LArPointingClusterHelper::GetClosestVertices` cannot find a pair of closest vertices that make sense (for example if one cluster lies within another). This is probably because you've picked really high values of impactL and impactT. You can visualise the clusters and find a suitable value or just happily ignore the error...
+
+## Exercise 4: Slide Updates
+
+* Slide 4: The vector method `count` no longer exists. The relevant code is asking 'is this cluster in this vector'. We can instead use std::find and create a bool such as `const bool isParentDefunct(std::find(defunctClusters.begin(), defunctClusters.end(), pParentCluster) != defunctClusters.end());`. If the cluster is found in the list, then std::find will return an iterator to that element. If not, std::find will return an iterator to the end of the list. So, change the if statement to use the boolean and make the same changes to the latter call to count.
+* Slide 4: Again, replace `insert` with `push_back`.
+* Slide 4: Again, you'll have to add the `"larpandoracontent/LArHelpers/LArClusterHelper.h"` header file and the `lar_content` namespace.
+* Slide 12: Add m_maxImpactL and m_maxImpactT to .h, ReadSettings, the constructor and the .xml.
+* Slide 13: Change insert to push_back
 * Slide 18: The LArEventValidation algorithm has since been upgrade to two separate algorithms: the LArNeutrinoEventValidation algorithm and LArTestBeamEventValidation algorithm. You have to answer the question 'What is my event?'. If the answer is 'A neutrino event' then just put this in your .xml file
 
 ```
@@ -276,29 +284,8 @@ If you are using a ProtoDUNE testbeam event OR an event that you have created, t
     </algorithm>    
 ```
 
-## Exercise 4: Slide Updates
+# Pandora Exercise 5: 
 
-* Slide 4: The vector method `count` no longer exists. The relevant code is asking 'is this cluster in this vector'. We can instead use std::find and create a bool such as `const bool isParentDefunct(std::find(defunctClusters.begin(), defunctClusters.end(), pParentCluster) != defunctClusters.end());`. If the cluster is found in the list, then std::find will return an iterator to that element. If not, std::find will return an iterator to the end of the list. So, change the if statement to use the boolean and make the same changes to the latter call to count.
-* Slide 4: Again, replace `insert` with `push_back`.
-* Slide 4: Again, you'll have to add the `"larpandoracontent/LArHelpers/LArClusterHelper.h"` header file and the `lar_content` namespace.
-* Slide 12: Add m_maxImpactL and m_maxImpactT to .h, ReadSettings, the constructor and the .xml.
-* Slide 13: Change insert to push_back
-* Slide 18: Change
-
-```
-<algorithm type = "LArEventValidation">
- <CaloHitListName>CaloHitListW</CaloHitListName>
- <MCParticleListName>MCParticleList3D</MCParticleListName>
- <PfoListName>MyFirstParticlesW</PfoListName>
- <NeutrinoInducedOnly>true</NeutrinoInducedOnly>
- <PrintAllToScreen>true</PrintAllToScreen>
- <PrintMatchingToScreen>true</PrintMatchingToScreen>
- <VisualizeMatching>false</VisualizeMatching>
- <MatchingMinPrimaryHits>15</MatchingMinPrimaryHits>
- <MatchingMinSharedHits>5</MatchingMinSharedHits>
- <WriteToTree>false</WriteToTree>
- </algorithm>
-```
-
-
-# Pandora Exercise 4: 
+## Exercise 5: General Comments
+* Slide 4: `larpandoracontent/LArUtility/NeutrinoParentAlgorithm.cc` no longer exists, neither does the examples in ` $MY_TEST_AREA/WorkshopContent/scripts/uboone/`. I think that in 'real Pandora' we always choose strategy 1, that is we cluster the U, V and W hits in isolation and repeat the same cluster block three times with a different input CaloHit list each time.
+* Slide 6: You'll likely see the error `VisualMonitoringAlgorithm: pfo list MyParticles unavailable.` and, if you've kept the EventValidation algorithm in, you'll get an exception thrown. This is just because we haven't actually created any pfos and so the list MyParticles doesn't actually exist yet...
