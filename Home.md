@@ -13,6 +13,9 @@ These pages are here to provide useful information on a variety of topics releva
 [Code Style Guide](https://github.com/imawby/Warwick-Group/wiki/Pandora-Coding-Style) The Pandora coding style (please flag anything you think is missing)
 
 [Building Pandora with LibTorch support](https://github.com/imawby/Warwick-Group/wiki/Building-Pandora-with-LibTorch) Instructions for building Pandora with LibTorch.
+
+[Pandora profiling with VTune](https://github.com/imawby/Warwick-Group/wiki/Pandora-profiling-with-VTune) Instruction for profiling (e.g. get list of top hotspots) with VTune on CERN lxplus machines.
+
 ## dunetpc
 [Quick setup of dunetpc](https://github.com/imawby/Warwick-Group/wiki/Setting-up-dunetpc-in-one-line) Instructions for setting up dunetpc with a single command.
 ## Event generation
