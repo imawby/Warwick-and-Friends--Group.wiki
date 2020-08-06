@@ -10,7 +10,7 @@ Install Pandora, but skip monitoring by setting `-DPANDORA_MONITORING=OFF` in th
 To be able to use vtune:
 > source /cvmfs/projects.cern.ch/intelsw/psxe/linux/all-setup.sh
 
-Now you should be well setup to run vtune. As mentioned above, there are two ways to run vtune, documented below.
+Now you should be well setup to run vtune. As mentioned above, there is an option to run vtune with or without the graphic interface. The latter produces a more in-depth report that can be accessed in several ways. Both options are documented below.
 
 # Run vtune via GUI
 This option can be launched with the `vtune-gui &` command (the & here allows you to keep using the terminal while the interface is running)
