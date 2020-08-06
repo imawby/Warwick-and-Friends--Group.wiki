@@ -12,7 +12,7 @@ To be able to use vtune:
 
 Now you should be well setup to run vtune. As mentioned above, there are two ways to run vtune, documented below.
 
-# Run vtune via the GUI
+# Run vtune via GUI
 This option can be launched with the `vtune-gui &` command (the & here allows you to keep using the terminal while the interface is running)
 
 # Run vtune via command-line
