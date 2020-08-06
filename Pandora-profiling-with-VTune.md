@@ -16,3 +16,4 @@ Now you should be well setup to run vtune. As mentioned above, there are two way
 
 * via command-line, with the following command:
 > vtune -collect hotspots -knob sampling-mode=sw -- LArReco/bin/PandoraInterface -r AllHitsCR -i LArReco/settings/PandoraSettings_Master_ProtoDUNE.xml -g LArReco/geometry/Pandora_Geometry_DP.xml -e Pandora_Events_0.pndr
+Where all of the options PandoraInterface options should be adapted for your specific case.
