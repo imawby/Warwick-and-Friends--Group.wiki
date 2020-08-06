@@ -26,6 +26,8 @@ By clicking on `3`, a new window appears, where the binaries/symbols and source 
 [[Images/vtune_1.png]]
 [[Images/vtune_2.png]]
 
+[[Images/vtune_3.png]]
+
 # Run vtune via command-line
 
 This option can be launched via the following command:
