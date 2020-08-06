@@ -12,7 +12,7 @@ To be able to use vtune:
 
 Now you should be well setup to run vtune. As mentioned above, there are two ways to run vtune:
 
-* via the graphic user interface, which can be launched with the `vtune-gui &` command (the & here allows you to keep using the terminal while the interface is running)
+* via the GUI, which can be launched with the `vtune-gui &` command (the & here allows you to keep using the terminal while the interface is running)
 
 * via command-line, with the following command:
 > vtune -collect hotspots -knob sampling-mode=sw -- LArReco/bin/PandoraInterface -r AllHitsCR -i LArReco/settings/PandoraSettings_Master_ProtoDUNE.xml -g LArReco/geometry/Pandora_Geometry_DP.xml -e Pandora_Events_0.pndr
