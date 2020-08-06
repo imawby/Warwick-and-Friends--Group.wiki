@@ -15,7 +15,13 @@ Now you should be well setup to run vtune. As mentioned above, there is an optio
 # Run vtune via GUI
 This option can be launched with the `vtune-gui &` command (the & here allows you to keep using the terminal while the interface is running)
 
+PandoraInterface application and options must be specified in the `Launch Application` panel (see picture below). In particular:
+1. Specify the path to the application here
+1. Specify the options here
+
 [[Images/vtune_0.png]]
+
+By clicking on `3`, a new window appears, where the binaries/symbols and source can be specified (see picture below). The arrow button highlighted by `Start!` in the image above launches the profiling.
 
 # Run vtune via command-line
 
