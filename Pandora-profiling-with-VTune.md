@@ -26,6 +26,10 @@ By clicking on `3`, a new window appears, where the binaries/symbols and source 
 [[Images/vtune_1.png]]
 [[Images/vtune_2.png]]
 
+When the profiling has finished, a window similar to the one below will open. Here, `Elapsed Time` gives the total time that it took to run the executable, while `Top hotspots` shows the five processes responsible for most of the execution time. An extensive list of processes time usage can be found by navigating either the `Bottom-up` or `Top-down tree` menus, accessible via the buttons indicated by arrows in the image.
+
+To return to the analysis configuration, click the corresponding button circled in red in the image.
+
 [[Images/vtune_3.png]]
 
 # Run vtune via command-line
@@ -33,7 +37,7 @@ By clicking on `3`, a new window appears, where the binaries/symbols and source 
 This option can be launched via the following command:
 > vtune -collect hotspots -knob sampling-mode=sw -- LArReco/bin/PandoraInterface -r AllHitsCR -i LArReco/settings/PandoraSettings_Master_ProtoDUNE.xml -g LArReco/geometry/Pandora_Geometry_DP.xml -e Pandora_Events_0.pndr
 
-Where all of the options PandoraInterface options should be adapted for the specific job you wan to run.
+Where all of the PandoraInterface parameters should be adapted for the specific job you wan to run.
 
 You can then export the csv file with the results via the command:
 > vtune -R hotspots -report-output MyReport.csv -format csv -csv-delimiter tab
