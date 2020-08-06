@@ -15,6 +15,8 @@ Now you should be well setup to run vtune. As mentioned above, there is an optio
 # Run vtune via GUI
 This option can be launched with the `vtune-gui &` command (the & here allows you to keep using the terminal while the interface is running)
 
+[[Images/vtune_0.png]]
+
 # Run vtune via command-line
 
 This option can be launched via the following command:
