@@ -21,9 +21,10 @@ PandoraInterface application and parameters must be specified in the `Launch App
 
 [[Images/vtune_0.png]]
 
-By clicking on `3`, a new window appears, where the binaries/symbols and source can be specified (see picture below). The arrow button highlighted by `Start!` in the image above launches the profiling.
+By clicking on `3`, a new window appears, where the binaries/symbols and source can be specified (see pictures below). The arrow button highlighted by `Start!` in the image above launches the profiling.
 
 [[Images/vtune_1.png]]
+[[Images/vtune_2.png]]
 
 # Run vtune via command-line
 
