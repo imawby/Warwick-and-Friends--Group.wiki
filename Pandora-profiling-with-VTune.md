@@ -10,10 +10,17 @@ Install Pandora, but skip monitoring by setting `-DPANDORA_MONITORING=OFF` in th
 To be able to use vtune:
 > source /cvmfs/projects.cern.ch/intelsw/psxe/linux/all-setup.sh
 
-Now you should be well setup to run vtune. As mentioned above, there are two ways to run vtune:
+Now you should be well setup to run vtune. As mentioned above, there are two ways to run vtune, documented below.
 
-* via the GUI, which can be launched with the `vtune-gui &` command (the & here allows you to keep using the terminal while the interface is running)
+# Run vtune via the GUI
+This option can be launched with the `vtune-gui &` command (the & here allows you to keep using the terminal while the interface is running)
 
-* via command-line, with the following command:
+# Run vtune via command-line
+
+This option can be launched via the following command:
 > vtune -collect hotspots -knob sampling-mode=sw -- LArReco/bin/PandoraInterface -r AllHitsCR -i LArReco/settings/PandoraSettings_Master_ProtoDUNE.xml -g LArReco/geometry/Pandora_Geometry_DP.xml -e Pandora_Events_0.pndr
+
 Where all of the options PandoraInterface options should be adapted for your specific case.
+
+You can then export the csv file with the results via the command:
+> vtune -R hotspots -report-output MyReport.csv -format csv -csv-delimiter tab
