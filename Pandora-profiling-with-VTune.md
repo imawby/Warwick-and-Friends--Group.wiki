@@ -15,12 +15,22 @@ Now you should be well setup to run vtune. As mentioned above, there is an optio
 # Run vtune via GUI
 This option can be launched with the `vtune-gui &` command (the & here allows you to keep using the terminal while the interface is running)
 
+PandoraInterface application and parameters must be specified in the `Launch Application` panel (see picture below). In particular:
+1. Specify the path to the application here
+1. Specify the parameters here
+
+[[Images/vtune_0.png]]
+
+By clicking on `3`, a new window appears, where the binaries/symbols and source can be specified (see picture below). The arrow button highlighted by `Start!` in the image above launches the profiling.
+
+[[Images/vtune_1.png]]
+
 # Run vtune via command-line
 
 This option can be launched via the following command:
 > vtune -collect hotspots -knob sampling-mode=sw -- LArReco/bin/PandoraInterface -r AllHitsCR -i LArReco/settings/PandoraSettings_Master_ProtoDUNE.xml -g LArReco/geometry/Pandora_Geometry_DP.xml -e Pandora_Events_0.pndr
 
-Where all of the options PandoraInterface options should be adapted for your specific case.
+Where all of the options PandoraInterface options should be adapted for the specific job you wan to run.
 
 You can then export the csv file with the results via the command:
 > vtune -R hotspots -report-output MyReport.csv -format csv -csv-delimiter tab
