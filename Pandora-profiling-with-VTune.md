@@ -30,7 +30,7 @@ When the profiling has finished, a window similar to the one below will open. He
 
 To return to the analysis configuration, click the corresponding button circled in red in the image.
 
-[[Images/vtune_3.png]]
+[[Images/vtune_4.png]]
 
 # Run vtune via command-line
 
