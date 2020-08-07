@@ -19,14 +19,14 @@ PandoraInterface application and parameters must be specified in the `Launch App
 1. Specify the path to the application here
 1. Specify the parameters here
 
-[[Images/vtune_0.png]]
+[[Images/vtune_5.png]]
 
 By clicking on `3`, a new window appears, where the binaries/symbols and source can be specified (see pictures below). The arrow button highlighted by `Start!` in the image above launches the profiling.
 
 [[Images/vtune_1.png]]
 [[Images/vtune_2.png]]
 
-When the profiling has finished, a window similar to the one below will open. Here, `Elapsed Time` gives the total time that it took to run the executable, while `Top hotspots` shows the five processes responsible for most of the execution time. An extensive list of processes time usage can be found by navigating either the `Bottom-up` or `Top-down tree` menus, accessible via the buttons indicated by arrows in the image.
+When the profiling has finished, a window similar to the one below will open. Here, `Elapsed Time` gives the total time that it took to run the executable, while `Top hotspots` shows the five processes responsible for most of the execution time. An extensive list of processes time usage can be found by navigating either the `Bottom-up`, `Top-down tree` or `Caller/Callee` menus, accessible via the buttons indicated by arrows in the image.
 
 To return to the analysis configuration, click the corresponding button circled in red in the image.
 
