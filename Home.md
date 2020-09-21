@@ -3,8 +3,6 @@
 These pages are here to provide useful information on a variety of topics relevant to Pandora development.
 
 ## Pandora
-[EPP CoW example scripts](https://github.com/imawby/Warwick-Group/wiki/EPP-CoW) A simple example using the dedicated EPP CoW, making use of disk local to the worker node.
-
 [How-To](https://github.com/imawby/Warwick-Group/wiki/Pandora-How-To) Guides (very much under construction, feel free to add!) to various useful procedures for getting things done in Pandora:
 * Reconstruction options - The basic flags and what gets set
 * Creating PNDR files from ROOT reco files
@@ -35,3 +33,8 @@ These pages are here to provide useful information on a variety of topics releva
 [SAMWeb](https://github.com/imawby/Warwick-Group/wiki/SAMWeb) File searching/listing, and definitions. 
 ## bash
 [Enhanced history search](bash_history) Focused navigation through command history.
+
+## Scripts
+[EPP CoW example scripts](https://github.com/imawby/Warwick-Group/wiki/EPP-CoW) A simple example using the dedicated EPP CoW, making use of disk local to the worker node.
+
+[Whitespace removal tool](https://github.com/imawby/Warwick-Group/wiki/EPP-CoW) A script for removing excess whitespace from source files.
