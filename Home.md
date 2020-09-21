@@ -37,4 +37,4 @@ These pages are here to provide useful information on a variety of topics releva
 ## Scripts
 [EPP CoW example scripts](https://github.com/imawby/Warwick-Group/wiki/EPP-CoW) A simple example using the dedicated EPP CoW, making use of disk local to the worker node.
 
-[Whitespace removal tool](https://github.com/imawby/Warwick-Group/wiki/Whitespace) A script for removing excess whitespace from source files.
+[Whitespace removal tool](https://github.com/imawby/Warwick-Group/wiki/Whitespace-removal-tool) A script for removing excess whitespace from source files.
