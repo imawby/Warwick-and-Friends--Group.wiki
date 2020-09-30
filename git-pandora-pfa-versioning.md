@@ -1,0 +1,1 @@
+As new versions of the various Pandora repositories are released, the PandoraPFA metadata package needs to be updated to reflect the changes.
