@@ -1,3 +1,21 @@
+## TLDR
+**Only intended for people that just need a reminder.**
+
+```
+# On an up-to-date master branch of PandoraPFA
+# Update the PandoraPFA version in CMakeLists.txt and update ChangeLog.txt.
+git add CMakeLists.txt ChangeLog.txt
+git commit -m "Update version and ChangeLog"
+git checkout -b feature/dummy
+# Update Pandora repository versions in CMakeLists.txt to specific versions
+git add CMakeLists.txt
+git commit -m "Update dependencies"
+git tag -a vAB-CD-EF -m "vAB-CD-EF"
+git push --tags origin
+git branch -D feature/dummy
+```
+
+## The long version
 As new versions of the various Pandora repositories are released, the PandoraPFA metadata package needs to be updated to reflect the changes. The process for updating and tagging the metadata package is a little different as compared to the other repositories.
 
 The principle reason for this is that we want the master branch to always reflect the latest version of any relevant Pandora repository, but if a specific version of the metadata repository is requested, then a specific, consistent set of Pandora repository versions should be linked. As a result, the master branch should always retain repository version information in the CMakeLists.txt file of the form
