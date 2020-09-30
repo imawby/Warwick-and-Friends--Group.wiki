@@ -41,4 +41,5 @@ These pages are here to provide useful information on a variety of topics releva
 
 ### git Guide
 Below are links to descriptions for how to perform certain tasks in git. This is mainly aimed at people responsible for the maintenance of the Pandora repositories, but may have some useful tips for general use as well.
+
 [PandoraPFA versioning](https://github.com/imawby/Warwick-Group/wiki/git-pandora-pfa-versioning)
