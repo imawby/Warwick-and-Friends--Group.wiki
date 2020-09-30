@@ -52,4 +52,44 @@ You can now commit and push these changes to the remote repository and move on t
 
 ## Tagging
 
-To tag the new version of PandoraPFA
+To tag the new version of PandoraPFA, you'll want to create a new branch from your latest commit. It doesn't really matter what you call this branch, because the branch itself **will not be pushed**. For this explanation we'll use:
+
+```
+git checkout -b feature/dummy
+```
+
+Now we need to update the CMakeLists.txt file to reflect specific Pandora repository versions. Where previously all of the Pandora repositories specified origin/master, you should update them to reflect the versions specified in the ChangeLog. For example (again, note the underscores in LArContent):
+
+```
+set(PandoraSDK_version "v03-04-01")
+set(PandoraMonitoring_version "v03-05-00")
+set(LArContent_version "v03_20_00")
+set(LCContent_version "v03-01-06")
+set(ExampleContent_version "v03-01-00")
+```
+
+With those changes made, you can commit the changes on this new branch, but **don't push**. Instead, we want to tag this new commit with the appropriate PandoraPFA version, in this case v03-17-00:
+
+```
+git tag -a v03-17-00 -m "v03-17-00"
+```
+
+You can check that the commit is correctly tagged using:
+
+```
+git log --decorate --oneline --graph
+```
+
+and look for the appropriate tag appearing next to your most recent commit (you could also run a git diff against the previous tag to ensure all of the changes look correct). If you're happy, you can run
+
+```
+git push --tags origin
+```
+
+and that tag will now be pushed to the remote repo, without the branch, leaving the master branch pointing at the origin/master branches for the other repositories. Finally, if you might continue to make use of this workspace, you can delete the dummy branch:
+
+```
+git branch -D feature/dummy
+```
+
+All done!
