@@ -13,7 +13,7 @@ git push origin master
 ***
 
 ## The long version
-LArSoft has its own dependency specification making use of the product_deps file in the ups folder of Pandora repositories. We **never** update these, but when we issue releases, and also, particularly for LArPandora, when changes are made upstream in LArSoft repositories, it's necessary to ensure that the master branch of Pandora's repository syncs up with LArSoft's develop branches.
+LArSoft has its own dependency specification making use of the product_deps file in the ups folder of Pandora repositories. We **never** update these, but when we issue releases, and also, particularly for LArPandora, when changes are made upstream in LArSoft repositories, it's necessary to ensure that the master branch of Pandora's repository syncs up with LArSoft's develop branches (essentially bringing in these dependency updates - occasionally there may be more substantive changes).
 
 * Pandora repositories:
 
@@ -29,7 +29,7 @@ LArSoft has its own dependency specification making use of the product_deps file
 
 **It is extremely important that the repository histories remain in sync, or we'll be storing up maintenance headaches.**
 
-As such, after each release, and at regular periods outside of releases, we should ensure that the repositories agree. If this is maintained correctly, it's a straight forward procedure (and the following assumes resyncs have been performed regularly).
+As such, after each release, and at regular periods outside of releases, we should ensure that the repositories agree. Essentially, it is the responsibility of the Pandora team to ensure that our repositories match the LArSoft repositories. If this is maintained correctly, it's a straight forward procedure (and the following assumes resyncs have been performed regularly).
 
 The example below is for LArContent, but the same procedure applies for LArPandora.
 
