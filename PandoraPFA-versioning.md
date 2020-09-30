@@ -15,6 +15,8 @@ git push --tags origin
 git branch -D feature/dummy
 ```
 
+***
+
 ## The long version
 As new versions of the various Pandora repositories are released, the PandoraPFA metadata package needs to be updated to reflect the changes. The process for updating and tagging the metadata package is a little different as compared to the other repositories.
 
