@@ -38,3 +38,7 @@ These pages are here to provide useful information on a variety of topics releva
 [EPP CoW example scripts](https://github.com/imawby/Warwick-Group/wiki/EPP-CoW) A simple example using the dedicated EPP CoW, making use of disk local to the worker node.
 
 [Whitespace removal tool](https://github.com/imawby/Warwick-Group/wiki/Whitespace-removal-tool) A script for removing excess whitespace from source files.
+
+### git Guide
+Below are links to descriptions for how to perform certain tasks in git. This is mainly aimed at people responsible for the maintenance of the Pandora repositories, but may have some useful tips for general use as well.
+[PandoraPFA versioning](https://github.com/imawby/Warwick-Group/wiki/git-pandora-pfa-versioning)
