@@ -6,6 +6,7 @@
 # Update the PandoraPFA version in CMakeLists.txt and update ChangeLog.txt.
 git add CMakeLists.txt ChangeLog.txt
 git commit -m "Update version and ChangeLog"
+git push origin master
 git checkout -b feature/dummy
 # Update Pandora repository versions in CMakeLists.txt to specific versions
 git add CMakeLists.txt
