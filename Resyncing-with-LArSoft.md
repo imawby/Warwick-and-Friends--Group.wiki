@@ -5,7 +5,7 @@
 git clone https://github.com/PandoraPFA/LArContent.git
 cd LArContent
 git remote add upstream https://github.com/LArSoft/larpandoracontent.git
-git fetch upstream --all
+git fetch upstream
 git pull upstream/develop
 git push origin master
 ```
@@ -64,7 +64,7 @@ upstream	https://github.com/LArSoft/larpandoracontent.git (push)
 Now execute a fetch from the upstream repository to ensure you have all of the latest changes from upstream branches:
 
 ```
-git fetch upstream --all
+git fetch upstream
 ```
 
 Then you can pull the changes from the develop branch in the upstream repository into your local master branch.
