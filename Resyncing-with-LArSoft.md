@@ -6,7 +6,7 @@ git clone https://github.com/PandoraPFA/LArContent.git
 cd LArContent
 git remote add upstream https://github.com/LArSoft/larpandoracontent.git
 git fetch upstream
-git pull upstream/develop
+git pull upstream develop
 git push origin master
 ```
 
@@ -70,7 +70,7 @@ git fetch upstream
 Then you can pull the changes from the develop branch in the upstream repository into your local master branch.
 
 ```
-git pull upstream/develop
+git pull upstream develop
 ```
 
 If you run
