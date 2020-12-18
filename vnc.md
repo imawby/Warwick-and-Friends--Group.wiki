@@ -1,6 +1,6 @@
 # Server-side (i.e. the SCRTP) setup
 
-Copy this (need link) file to your Warwick machine. It's just a script, so you can save it wherever you like (I'll assume you created ~/vnc/ and copied it there).
+Copy [this file](https://github.com/imawby/Warwick-Group/blob/master/vncserver) to your Warwick machine. It's just a script, so you can save it wherever you like (I'll assume you created ~/vnc/ and copied it there).
 
 Next, run
 
@@ -8,7 +8,7 @@ Next, run
 which Xvnc
 ```
 
-to determine the location Xvnc on the SCRTP. If it's not `/usr/bin/Xvnc`, you'll need to edit line X to match the path you see (excluding Xvnc itself).
+to determine the location Xvnc on the SCRTP. If it's not `/usr/bin/Xvnc`, you'll need to edit line 33 to match the path you see (excluding Xvnc itself).
 
 Now add the following code to your ~/.bashrc file (or .profile or .bash_profle) on your SCRTP system (you are welcome to change the VNCNUM should you want, or need to, but you must ensure it is consistent thereafter).
 
