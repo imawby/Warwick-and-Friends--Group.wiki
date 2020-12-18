@@ -14,7 +14,7 @@ These pages are here to provide useful information on a variety of topics releva
 
 [Pandora profiling with VTune](https://github.com/imawby/Warwick-Group/wiki/Pandora-profiling-with-VTune) Instruction for profiling (e.g. get list of top hotspots) with VTune on CERN lxplus machines.
 
-## vnc
+## VNC
 [Connecting to SCRTP systems via VNC](https://github.com/imawby/Warwick-Group/wiki/vnc) Instructions for getting VNC setup on the SCRTP (client-side is Mac-centric, but the server-side part on SCRTP should remain unchanged)
 
 ## dunetpc
