@@ -10,7 +10,7 @@ which Xvnc
 
 to determine the location of Xvnc on the SCRTP. If it's not `/usr/bin/Xvnc`, you'll need to edit line 33 of the file you just copied to match the path you see (excluding Xvnc itself).
 
-Now add the following code to your ~/.bashrc file (or .profile or .bash_profle) on your SCRTP system (you are welcome to change the VNCNUM should you want, or need to, but you must ensure it is consistent thereafter).
+Now add the following code to your `~/.bashrc` file (or `.profile` or `.bash_profile`) on your SCRTP system (you are welcome to change the `VNCNUM` should you want, or need to, but you must ensure it is consistent thereafter).
 
 ```
 #VNC stuff
@@ -24,7 +24,7 @@ else
 fi
 ```
 
-Next, enter the command (replacing 90 with the value you chose for VNCNUM above), which will start the server and request that you create a password to access your desktop. Afterwards, it will also ask if you want a view-only password, that's up to you, but I wouldn't. If you forget this password you'll need to kill the server (run `ps` and look for `Xvnc`, then `kill -9 <the Xvnc process id>` and run this command again:
+Next, enter the following command (replacing `90` with the value you chose for `VNCNUM` above), which will start the server and request that you create a password to access your desktop. Afterwards, it will also ask if you want a view-only password, that's up to you, but I wouldn't. If you forget this password you'll need to kill the server (run `ps` and look for `Xvnc`, then `kill -9 <the Xvnc process id>` and run this command again:
 
 ```
 $HOME/vnc/vncserver :90 -localhost -bs
@@ -32,12 +32,14 @@ $HOME/vnc/vncserver :90 -localhost -bs
 
 # Client-side setup (in this case a Mac)
 
-Now, on the system you plan to use to connect to the SCRTP, edit your `$HOME/.ssh/config` and add this (replacing any <xyz> instances with a suitable value for your specific login requirement)
+Now, on the system you plan to use to connect to the SCRTP, edit your `$HOME/.ssh/config` and add this (replacing any <xyz> instances with a suitable value for your specific login requirement):
 
+```
 Host <hostname>
   HostName <hostname>.epp.warwick.ac.uk
   User <your scrtp username>
   LocalForward 5901 localhost:59<the VNCNUM you picked above>
+```
 
 You should now be able to use VNC as follows. In a terminal window, run
 
