@@ -8,7 +8,7 @@ Next, run
 which Xvnc
 ```
 
-to determine the location of Xvnc on the SCRTP. If it's not `/usr/bin/Xvnc`, you'll need to edit line 33 to match the path you see (excluding Xvnc itself).
+to determine the location of Xvnc on the SCRTP. If it's not `/usr/bin/Xvnc`, you'll need to edit line 33 of the file you just copied to match the path you see (excluding Xvnc itself).
 
 Now add the following code to your ~/.bashrc file (or .profile or .bash_profle) on your SCRTP system (you are welcome to change the VNCNUM should you want, or need to, but you must ensure it is consistent thereafter).
 
