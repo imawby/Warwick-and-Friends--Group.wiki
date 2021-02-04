@@ -33,7 +33,7 @@ This recipe may also work on other Unix flavours, provided the relevant system l
     sudo cmake --build . -- -j4
     sudo make install
 
-The `j4` build option specifies the number of CPU cores.
+The `j4` build option specifies the number of CPU cores (in this case 4).
 
 ### Run
 
