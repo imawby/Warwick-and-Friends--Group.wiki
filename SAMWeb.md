@@ -20,6 +20,11 @@ samweb get-metadata <filename>.root                    # View the metadata for a
 ```
 ifdh cp -D <file access URL> .                         # Copy a file to local storage
 ```
+
+## Creating a dataset that's a subset of an existing dataset
+```
+samweb -e dune create-definition <new def name> "defname: <existing def name> with limit 100 
+```
 ***
 
 # What is SAMWeb?
