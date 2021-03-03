@@ -23,7 +23,7 @@ ifdh cp -D <file access URL> .                         # Copy a file to local st
 
 ## Creating a dataset that's a subset of an existing dataset
 ```
-samweb -e dune create-definition <new def name> "defname: <existing def name> with limit 100 
+samweb -e dune create-definition <new def name> "defname: <existing def name> with limit 100" # 100 files from the larger dataset
 ```
 ***
 
