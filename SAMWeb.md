@@ -26,6 +26,11 @@ ifdh cp -D <file access URL> .                         # Copy a file to local st
 samweb -e dune create-definition <new def name> \
    "defname: <existing def name> with limit 100 offset 10" # 100 files from the larger dataset, skipping the first 10
 ```
+
+## Pre-staging a dataset
+```
+samweb prestage-dataset --defname=<def name>
+```
 ***
 
 # What is SAMWeb?
