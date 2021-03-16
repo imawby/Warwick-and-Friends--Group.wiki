@@ -26,8 +26,11 @@ Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/
 # Project.py job submission syntax
 
 In order to access project.py, do:
+
 `source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh`
+
 And then setup a dunetpc release in the usual way, e.g.:
+
 `setup dunetpc v09_17_01 -q e19:prof`
 
 # The Jobsub client syntax
