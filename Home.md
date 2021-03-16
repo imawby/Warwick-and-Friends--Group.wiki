@@ -35,7 +35,7 @@ These pages are here to provide useful information on a variety of topics releva
 
 [SAMWeb](https://github.com/imawby/Warwick-Group/wiki/SAMWeb) File searching/listing, and definitions. 
 
-[Grid submission and project.py]() Instructions and examples to submit jobs on the grid using project.py, and how to monitor them.
+[Grid submission and project.py](https://github.com/imawby/Warwick-Group/wiki/Grid-submission-with-project.py) Instructions and examples to submit jobs on the grid using project.py, and how to monitor them.
 ## bash
 [Enhanced history search](bash_history) Focused navigation through command history.
 
