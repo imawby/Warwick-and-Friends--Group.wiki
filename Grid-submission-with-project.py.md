@@ -10,7 +10,9 @@ These aspects are dealt with in the next sections.
 
 # Xml file structure
 
-The xml file structure consists of different sections. First, a header section, of the form:
+The xml file structure consists of different sections.
+
+First, a **header** section, of the form:
 ```
 <?xml version="1.0"?>                                 #The xml version. Do not change this line
 <!DOCTYPE project [                                   #The document type. Do not change this line
@@ -22,6 +24,11 @@ The xml file structure consists of different sections. First, a header section, 
 Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide), and the full list of options is in the [header of the script](https://cdcvs.fnal.gov/redmine/projects/larbatch/repository/revisions/develop/entry/scripts/project.py)
 
 # Project.py job submission syntax
+
+In order to access project.py, do:
+`source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh`
+And then setup a dunetpc release in the usual way, e.g.:
+`setup dunetpc v09_17_01 -q e19:prof`
 
 # The Jobsub client syntax
 
