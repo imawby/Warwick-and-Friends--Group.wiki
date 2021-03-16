@@ -30,6 +30,39 @@ The following two lines start and end the project element, and all the project e
 </project>
 ```
 
+```
+<!-- Group -->
+<group>dune</group>
+<!-- Project size -->
+<numevents>250000</numevents>
+<!-- Operating System -->
+<os>SL7</os>
+<!-- Batch resources -->
+<resource>DEDICATED,OPPORTUNISTIC</resource>
+```
+
+The LArSoft configuration:
+```
+<!-- Larsoft information -->
+<larsoft>
+  <tag>&release;</tag>                                                 #We are using here the 'release' alias defined in the header!    
+  <qual>e19:prof</qual>                                                #In this and the above line, we specify the release and qualifiers
+</larsoft>
+```
+
+Alternatively, if you want the jobs to run using a custom version of the software that you have installed locally, you can make a tarball of it and specify it. The following line should replace the <tag> and <qual> lines in the above _LArSoft information_ block:
+
+`<local>/pnfs/dune/resilient/users/mbrunett/name.tar</local>` 
+
+Note that in the example above the tarball is stored on _resilient_. Jobs can access this volume quickly - however, it should **not** be used to store the output of jobs, or the logfiles.
+
+A handy command, to be run inside the directory with your custom dev, can be used to make a tarball:
+
+`make_tarball.sh name.tar`
+
+You can then move/copy it to resilient.
+    
+
 Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide), and the full list of options is in the [header of the script](https://cdcvs.fnal.gov/redmine/projects/larbatch/repository/revisions/develop/entry/scripts/project.py)
 
 
