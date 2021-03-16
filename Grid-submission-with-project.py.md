@@ -10,6 +10,15 @@ These aspects are dealt with in the next sections.
 
 # Xml file structure
 
+The xml file structure consists of different sections. First, a header section, of the form:
+```
+<?xml version="1.0"?>                                 #The xml version. Do not change this line
+<!DOCTYPE project [                                   #The document type. Do not change this line
+<!ENTITY file_type "montecarlo">                      #Aliases, that can be used in the rest of the xml. Define any at your convenience
+<!ENTITY run_type "physics">
+<!ENTITY release "v09_17_01">
+<!ENTITY name "projectName">
+```
 Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide), and the full list of options is in the [header of the script](https://cdcvs.fnal.gov/redmine/projects/larbatch/repository/revisions/develop/entry/scripts/project.py)
 
 # Project.py job submission syntax
