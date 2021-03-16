@@ -1,3 +1,5 @@
+# Overview
+
 Project.py is a python script that acts as an interface to the Fermilab batch system. In order to submit an array of jobs with project.py, you need:
 1. An xml file, where all the job parameters are specified
 1. The project.py syntax to submit the jobs and get diagnostic information upon completion
