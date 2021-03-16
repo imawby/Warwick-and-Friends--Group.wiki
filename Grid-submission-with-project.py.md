@@ -10,6 +10,8 @@ These aspects are dealt with in the next sections.
 
 # Xml file structure
 
+Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide), and the full list of options is in the [header of the script](https://cdcvs.fnal.gov/redmine/projects/larbatch/repository/revisions/develop/entry/scripts/project.py)
+
 # Project.py job submission syntax
 
 # The Jobsub client syntax
