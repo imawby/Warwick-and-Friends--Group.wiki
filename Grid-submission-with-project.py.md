@@ -39,7 +39,7 @@ And then setup a dunetpc release in the usual way, e.g.:
 
 A [user guide](https://cdcvs.fnal.gov/redmine/projects/project-py/wiki/Project-py_guide) exists to convert project.py xml files to POMS campaign files.
 
-# Useful links
+# List of useful links
 [project.py overview, submission options and xml file structure](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide)
 
 [Understanding the different storage volumes at Fermilab](https://cdcvs.fnal.gov/redmine/projects/fife/wiki/Understanding_storage_volumes)
