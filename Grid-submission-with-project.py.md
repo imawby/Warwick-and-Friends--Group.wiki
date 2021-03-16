@@ -8,6 +8,14 @@ Project.py is a python script that acts as an interface to the Fermilab batch sy
 
 These aspects are dealt with in the next sections.
 
+# Xml file structure
+
+# Project.py job submission syntax
+
+# The Jobsub client syntax
+
+# Moving from project.py to POMS
+
 # Useful links
 [project.py overview, submission options and xml file structure](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide)
 
