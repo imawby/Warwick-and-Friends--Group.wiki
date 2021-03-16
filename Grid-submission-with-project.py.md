@@ -92,6 +92,8 @@ In order to untar all the logs, and get summary diagnostic information, such as 
 
 A [user guide](https://cdcvs.fnal.gov/redmine/projects/project-py/wiki/Project-py_guide) exists to convert project.py xml files to POMS campaign files.
 
+# The batch monitoring website
+
 # List of useful links
 [project.py overview, submission options and xml file structure](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide)
 
