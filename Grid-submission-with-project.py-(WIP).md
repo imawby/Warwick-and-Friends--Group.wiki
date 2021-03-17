@@ -78,11 +78,13 @@ And then setup a dunetpc release in the usual way, e.g.:
 `setup dunetpc v09_17_01 -q e19:prof`
 
 The syntax to submit a job is:
+
 `project.py --xml path/to/xml --stage nameofstage --submit`
 
 Once the jobs have finished running, the output of each, together with a log tarball, is saved in a directory named with the job id number. All the job directories are saved in the output directory specified in the xml file.
 
 In order to untar all the logs, and get summary diagnostic information, such as how many jobs succeeded, printed on screen, you can run the command:
+
 `project.py --xml path/to/xml --stage nameofstage --check`
 
 For a full list of available commands, including how to resubmit failed jobs, refer to the [redmine wiki page](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide).
