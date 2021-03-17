@@ -78,28 +78,54 @@ All stage configuration is included between lines of the form:
 </stage>
 ```
 
-And some options that can be specified in the stage block:
+Below are some options that can be specified in the stage block.
 
 
-`<inputlist>/path/to/input/list</inputlist> `
+A path to the list of input files for this stage of the job (if this is not the first stage, can use the `files.list` that is created in the output directory of the previous stage):
 
-`<initsource>/path/to/init/script</initsource>`
+```
+<inputlist>/path/to/input/list</inputlist>     
+```
+
+A path to an initialisation script where, for example, you can copy over your custom PandoraSettings xml files, or anything else needed for the specific jobs:
+
+```
+<initsource>/path/to/init/script</initsource>
+```
+
+The fcl files to be run by this stage. If more than one is specified, they will be executed in the order in which they appear. Note that this means that you can run the gen, g4, detsim and reco, or any subset of these, in the same stage. This is useful if you don't need the intermediate output, or want to monitor the jobs in a step-wise manner:
 
 ```
 <fcl>/path/to/fcl/file1</fcl>
 <fcl>/path/to/fcl/file2</fcl>
 ```
 
-`<outdir>&path;/&name;_reco</outdir>`
+The directory for the output of this stage. In this directory, a sub-directory will be created for each submitted job, with the ID of the job as its name. In the example below, the aliases defined in the header are used:
 
-`<workdir>&path;/&name;_work_reco</workdir>`
+```
+<outdir>&path;/&name;_reco</outdir>
+```
 
-`<jobsub>--memory=5000 --expected-lifetime=10h --disk=20GB</jobsub>`
+The work directory, accessed interactively at job submission. At the end of the job, it will contain a tar with input files, fcl, scripts etc.:
 
-`<numjobs>10000</numjobs>`
+```
+<workdir>&path;/&name;_work_reco</workdir>
+```
+
+The jobsub options, such as the requested memory in MB, expected lifetime and disk space:
+
+```
+<jobsub>--memory=5000 --expected-lifetime=10h --disk=20GB</jobsub>
+```
+
+The number of jobs to submit for this stage. Note that this element could be specified among the project options, too. Stage options override project options.
+
+```
+<numjobs>10000</numjobs>
+```
 
 
-Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide), and the full list of options is in the [header of the script](https://cdcvs.fnal.gov/redmine/projects/larbatch/repository/revisions/develop/entry/scripts/project.py)
+Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide), and the full list of options is in the [header of the script](https://cdcvs.fnal.gov/redmine/projects/larbatch/repository/revisions/develop/entry/scripts/project.py), or by typing `project.py --help`.
 
 
 
