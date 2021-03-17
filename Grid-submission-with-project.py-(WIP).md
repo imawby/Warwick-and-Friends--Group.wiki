@@ -14,13 +14,13 @@ The xml file structure consists of different sections.
 
 First, a **header** section, of the form:
 ```
-<?xml version="1.0"?>                                  #The xml version. Do not change this line
-<!DOCTYPE project [                                    #The document type. Do not change this line
-<!ENTITY file_type "montecarlo">                       #Aliases, that can be used in the rest of the xml. Define any at your convenience
-<!ENTITY run_type "physics">                           #Aliases
-<!ENTITY release "v09_17_01">                          #Aliases
-<!ENTITY name "projectName">                           #Aliases
-<!ENTITY path "/pnfs/dune/persistent/users/mbrunett">  #Aliases
+<?xml version="1.0"?>                                  <!--The xml version. Do not change this line-->
+<!DOCTYPE project [                                    <!--The document type. Do not change this line-->
+<!ENTITY file_type "montecarlo">                       <!--Aliases, that can be used in the rest of the xml. Define any at your convenience-->
+<!ENTITY run_type "physics">                           <!--Aliases-->
+<!ENTITY release "v09_17_01">                          <!--Aliases-->
+<!ENTITY name "projectName">                           <!--Aliases-->
+<!ENTITY path "/pnfs/dune/persistent/users/mbrunett">  <!--Aliases-->
 ]>
 ```
 The following two lines start and end the project element, and all the project elements need to be specified between them:
@@ -34,21 +34,21 @@ Further project-related parameters to be specified:
 
 ```
 <!-- Group -->
-<group>dune</group>                            #The experiment name
+<group>dune</group>                            <!--The experiment name-->
 <!-- Project size -->
-<numevents>250000</numevents>                  #For a gen job, this is the total nr. of events to be made; else, set to number larger than nr. of files to be processed
+<numevents>250000</numevents>                  <!--For a gen job, this is the total nr. of events to be made; else, set to number larger then nr. of files to be processed-->
 <!-- Operating System -->
-<os>SL7</os>                                   #Comma separated list of allowed batch OS
+<os>SL7</os>                                   <!--Comma separated list of allowed batch OS-->
 <!-- Batch resources -->
-<resource>DEDICATED,OPPORTUNISTIC</resource>   #The jobsub resources
+<resource>DEDICATED,OPPORTUNISTIC</resource>   <!--The jobsub resources-->
 ```
 
 The LArSoft configuration:
 ```
 <!-- Larsoft information -->
 <larsoft>
-  <tag>&release;</tag>                #We are using here the 'release' alias defined in the header!    
-  <qual>e19:prof</qual>               #In this and the above line, we specify the release and qualifiers
+  <tag>&release;</tag>           <!--We are using here the 'release' alias defined in the header!-->  
+  <qual>e19:prof</qual>          <!--In this and the above line, we specify the release and qualifiers-->
 </larsoft>
 ```
 
