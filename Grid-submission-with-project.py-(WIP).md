@@ -39,7 +39,7 @@ Further project-related parameters to be specified:
 <!-- Group -->
 <group>dune</group>                            <!--The experiment name-->
 <!-- Project size -->
-<numevents>250000</numevents>                  <!--For a gen job, this is the total nr. of events to be made; else, set to number larger then nr. of files to be processed-->
+<numevents>250000</numevents>                  <!--For a gen job, this is the total nr. of events to be made; else, set to number larger then nr. of events to be processed-->
 <!-- Operating System -->
 <os>SL7</os>                                   <!--Comma separated list of allowed batch OS-->
 <!-- Batch resources -->
@@ -132,10 +132,23 @@ The number of jobs to submit for this stage. Note that this element could be spe
 <numjobs>10000</numjobs>
 ```
 
+## Using samweb definitions as input
+
+Project.py can make use of samweb. In order to use a samweb definition as input to a specific stage, replace the `<inputlist>/path/to/input/list</inputlist>` line with:
+
+```
+  <inputdef>nameofdefinition</inputdef>
+```
+When running over a samweb definition, the `<numevents>1</numevents>` parameter does not represent anymore the total number of events to process, but the number of events per job. The rest of the options is the same.
+
+Using samweb with project.py is handy, as project.py pre-stages the files to be processed.
+
+
+***
+
 
 Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide), and the full list of options is in the [header of the script](https://cdcvs.fnal.gov/redmine/projects/larbatch/repository/revisions/develop/entry/scripts/project.py), or by typing `project.py --help`.
 
-## Using samweb
 
 # Project.py job submission syntax
 
