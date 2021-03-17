@@ -12,7 +12,8 @@ These aspects are dealt with in the next sections.
 
 The xml file structure consists of different sections.
 
-First, a **header** section, of the form:
+## Header
+The first section of the xml is a **header** of the form:
 ```
 <?xml version="1.0"?>                                  <!--The xml version. Do not change this line-->
 <!DOCTYPE project [                                    <!--The document type. Do not change this line-->
@@ -23,6 +24,8 @@ First, a **header** section, of the form:
 <!ENTITY path "/pnfs/dune/persistent/users/mbrunett">  <!--Aliases-->
 ]>
 ```
+
+## Project block
 The following two lines start and end the project element, and all the project elements need to be specified between them:
 
 ```
@@ -63,7 +66,17 @@ A handy command, to be run inside the directory with your custom dev, can be use
 `make_tarball.sh name.tar`
 
 You can then move/copy it to resilient.
-    
+
+## Stage blocks
+
+A project can consist of different stages, e.g. a generation stage, a g4 stage, a detsim stage and a reco stage.
+However the possibilities are not limited to these four: you can create a stage for any kind of job you need to run.
+All stage configuration is included between lines of the form:
+
+```
+<stage name="gen">
+</stage>
+```
 
 Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide), and the full list of options is in the [header of the script](https://cdcvs.fnal.gov/redmine/projects/larbatch/repository/revisions/develop/entry/scripts/project.py)
 
