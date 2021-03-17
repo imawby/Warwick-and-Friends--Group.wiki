@@ -174,11 +174,33 @@ For a full list of available commands, including how to resubmit failed jobs, re
 
 # The Jobsub client syntax
 
+Once you have successfully submitted your jobs, you can monitor their status using the `jobsub_q` command. In order to have an overview of all of the jobs of a specific user, do:
+
+```
+jobsub_q --user=username
+```
+This will tell you the status of your jobs, e.g. R (running), I (idle) or H (held). There are reasons why your jobs could be held (e.g. if the job exceeds the requested resources). You can get more info about a specific job by doing:
+
+```
+jobsub_q --better-analyze --jobid 8726466.8@jobsub03.fnal.gov
+```
+
+Where `8726466.8@jobsub03.fnal.gov` should be replaced by the full job id you are interested in.
+
+If you wish to kill a specific job, a cluster of your jobs, or all of your jobs, you can use one of the following commands:
+
+```
+jobsub_rm --jobid=3035805.9993@jobsub01.fnal.gov
+jobsub_rm --jobid=3035805.@jobsub01.fnal.gov
+jobsub_rm --user=mbrunett
+```
+More information on each of these commands can be obtained with --help, e.g. `jobsub_q --help`, or on the [redmine wiki](https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/Jobsub_q).
+
+# The batch monitoring website
+
 # Moving from project.py to POMS
 
 A [user guide](https://cdcvs.fnal.gov/redmine/projects/project-py/wiki/Project-py_guide) exists to convert project.py xml files to POMS campaign files.
-
-# The batch monitoring website
 
 # List of useful links
 [Project.py overview, submission options and xml file structure](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide)
