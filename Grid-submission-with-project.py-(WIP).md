@@ -139,7 +139,7 @@ Project.py can make use of samweb. In order to use a samweb definition as input 
 ```
   <inputdef>nameofdefinition</inputdef>
 ```
-When running over a samweb definition, the `<numevents>1</numevents>` parameter does not represent anymore the total number of events to process, but the number of events per job. The rest of the options is the same.
+When running over a samweb definition, the `<numevents>1</numevents>` parameter does not represent anymore the total number of events to process, but the number of events per job. The rest of the options are the same.
 
 Using samweb with project.py is handy, as project.py pre-stages the files to be processed.
 
