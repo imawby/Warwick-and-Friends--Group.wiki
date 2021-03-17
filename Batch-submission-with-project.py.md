@@ -194,7 +194,7 @@ jobsub_rm --jobid=3035805.9993@jobsub01.fnal.gov
 jobsub_rm --jobid=3035805.@jobsub01.fnal.gov
 jobsub_rm --user=mbrunett
 ```
-More information on each of these commands can be obtained with --help, e.g. `jobsub_q --help`, or on the [redmine wiki](https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/Jobsub_q).
+More information on each of these commands can be obtained with --help, e.g. `jobsub_q --help`, or on the [redmine wiki](https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/Using_the_Client).
 
 # The batch monitoring website
 
