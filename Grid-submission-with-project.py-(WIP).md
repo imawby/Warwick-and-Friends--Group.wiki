@@ -82,12 +82,20 @@ And some options that can be specified in the stage block:
 
 
 `<inputlist>/path/to/input/list</inputlist> `
+
 `<initsource>/path/to/init/script</initsource>`
-`<fcl>/path/to/fcl/file1</fcl>`
-`<fcl>/path/to/fcl/file2</fcl>`
+
+```
+<fcl>/path/to/fcl/file1</fcl>
+<fcl>/path/to/fcl/file2</fcl>
+```
+
 `<outdir>&path;/&name;_reco</outdir>`
+
 `<workdir>&path;/&name;_work_reco</workdir>`
+
 `<jobsub>--memory=5000 --expected-lifetime=10h --disk=20GB</jobsub>`
+
 `<numjobs>10000</numjobs>`
 
 
