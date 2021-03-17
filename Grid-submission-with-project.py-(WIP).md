@@ -59,7 +59,7 @@ Alternatively, if you want the jobs to run using a custom version of the softwar
 
 `<local>/pnfs/dune/resilient/users/mbrunett/name.tar</local>` 
 
-Note that in the example above the tarball is stored on _resilient_. Jobs can access this volume quickly - however, it should **not** be used to store the output of jobs, or the logfiles.
+Note that in the example above the tarball is stored on _resilient_. Jobs can access this volume quickly - however, it should **not** be used to store the output of jobs, or the logfiles (a descriptions of the different storage volumes at Fermilab is [here](https://cdcvs.fnal.gov/redmine/projects/fife/wiki/Understanding_storage_volumes)).
 
 A handy command, to be run inside the directory with your custom dev, can be used to make a tarball:
 
