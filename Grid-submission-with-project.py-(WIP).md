@@ -85,6 +85,7 @@ Once the jobs have finished running, the output of each, together with a log tar
 In order to untar all the logs, and get summary diagnostic information, such as how many jobs succeeded, printed on screen, you can run the command:
 `project.py --xml path/to/xml --stage nameofstage --check`
 
+For a full list of available commands, including how to resubmit failed jobs, refer to the [redmine wiki page](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide).
 
 # The Jobsub client syntax
 
