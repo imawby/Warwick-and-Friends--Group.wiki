@@ -47,8 +47,8 @@ The LArSoft configuration:
 ```
 <!-- Larsoft information -->
 <larsoft>
-  <tag>&release;</tag>                                                 #We are using here the 'release' alias defined in the header!    
-  <qual>e19:prof</qual>                                                #In this and the above line, we specify the release and qualifiers
+  <tag>&release;</tag>                          #We are using here the 'release' alias defined in the header!    
+  <qual>e19:prof</qual>                         #In this and the above line, we specify the release and qualifiers
 </larsoft>
 ```
 
