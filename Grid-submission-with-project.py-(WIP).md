@@ -52,7 +52,7 @@ The LArSoft configuration:
 </larsoft>
 ```
 
-Alternatively, if you want the jobs to run using a custom version of the software that you have installed locally, you can make a tarball of it and specify it. The following line should replace the <tag> and <qual> lines in the above _LArSoft information_ block:
+Alternatively, if you want the jobs to run using a custom version of the software that you have installed locally, you can make a tarball of it and specify it in the above block. The following line should replace the <tag> and <qual> lines:
 
 `<local>/pnfs/dune/resilient/users/mbrunett/name.tar</local>` 
 
