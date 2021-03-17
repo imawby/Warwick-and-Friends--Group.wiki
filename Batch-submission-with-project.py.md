@@ -82,7 +82,7 @@ All stage configuration is included between lines of the form:
 Below are some options that can be specified in the stage block.
 
 
-A path to the list of input files for this stage of the job (if this is not the first stage, can use the `files.list` that is created in the output directory of the previous stage):
+A path to the list of input files for this stage of the job (if this is not the first stage, can use the `files.list` that is created in the output directory of the previous stage - or even not specifiy the option at all, in which case the output from the previous stage is pipelined to this stage):
 
 ```
 <inputlist>/path/to/input/list</inputlist>     
