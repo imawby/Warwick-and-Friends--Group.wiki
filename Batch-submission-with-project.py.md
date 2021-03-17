@@ -198,7 +198,7 @@ More information on each of these commands can be obtained with --help, e.g. `jo
 
 # The batch monitoring website
 
-In addition to `jobsub_q`, you cab check the status of your ongoing jobs, and, in addition, the submission history, on the Grafana-based [FIFE Batch Monitoring website](https://fifemon.fnal.gov/monitor/d/000000185/fifemon-home?orgId=1). Note in particular the `user batch history`,  'Job cluster summary', `Why isn't my job running` and `Why are my jobs held?` tabs.
+In addition to `jobsub_q`, you can check the status of your ongoing jobs, and also access the submission history, on the Grafana-based [FIFE Batch Monitoring website](https://fifemon.fnal.gov/monitor/d/000000185/fifemon-home?orgId=1). Note in particular the `user batch history`,  'Job cluster summary', `Why isn't my job running` and `Why are my jobs held?` tabs.
 
 # Moving from project.py to POMS
 
