@@ -7,6 +7,7 @@ Project.py is a python script that acts as an interface to the Fermilab batch sy
 1. Understanding different storage volumes at Fermilab
 
 These aspects are dealt with in the next sections.
+An example xml file (to be adapted according to need) can be found [here](https://github.com/imawby/Warwick-Group/blob/master/ExampleProjectPyRecoAna.xml).
 
 # Xml file structure
 
