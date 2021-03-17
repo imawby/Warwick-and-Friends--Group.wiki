@@ -13,7 +13,7 @@ These aspects are dealt with in the next sections.
 The xml file structure consists of different sections.
 
 ## Header
-The first section of the xml is a **header** of the form:
+The first section of the xml is a header of the form:
 ```
 <?xml version="1.0"?>                                  <!--The xml version. Do not change this line-->
 <!DOCTYPE project [                                    <!--The document type. Do not change this line-->
