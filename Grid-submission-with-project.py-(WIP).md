@@ -120,6 +120,12 @@ The jobsub options, such as the requested memory in MB, expected lifetime and di
 <jobsub>--memory=5000 --expected-lifetime=10h --disk=20GB</jobsub>
 ```
 
+This tag can also be used to specify a singularity container (this is recommended):
+
+```
+<jobsub> -l '+SingularityImage="/cvmfs/singularity.opensciencegrid.org/fermilab/fnal-wn-sl7:latest"' --append_condor_requirements='(TARGET.HAS_SINGULARITY=?=true)' </jobsub>
+```
+
 The number of jobs to submit for this stage. Note that this element could be specified among the project options, too. Stage options override project options.
 
 ```
@@ -129,7 +135,7 @@ The number of jobs to submit for this stage. Note that this element could be spe
 
 Further information is available [here](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide), and the full list of options is in the [header of the script](https://cdcvs.fnal.gov/redmine/projects/larbatch/repository/revisions/develop/entry/scripts/project.py), or by typing `project.py --help`.
 
-
+## Using samweb
 
 # Project.py job submission syntax
 
