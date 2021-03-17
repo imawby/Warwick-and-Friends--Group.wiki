@@ -95,7 +95,7 @@ A [user guide](https://cdcvs.fnal.gov/redmine/projects/project-py/wiki/Project-p
 # The batch monitoring website
 
 # List of useful links
-[project.py overview, submission options and xml file structure](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide)
+[Project.py overview, submission options and xml file structure](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide)
 
 [Understanding the different storage volumes at Fermilab](https://cdcvs.fnal.gov/redmine/projects/fife/wiki/Understanding_storage_volumes)
 
