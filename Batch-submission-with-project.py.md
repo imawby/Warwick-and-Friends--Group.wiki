@@ -174,7 +174,7 @@ For a full list of available commands, including how to resubmit failed jobs, re
 
 # The Jobsub client syntax
 
-Once you have successfully submitted your jobs, you can monitor their status using the `jobsub_q` command. In order to have an overview of all of the jobs of a specific user, do:
+Once you have successfully submitted your jobs, you can monitor their status using the `jobsub_q` command, which wraps the underlying batch system HTCondor commands. In order to have an overview of all of the jobs of a specific user, do:
 
 ```
 jobsub_q --user=username
@@ -197,6 +197,8 @@ jobsub_rm --user=mbrunett
 More information on each of these commands can be obtained with --help, e.g. `jobsub_q --help`, or on the [redmine wiki](https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/Using_the_Client).
 
 # The batch monitoring website
+
+In addition to `jobsub_q`, you cab check the status of your ongoing jobs, and, in addition, the submission history, on the Grafana-based [FIFE Batch Monitoring website](https://fifemon.fnal.gov/monitor/d/000000185/fifemon-home?orgId=1). Note in particular the `user batch history`,  'Job cluster summary', `Why isn't my job running` and `Why are my jobs held?` tabs.
 
 # Moving from project.py to POMS
 
