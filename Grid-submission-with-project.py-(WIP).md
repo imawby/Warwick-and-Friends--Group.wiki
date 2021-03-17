@@ -112,6 +112,8 @@ The work directory, accessed interactively at job submission. At the end of the 
 <workdir>&path;/&name;_work_reco</workdir>
 ```
 
+As output and work directories, the persistent or scratch volumes are recommended. Note that the quota on persistent is limited quota, while on scratch it is not, but the latter has a finite lifetime -  for more information, see [here](https://cdcvs.fnal.gov/redmine/projects/fife/wiki/Understanding_storage_volumes).
+
 The jobsub options, such as the requested memory in MB, expected lifetime and disk space:
 
 ```
