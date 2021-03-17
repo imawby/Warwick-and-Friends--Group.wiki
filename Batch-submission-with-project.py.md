@@ -26,7 +26,7 @@ The first section of the xml is a header of the form:
 ```
 
 ## Project block
-The following two lines start and end the project element, and all the project elements need to be specified between them:
+The following two lines start and end the project element, and all the project sub-elements/configurations need to be specified between them:
 
 ```
 <project name="&name;">
