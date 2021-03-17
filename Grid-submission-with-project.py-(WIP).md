@@ -30,15 +30,17 @@ The following two lines start and end the project element, and all the project e
 </project>
 ```
 
+Further project-related parameters to be specified:
+
 ```
 <!-- Group -->
-<group>dune</group>
+<group>dune</group>                            #The experiment name
 <!-- Project size -->
-<numevents>250000</numevents>
+<numevents>250000</numevents>                  #For a gen job, this is the total nr. of events to be made; else, set to number larger than nr. of files to be processed
 <!-- Operating System -->
-<os>SL7</os>
+<os>SL7</os>                                   #Comma separated list of allowed batch OS
 <!-- Batch resources -->
-<resource>DEDICATED,OPPORTUNISTIC</resource>
+<resource>DEDICATED,OPPORTUNISTIC</resource>   #The jobsub resources
 ```
 
 The LArSoft configuration:
