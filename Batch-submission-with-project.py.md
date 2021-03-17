@@ -93,7 +93,7 @@ A path to an initialisation script where, for example, you can copy over your cu
 <initsource>/path/to/init/script</initsource>
 ```
 
-The fcl files to be run by this stage. If more than one is specified, they will be executed in the order in which they appear. Note that this means that you can run the gen, g4, detsim and reco, or any subset of these, in the same stage. This is useful if you don't need the intermediate output, or want to monitor the jobs in a step-wise manner:
+The fcl files to be run by this stage. If more than one is specified, they will be executed in the order in which they appear. Note that this means that you can run the gen, g4, detsim, reco and analysis, or any subset of these, in the same stage. This is useful if you don't need the intermediate output, or want to monitor the jobs in a step-wise manner:
 
 ```
 <fcl>/path/to/fcl/file1</fcl>
