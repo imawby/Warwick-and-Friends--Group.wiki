@@ -56,9 +56,9 @@ The LArSoft configuration:
 </larsoft>
 ```
 
-Alternatively, if you want the jobs to run using a custom version of the software that you have installed locally, you can make a tarball of it and specify it in the above block. The following line should replace the <tag> and <qual> lines:
+Alternatively, if you want the jobs to run using a custom version of the software that you have installed locally, you can make a tarball of it and specify it in the above block. The following line should replace the _tag_ and _qual_ lines:
 
-`<local>/pnfs/dune/resilient/users/mbrunett/name.tar</local>` 
+`<local>/pnfs/dune/resilient/users/YOURUSERNAME/tarballname.tar</local>` 
 
 Note that in the example above the tarball is stored on _resilient_. Jobs can access this volume quickly - however, it should **not** be used to store the output of jobs, or the logfiles (a description of the different storage volumes at Fermilab is [here](https://cdcvs.fnal.gov/redmine/projects/fife/wiki/Understanding_storage_volumes)).
 
