@@ -11,5 +11,5 @@ hadd /dune/app/users/imawby/cheatCharacterisationTree/ccnutree_nue.root @xrootPa
 ```
 
 Some comments:
-* pnfsToXRootD is a snazzy macro that converts pnfs paths to xrootd paths. For it to work you need to 'kinit' and 'kx509'. In order to get the appropriate addresses you must to pass the global path (starting from /pnfs).
+* pnfsToXRootD is a snazzy macro that converts pnfs paths to xrootd paths. For it to work you need to 'kinit' and 'kx509' and have dunetpc setup. In order to get the appropriate addresses you must to pass the global path (starting from /pnfs).
 * You should direct the output to a non-pnfs area since apparently not doing this is bad
