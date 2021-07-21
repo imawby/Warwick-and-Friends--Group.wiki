@@ -179,6 +179,16 @@ In order to untar all the logs, and get summary diagnostic information, such as 
 
 For a full list of available commands, including how to resubmit failed jobs, refer to the [redmine wiki page](https://cdcvs.fnal.gov/redmine/projects/larbatch/wiki/User_guide).
 
+# Submitting jobs offsite
+
+Perhaps FermiGrid is really busy, or maybe a specific site is broken. To specify where to send your jobs add, for example,  
+
+``
+--site FermiGrid,Lincoln,UConn-HPC,FZU,SURFsara,CERN,WSU-GRID,London_Brunel,CCIN2P3,Colorado,SGrid,BNL,Lancaster,Bristol,CA_Victoria,CIEMAT,JINR_CLOUD,Liverpool,London,London_QMUL,Manchester,NIKHEF,NotreDame,PIC,PuertoRico,RAL
+``
+
+to the submission command. It is very important that there are no spaces in the above list.
+
 # The Jobsub client syntax
 
 Once you have successfully submitted your jobs, you can monitor their status using the `jobsub_q` command, which wraps the underlying batch system HTCondor commands. In order to have an overview of all of the jobs of a specific user, do:
