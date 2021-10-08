@@ -108,4 +108,34 @@ And that's it for configuration. There's quite a lot here, but actually not too 
 
 ## Setting up a POMS campaign
 
-...
+The POMS interface can be accessed [here](https://pomsgpvm01.fnal.gov/poms/index/dune/analysis/), where you'll be able to access, among many other things, the list of campaigns.
+
+![POMS campaigns](https://raw.githubusercontent.com/imawby/Warwick-Group/master/campaigns.png?token=ADTAGR3TNEDAL57HZ32DLWTBNFYV4)
+
+You'll see the relevant campaign highlighted in the Figure above, and also, to the right (not shown in the image) a column for cloning a campaign so that you don't have to start from scratch. If you click on the campaign it will take you to its corresponding stages
+
+![POMS stages](https://raw.githubusercontent.com/imawby/Warwick-Group/master/stages.png?token=ADTAGR3O3S56HRBZ6QMG42LBNFZIS)
+
+Clicking the reco stage here will take you to the campaign stage page from which you are able to run jobs and also edit the stage under the **Actions** box. You can see for the **Job Type** and **Launch/Setup** blocks I've actually just used some generic configurations that Ken Herner set up, these should be fine for most jobs, so they won't be discussed further here.
+
+The interesting part is the Campaign Stage:
+
+![Campaign stage](https://raw.githubusercontent.com/imawby/Warwick-Group/master/the_campaign.png?token=ADTAGR6MP2CNDKVBYJQ3EC3BNF4FM)
+
+via the edit option you will be able to change the parameters listed here, but it's hopefully clear that most of these options are those mentioned in the configuration section above. In particular, when you open up the editor you will be able to access the **Parameter Overrides**:
+
+![Campaign edit](https://raw.githubusercontent.com/imawby/Warwick-Group/master/campaign_edit.png?token=ADTAGR6ITPCBXJQZ62I64LTBNF4RI)
+
+Notice that for the overrides the key begins with `-O` and is followed by the block the setting belongs to from the configuration file (e.g. `global`) and then the particular parameter to override, the value is, of course, simply what you want this parameter to be, rather than that defined in the configuration file. Take care over the requirement for spaces or not between keys and values (avoid spaces where keys end in `=`).
+
+Hopefully you recognise all of the parameters from the global block - note, I don't actually use the tarball related settings in my job, but indicative values are given as a guide. The output directory is within `/pnfs/dune/scratch/` - this is usually where you want your output to go (never `resilient` for example), but remember files in this area do get deleted eventually, so if you want to keep your outputs, be sure to move them to a permanent file store.
+
+A few parameters that may be new to you are
+
+```
+submit.n_files_per_job
+submit.dataset
+job_setup.ifdh_art
+```
+
+As this configuration uses a samweb definition list we need to specify a dataset. Here we use a POMS variable `%(dataset)s` to refer to the Dataset variable that we specify in one of the fields for the stage, as seen in one of the above figures: `chappell_DUNEFD_reco_single` in this case.
