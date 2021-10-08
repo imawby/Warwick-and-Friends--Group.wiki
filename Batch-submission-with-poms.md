@@ -27,3 +27,5 @@ outdir = override_me
 tarname = override_me
 tardir = override_me
 ```
+
+You shouldn't need to touch the values in the **env_pass** block, and most values in the **submit** are similarly standard, handling running on nodes both at Fermilab and off site with the singularity container, and specifying auto release settings for when your jobs hit wall time or memory limits. Things like wall time, memory and auto release settings are things you may want to change. Based on what you know about your job, you may want to edit them here, or you can override them in the usual way (discussed in the campaign creation section) via `submit.<setting>`. Note, in this example we specify 2000MB of memory, 2GB of disk and a 2 hour lifetime, your job may be different. In general, you pick these values to cover 95\% of your jobs, and the remaining 5\% that just take that bit longer or need more memory can be handled by `FERMIHTC_GraceMemory` and `FERMIHTC_GraceLifetime`, which respectively request additional memory (in MB) and additional lifetime (in seconds), here an extra 2000MB and an extra 7200 seconds. You can tweak these values to suit what you think might be required.
