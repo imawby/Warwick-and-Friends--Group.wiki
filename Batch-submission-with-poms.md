@@ -58,3 +58,16 @@ prescript_6 = ifdh cp -D root://fndca1.fnal.gov:1094/pnfs/fnal.gov/usr/dune/pers
 ```
 
 This particular configuration was only setup to read one input file per job, if you want multiple files per job (as you often will), you should set `ifdh_art = True` instead of the current `False`.
+
+The **sam_consumer** block should be fine with the default settings. The **executable** block contains the `lar` command to run (note, with POMS, unlike project.py, you are not restricted only to the `lar` executable).
+
+```
+[executable]
+name  = lar
+arg_1 = -c
+arg_2 = %(fclfile)s
+arg_3 = -n
+arg_4 = 5
+```
+
+You may wish to edit this with more parameters as necessary, and perhaps override some in the campaign, but here we have a standard run of `lar` with a FHiCL file to run based on our global parameter set earlier, and we're running over 5 events. This last point is, of course, one you will ultimately want to change, quite possibly to `-1` to run over all events, but this is a good starting point to **test your job** and check that it works before submitting large numbers of jobs. Always test a new campaign on a small scale first, or Fermigrid people will shout at you when a thousand jobs all fail. In general, it's also a good idea to do small tests of an existing campaign that hasn't been used in a while in case something has changed before running on a large scale.
