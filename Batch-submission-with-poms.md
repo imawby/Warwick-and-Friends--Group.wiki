@@ -29,3 +29,32 @@ tardir = override_me
 ```
 
 You shouldn't need to touch the values in the **env_pass** block, and most values in the **submit** are similarly standard, handling running on nodes both at Fermilab and off site with the singularity container, and specifying auto release settings for when your jobs hit wall time or memory limits. Things like wall time, memory and auto release settings are things you may want to change. Based on what you know about your job, you may want to edit them here, or you can override them in the usual way (discussed in the campaign creation section) via `submit.<setting>`. Note, in this example we specify 2000MB of memory, 2GB of disk and a 2 hour lifetime, your job may be different. In general, you pick these values to cover 95\% of your jobs, and the remaining 5\% that just take that bit longer or need more memory can be handled by `FERMIHTC_GraceMemory` and `FERMIHTC_GraceLifetime`, which respectively request additional memory (in MB) and additional lifetime (in seconds), here an extra 2000MB and an extra 7200 seconds. You can tweak these values to suit what you think might be required.
+
+The next interesting block is **job_setup**. The key potential differences here come from whether or not you are running via tarball or a standard LArSoft stack. The latter is assumed in this case and `source_1` and `setup_1` are set accordingly and need not be touched for running dunetpc:
+
+```
+source_1 = /cvmfs/%(experiment)s.opensciencegrid.org/products/%(experiment)s/setup_%(experiment)s.sh
+setup_1 = %(experiment)stpc %(version)s -q %(quals)s
+```
+
+If you want to run via a tarball you'll want to comment out the lines above and uncomment **one of the lines**
+
+```
+source_1    = ${INPUT_TAR_DIR_LOCAL}/setupMay2021Tutorial-grid.sh
+source_2    = ./may2021tutorial/localProducts_larsoft_%(version)s_e19_prof/setup-grid
+```
+
+of course, these examples are referring to the DUNE computing tutorial example, so you'll need to adjust paths and filenames to match your tarball (the first example if the setup script is inside the tarball, the second example if it isn't). As you may be able to tell from the paths, the script referred to here is essentially the usual local products script your told to run in each new session for your mrb development area, but with some minor modifications to accommodate grid running. See the [DUNE Computing Tutorial](https://dune.github.io/computing-training-202105/12-code-makeover-day3/index.html) for details (in a future version I'll provide a full description).
+
+`multifile` is needed if you are running a single campaign with multiple stages where outputs from one stage need to become inputs to the next, e.g. detsim and reco rather than just reco, otherwise it can be left as False.
+
+The first 4 `prescript` declarations can be left alone. You only actually need the second instance if you want to write pndr files in your job, but it doesn't hurt to have it there even if you don't plan to write pndrs. You should be able to access this file with the existing path, but you may wish to copy this XML file to your own persistent area to have a copy.
+
+The two lines below are unique to this job and represent custom fcl files needed by the example campaign. You can omit/replace/add to these lines as required for your particular job (you could also copy custom Pandora XML files in a similar way). In this case, these fcl files provide the updated fcl settings for writing pndr files and to run reco from the MCC11 detsim files, which use a different geometry to the state of the art DUNE FD simulation/reconstruction chain
+
+```
+prescript_5 = ifdh cp -D root://fndca1.fnal.gov:1094/pnfs/fnal.gov/usr/dune/persistent/users/chappell/run_1x2x6.fcl .
+prescript_6 = ifdh cp -D root://fndca1.fnal.gov:1094/pnfs/fnal.gov/usr/dune/persistent/users/chappell/run_std.fcl .
+```
+
+This particular configuration was only setup to read one input file per job, if you want multiple files per job (as you often will), you should set `ifdh_art = True` instead of the current `False`.
