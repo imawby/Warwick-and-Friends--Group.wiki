@@ -138,4 +138,10 @@ submit.dataset
 job_setup.ifdh_art
 ```
 
-As this configuration uses a samweb definition list we need to specify a dataset. Here we use a POMS variable `%(dataset)s` to refer to the Dataset variable that we specify in one of the fields for the stage, as seen in one of the above figures: `chappell_DUNEFD_reco_single` in this case.
+As this configuration uses a samweb definition list we need to specify a dataset. Here we use a POMS variable `%(dataset)s` to refer to the Dataset variable that we specify in one of the fields for the stage, as seen in one of the above figures: `chappell_DUNEFD_reco_single` in this case, so replace this with a suitable definition for your use case. The number of files per job determines how the various files specified in a definition list should be distributed across separate jobs. In this example, the dataset only has one file, but if it had 100, say, we might want to run 5 files per job to generate 20 output files each with 500 events in them (assuming running over the full 100 events per file).
+
+Finally, `job_setup.ifdh_art` will likely be needed for most jobs, so it should probably be set as it is here.
+
+## Providing an authentication proxy
+
+...
