@@ -71,3 +71,41 @@ arg_4 = 5
 ```
 
 You may wish to edit this with more parameters as necessary, and perhaps override some in the campaign, but here we have a standard run of `lar` with a FHiCL file to run based on our global parameter set earlier, and we're running over 5 events. This last point is, of course, one you will ultimately want to change, quite possibly to `-1` to run over all events, but this is a good starting point to **test your job** and check that it works before submitting large numbers of jobs. Always test a new campaign on a small scale first, or Fermigrid people will shout at you when a thousand jobs all fail. In general, it's also a good idea to do small tests of an existing campaign that hasn't been used in a while in case something has changed before running on a large scale.
+
+The final parts are the **job_output** blocks.
+
+```
+[job_output]
+addoutput = nu_dune10kt_*_reco.root
+rename      = unique
+dest      = %(outdir)s
+declare_metadata = False
+metadata_extractor = json
+add_location = False
+
+[job_output_1]
+addoutput = Pandora_*.pndr
+rename      = unique
+dest      = %(outdir)s
+declare_metadata = False
+metadata_extractor = json
+add_location = False
+
+[job_output_2]
+addoutput = Pandora_Geometry.xml
+#rename      = unique
+dest      = %(outdir)s
+declare_metadata = False
+metadata_extractor = json
+add_location = False
+```
+
+Note, the final four parameters in each block are identical, this is because we want all of our output files to go to the same destination (which we defined in global), and the final three parameters relate to recording output files in samweb - we're not doing this here, and I haven't actually tried this, but hopefully the edits here if you did want to add your files to samweb are fairly straight forward and are probably referenced in the DUNE computing tutorial linked earlier.
+
+In terms of what we do care about, first, note we have three output blocks here to cover the three types of file we want. `lar` can produce a lot of output files, many of which you probably won't care about, so the nice thing here is we can select only those files we want to retain (rather than the awful tarball output you get from project.py). Here we want the output ART reco file, so our first block pattern matches to this via `addoutput = nu_dune10kt_*_reco.root`, i.e. we know what our output files should be named for this campaign, so we pattern match that to say we want this file to be copied to our output directory. Of course, if we are running many jobs, we want to ensure the uniqueness of the output file, so we also add `rename      = unique` to rename this file with some extra tags to make it unique (this might not be necessary depending on how you define output files in the fcl itself). The second block pattern matches to our pndr files - these are called Pandora_Events.pndr by default, so the unique rename is definitely important here. Finally, we have the geometry file. We only need one instance of this file, which is identical for all such runs, so we need not bother with uniqueness here. So, here, if we submitted 20 jobs, we'd end up with 20 ART root files, 20 Pandora pndr files and 1 Pandora geometry file in our output directory. Nice. If we decided we only want the pndrs and not the ART root files, we could just drop the job_output block for the root files.
+
+And that's it for configuration. There's quite a lot here, but actually not too much you need to change.
+
+## Setting up a POMS campaign
+
+...
