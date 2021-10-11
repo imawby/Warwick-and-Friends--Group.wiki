@@ -1,5 +1,3 @@
-# Under construction
-
 There are three key components to running a POMS campaign:
 
 1. Specifying a POMS configuration
