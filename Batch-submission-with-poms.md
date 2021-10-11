@@ -171,4 +171,8 @@ key usage : Digital Signature, Key Enciperment, Data Encipherment
 scp <your username>@dunegpvm01.fnal.gov:<path to certificate> kx509_voms_dune_Analysis_<your username>
 ```
 
-The certificate must have this specific name, or it will not work. Having copied this file locally, we can upload to POMS.
+The certificate must have this specific name, or it will not work. Having copied this file locally, we can upload to POMS. On the left-hand side of the POMS interface you should see a **User Data** section including **Uploaded Files**. If you navigate to Uploaded Files you'll see a page similar to the following:
+
+![Proxy upload](https://raw.githubusercontent.com/imawby/Warwick-Group/master/proxy.png?token=ADTAGR3EZOG7JATDJZLQNPLBNUSAK)
+
+Though you likely won't have any files here the first time you do this. Upload the certificate and you should be good to go. As generated above, the certificate is good for 5 days, so any jobs you execute within that lifetime can use this certificate. Once it expires, delete the proxy from POMS via this page, generate a new proxy as above, and upload that. That's everything!
