@@ -144,4 +144,31 @@ Finally, `job_setup.ifdh_art` will likely be needed for most jobs, so it should 
 
 ## Providing an authentication proxy
 
-...
+In order to run grid jobs the batch system needs to know how to login as you. This is based on your voms-proxy. The steps are quite straight forward; you may already be familiar with generating a voms-proxy, but there are a couple of extra steps required to make your proxy usable by POMS. In the first instance, login to a Fermilab GPVM and get a kerberos ticket via the usual `kinit` command if you haven't already done so.
+
+Now we need to generate the initial voms-proxy, which you can do via the command:
+
+```
+kx509
+```
+
+This will generate a certificate with some default settings. You can see what those default settings are by issuing the command `voms-proxy-info -all`, which will return something like this:
+
+```
+subject   : /DC=org/DC=cilogin/C=US/O=Fermi National Accelerator Laboratory/OU=People/CN=<your name>/CN=UID:<your  id>
+issuer    : /DC=org/DC=cilogin/C=US/O=CILogon Silver CA 1
+identity  : /DC=org/DC=cilogin/C=US/O=CILogon Silver CA 1
+type      : unknown
+strength  : 2048 bits
+path      : /tmp/x509up_u56471
+timeleft  : 167:59:50
+key usage : Digital Signature, Key Enciperment, Data Encipherment
+```
+
+**You can't use this proxy as is**. It has two issues. The first issue is the time until the certificate expires is too long. POMS will only accept certificates with up to 120 hours of lifetime, whereas this is generated with 168 hours. So, we need to update the proxy to address this. For this we can run `voms-proxy-init -noregen -rfc -voms dune:/dune/Role=Analysis -valid 120:00`. Note we've also specified our role, and set the certificate type to be RFC compliant. If you rerun the `voms-proxy-info -all` command you should now see updated information. A few things will have changed and there will likely be some extra lines too, but the key detail is the lifetime remaining should now be a little less than 120 hours. With this updated certificate, we can now address the second problem; its name. We'll want to copy the certificate specified by the `path` in the `voms-proxy-info` command output to some location on our local system, from where we will upload the certificate to POMS. On your local system be sure you have a kerberos ticket and then execute the following command, replacing the two instances of `<your username>` and also `<path to certificate>` with the values appropriate to your case:
+
+```
+scp <your username>@dunegpvm01.fnal.gov:<path to certificate> kx509_voms_dune_Analysis_<your username>
+```
+
+The certificate must have this specific name, or it will not work. Having copied this file locally, we can upload to POMS.
