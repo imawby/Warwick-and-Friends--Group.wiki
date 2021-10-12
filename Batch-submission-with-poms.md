@@ -57,7 +57,7 @@ prescript_6 = ifdh cp -D root://fndca1.fnal.gov:1094/pnfs/fnal.gov/usr/dune/pers
 
 This particular configuration was only setup to read one input file per job, if you want multiple files per job (as you often will), you should set `ifdh_art = True` instead of the current `False`.
 
-The **sam_consumer** block should be fine with the default settings if you are only processing one file per job, otherwise you may wish to alter or override the `sam_consumer.limit` setting to matching the number of files you want in each job. The **executable** block contains the `lar` command to run (note, with POMS, unlike project.py, you are not restricted only to the `lar` executable).
+The **sam_consumer** block should be fine with the default settings if you are only processing one file per job, otherwise you may wish to alter or override the `sam_consumer.limit` setting to match the number of files you want in each job. The **executable** block contains the `lar` command to run (note, with POMS, unlike project.py, you are not restricted only to the `lar` executable).
 
 ```
 [executable]
