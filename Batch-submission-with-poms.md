@@ -108,21 +108,21 @@ And that's it for configuration. There's quite a lot here, but actually not too 
 
 The POMS interface can be accessed [here](https://pomsgpvm01.fnal.gov/poms/index/dune/analysis/), where you'll be able to access, among many other things, the list of campaigns.
 
-![POMS campaigns](https://raw.githubusercontent.com/imawby/Warwick-Group/master/campaigns.png)
+![Campaigns](https://github.com/imawby/Warwick-Group/blob/master/campaigns.png)
 
 You'll see the relevant campaign highlighted in the Figure above, and also, to the right (not shown in the image) a column for cloning a campaign so that you don't have to start from scratch. If you click on the campaign it will take you to its corresponding stages
 
-![POMS stages](https://raw.githubusercontent.com/imawby/Warwick-Group/master/stages.png)
+![POMS stages](https://github.com/imawby/Warwick-Group/blob/master/stages.png)
 
 Clicking the reco stage here will take you to the campaign stage page from which you are able to run jobs and also edit the stage under the **Actions** box. You can see for the **Job Type** and **Launch/Setup** blocks I've actually just used some generic configurations that Ken Herner set up, these should be fine for most jobs, so they won't be discussed further here.
 
 The interesting part is the Campaign Stage:
 
-![Campaign stage](https://raw.githubusercontent.com/imawby/Warwick-Group/master/the_campaign.png)
+![Campaign stage](https://github.com/imawby/Warwick-Group/blob/master/the_campaign.png)
 
 via the edit option you will be able to change the parameters listed here, but it's hopefully clear that most of these options are those mentioned in the configuration section above. In particular, when you open up the editor you will be able to access the **Parameter Overrides**:
 
-![Campaign edit](https://raw.githubusercontent.com/imawby/Warwick-Group/master/campaign_edit.png)
+![Campaign edit](https://github.com/imawby/Warwick-Group/blob/master/campaign_edit.png)
 
 Notice that for the overrides the key begins with `-O` and is followed by the block the setting belongs to from the configuration file (e.g. `global`) and then the particular parameter to override, the value is, of course, simply what you want this parameter to be, rather than that defined in the configuration file. Take care over the requirement for spaces or not between keys and values (avoid spaces where keys end in `=`).
 
