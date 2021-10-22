@@ -46,14 +46,14 @@ of course, these examples are referring to the DUNE computing tutorial example, 
 
 `multifile` is needed if you are running a single campaign with multiple stages where outputs from one stage need to become inputs to the next, e.g. detsim and reco rather than just reco, otherwise it can be left as False.
 
-The first `prescript` declaration can be left alone. You only actually need the second instance if you want to write pndr files in your job, but it doesn't hurt to have it there even if you don't plan to write pndrs. You should be able to access this file with the existing path, but you may wish to copy this XML file to your own persistent area to have a copy. The third and fourth (or more) instances may need updating depending on custom file content and ensure that these files are soft linked (**not copied**) to the node working directory, where the FHICL_FILE_PATH and FW_SEARCH_PATH values specified in the exports above will ensure they can be found.
-
-The two lines below are unique to this job and represent custom fcl files needed by the example campaign. You can omit/replace/add to these lines as required for your particular job (you could also copy custom Pandora XML files in a similar way). In this case, these fcl files provide the updated fcl settings for writing pndr files and to run reco from the MCC11 detsim files, which use a different geometry to the state of the art DUNE FD simulation/reconstruction chain
+The first `prescript` declaration can be left alone. You only actually need the second instance if you want to write pndr files in your job, but it doesn't hurt to have it there even if you don't plan to write pndrs. You should be able to access this file with the existing path, but you may wish to copy this XML file to your own persistent area to have a copy. The third and fourth (or more) instances may need updating depending on custom file content and ensure that these files are soft linked (**not copied**) to the node working directory, where the FHICL_FILE_PATH and FW_SEARCH_PATH values specified in the exports above will ensure they can be found:
 
 ```
-prescript_5 = ifdh cp -D root://fndca1.fnal.gov:1094/pnfs/fnal.gov/usr/dune/persistent/users/chappell/run_1x2x6.fcl .
-prescript_6 = ifdh cp -D root://fndca1.fnal.gov:1094/pnfs/fnal.gov/usr/dune/persistent/users/chappell/run_std.fcl .
+prescript_3 = ln -s ${INPUT_TAR_DIR_LOCAL}/%(fclfile)s .
+prescript_4 = ln -s ${INPUT_TAR_DIR_LOCAL}/run_std.fcl .
 ```
+
+You can omit/replace/add to these lines as required for your particular job (you could also copy custom Pandora XML files in a similar way). In this case, these fcl files provide the updated fcl settings for writing pndr files and to run reco from the MCC11 detsim files, which use a different geometry to the state of the art DUNE FD simulation/reconstruction chain.
 
 This particular configuration was only setup to read one input file per job, if you want multiple files per job (as you often will), you should set `ifdh_art = True` instead of the current `False`.
 
