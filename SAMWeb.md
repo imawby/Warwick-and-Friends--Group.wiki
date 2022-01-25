@@ -31,6 +31,12 @@ samweb -e dune create-definition <new def name> \
 ```
 samweb prestage-dataset --defname=<def name>
 ```
+
+## Check dataset staging status
+```
+setup fife_utils
+sam_validate_dqtaset --locality --name <def name> --locality=/pnfs/
+```
 ***
 
 # What is SAMWeb?
