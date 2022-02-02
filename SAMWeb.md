@@ -35,7 +35,7 @@ samweb prestage-dataset --defname=<def name>
 ## Check dataset staging status
 ```
 setup fife_utils
-sam_validate_dataset --locality --name <def name> --locality=/pnfs/
+sam_validate_dataset --locality --name <def name> --location=/pnfs/
 ```
 ***
 
