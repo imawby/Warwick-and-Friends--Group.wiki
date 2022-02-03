@@ -137,7 +137,7 @@ via the edit option you will be able to change the parameters listed here, but i
 
 Notice that for the overrides the key begins with `-O` and is followed by the block the setting belongs to from the configuration file (e.g. `global`) and then the particular parameter to override, the value is, of course, simply what you want this parameter to be, rather than that defined in the configuration file. Take care over the requirement for spaces or not between keys and values (avoid spaces where keys end in `=`).
 
-Hopefully you recognise all of the parameters from the global block - note, I don't actually use the tarball related settings in my job, but indicative values are given as a guide. The output directory is within `/pnfs/dune/scratch/` - this is usually where you want your output to go (never `resilient` for example), but remember files in this area do get deleted eventually, so if you want to keep your outputs, be sure to move them to a permanent file store.
+Hopefully you recognise all of the parameters from the global block. The output directory is within `/pnfs/dune/scratch/` - this is usually where you want your output to go (never `resilient` for example), but remember files in this area do get deleted eventually, so if you want to keep your outputs, be sure to move them to a permanent file store.
 
 A few parameters that may be new to you are
 
@@ -147,7 +147,7 @@ submit.dataset
 job_setup.ifdh_art
 ```
 
-As this configuration uses a samweb definition list we need to specify a dataset. Here we use a POMS variable `%(dataset)s` to refer to the Dataset variable that we specify in one of the fields for the stage, as seen in one of the above figures: `chappell_DUNEFD_reco_single` in this case, so replace this with a suitable definition for your use case. The number of files per job determines how the various files specified in a definition list should be distributed across separate jobs. In this example, the dataset only has one file, but if it had 100, say, we might want to run 5 files per job to generate 20 output files each with 500 events in them (assuming running over the full 100 events per file).
+As this configuration uses a samweb definition list we need to specify a dataset. Here we use a POMS variable `%(dataset)s` to refer to the Dataset variable that we specify in one of the fields for the stage, as seen in one of the above figures: `chappell_atmos_train_5` in this case, so replace this with a suitable definition for your use case. The number of files per job determines how the various files specified in a definition list should be distributed across separate jobs. In this example, the dataset only has 5 files, but if it had 100, say, we might want to run 5 files per job to generate 20 output files each with, say, 500 events in them (assuming running over 100 events per file - not actually the case in this dataset, which has 400 events per file).
 
 Finally, `job_setup.ifdh_art` will likely be needed for most jobs, so it should probably be set as it is here.
 
