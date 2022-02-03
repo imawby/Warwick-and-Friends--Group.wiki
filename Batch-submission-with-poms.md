@@ -1,10 +1,32 @@
-There are three key components to running a POMS campaign:
+There are four key components to running a POMS campaign:
 
-1. Specifying a POMS configuration
-2. Setting up a POMS campaign
-3. Providing an authentication proxy
+1. Specifying the setup scripts (if needed)
+2. Specifying a POMS configuration
+3. Setting up a POMS campaign
+4. Providing an authentication proxy
 
 We'll go through each in turn, but will note now that authentication proxies periodically expire, so while any given configuration and campaign should remain stable over time, new proxies will need to be provided periodically.
+
+## Setup scripts
+If you are running with a custom tarball, then you will need to consider a couple of different setup scripts. If you are running with a standard release using no custom code, you probably won't need these files.
+
+For grid jobs using a custom tarball you will need to provide a setup_env.sh file. This file handles details such as setting up the DUNE environment and your custom code, and setting any environment variables. Typically, you can define a setup_env.sh file in your top level mrb directory (the one containing the localProducts, src and build folders) with the following contents, which should cover most use cases:
+
+```
+source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
+source ${INPUT_TAR_DIR_LOCAL}/setup-grid
+mrbslp
+export FW_SEARCH_PATH=.:$FW_SEARCH_PATH
+export FHICL_FILE_PATH=.:$FHICL_FILE_PATH
+```
+
+This is hopefully all pretty familiar. The first line sets up the DUNE experiment environment. The second line may look a little different, this is equivalent to running the setup script in your localProducts folder when running interactively on a DUNE GPVM. The INPUT_TAR_DIR_LOCAL environment variable is defined on the grid node as the location in which your tarball is extracted, assuming you used dropbox (which you should, and is the method used in the example cfg file discussed below). setup-grid is a file that doesn't exist by default, this will be covered below. The third line is the usual post-build linking step, and finally the exports ensure that the current working directory is the first place to look for XML, fhicl files, etc.
+
+The setup-grid script is something you will need to create by copying the standard setup script in the localProducts folder to the top-level mrb directory and then make some changes. Let's say your top-level mrb directory is `/dune/app/users/<you>/work/MyCustomCode`, if you go to the end of the setup script you'll see a block of code setting various MRB environment variables via setenv. You'll also notice a lot of references to your local mrb directory `/dune/app/users/<you>/work/MyCustomCode`, sometimes followed by the src, or localProducts directory. These absolute paths need to change, because the grid nodes won't be able to find them. Essentially you should replace each instance of `/dune/app/users/<you>/work/MyCustomCode` with `${INPUT_TAR_DIR_LOCAL}` to ensure that the grid node knows to look inside your extracted tarball (some of these variables are unlikely to be used, but it makes sense to change all of them). Be sure to reetain the src and localProducts directory references wherever relevant. Now you just need to ensure your tarball has the appropriate structure and everything should work. What is the appropriate structure? Essentially you should ensure that setup_env.sh, setup-grid.sh and any custom fcl or XML files, for example, are in the top-level directory and then make your tarball via
+
+`tar czf my_tar_ball.tar.gz localProducts* setup_env.sh setup-grid.sh *.xml *.fcl`
+
+substituting whatever name you like for the tarball. Don't use the make_tarball.sh helper script, as it doesn't produce the structure POMS expects.
 
 ## POMS configuration file
 Any POMS campaign runs based on the default settings provided in a configuration file which you'll maintain on FNAL systems, most likely somewhere in /dune/app/users/<username>. For the purpose of this guide, there is an example configuration file: [dunefd_hd_reco.cfg](https://github.com/imawby/Warwick-Group/blob/master/dunefd_hd_reco.cfg), which will be used to give an overview of settings, and the things you'll want to change in your own configuration file. Various settings can be overridden when defining the campaign in step 2. We'll gloss over many settings which you shouldn't ever need to touch.
