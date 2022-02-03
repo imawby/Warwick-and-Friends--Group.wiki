@@ -50,32 +50,25 @@ tardir = override_me
 
 You shouldn't need to touch the values in the **env_pass** block, and most values in the **submit** block are similarly standard, handling running on nodes both at Fermilab and off site with the singularity container, and specifying auto release settings for when your jobs hit wall time or memory limits. Things like wall time, memory and auto release settings are things you may want to change. Based on what you know about your job, you may want to edit them here, or you can override them in the usual way (discussed in the campaign creation section) via `submit.<setting>`. Note, in this example we specify 2000MB of memory, 5GB of disk and a 12 hour lifetime, your job may be different. In general, you pick these values to cover 95\% of your jobs, and the remaining 5\% that just take that bit longer or need more memory can be handled by `FERMIHTC_GraceMemory` and `FERMIHTC_GraceLifetime`, which respectively request additional memory (in MB) and additional lifetime (in seconds), here an extra 2000MB and an extra 43200 seconds. You can tweak these values to suit what you think might be required.
 
-The next interesting block is **job_setup**. The key potential differences here come from whether or not you are running via tarball or a standard LArSoft stack. The latter is assumed in this case and `source_1` and `setup_1` are set accordingly and need not be touched for running dunetpc:
+The next interesting block is **job_setup**. The key potential differences here come from whether or not you are running via tarball or a standard LArSoft stack. For a tarball we have
+
+```
+source_1 = ${INPUT_TAR_DIR_LOCAL}/setup_env.sh
+```
+
+This ensures that the `setup_env.sh` script defined earlier is run. Alternatively, if using a standard LArSoft stack, you can instead use:
 
 ```
 source_1 = /cvmfs/%(experiment)s.opensciencegrid.org/products/%(experiment)s/setup_%(experiment)s.sh
-setup_1 = %(experiment)stpc %(version)s -q %(quals)s
+setup_1 = %(experiment)ssw %(version)s -q %(quals)s
+setup_2 = %(experiment)sreco %(version)s -q %(quals)s
 ```
 
-If you want to run via a tarball you'll want to comment out the lines above and uncomment **one of the lines** (suitably updated)
-
-```
-source_1    = ${INPUT_TAR_DIR_LOCAL}/setupMay2021Tutorial-grid.sh
-source_2    = ./may2021tutorial/localProducts_larsoft_%(version)s_e19_prof/setup-grid
-```
-
-of course, these examples are referring to the DUNE computing tutorial example, so you'll need to adjust paths and filenames to match your tarball (the first example if the setup script is inside the tarball, the second example if it isn't). As you may be able to tell from the paths, the script referred to here is essentially the usual local products script your told to run in each new session for your mrb development area, but with some minor modifications to accommodate grid running. See the [DUNE Computing Tutorial](https://dune.github.io/computing-training-202105/12-code-makeover-day3/index.html) for details (in a future version I'll provide a full description).
+which sets up the standard LArSoft stack for the appropriate dunesw/dunereco version. You could also just specify these commands (without all the placeholder variables) in a simple, custom `setup_env.sh` script and just use the method above in all cases.
 
 `multifile` is needed if you are running a single campaign with multiple stages where outputs from one stage need to become inputs to the next, e.g. detsim and reco rather than just reco, otherwise it can be left as False.
 
-The first `prescript` declaration can be left alone. You only actually need the second instance if you want to write pndr files in your job, but it doesn't hurt to have it there even if you don't plan to write pndrs. You should be able to access this file with the existing path, but you may wish to copy this XML file to your own persistent area to have a copy. The third and fourth (or more) instances may need updating depending on custom file content and ensure that these files are soft linked (**not copied**) to the node working directory, where the FHICL_FILE_PATH and FW_SEARCH_PATH values specified in the exports above will ensure they can be found:
-
-```
-prescript_3 = ln -s ${INPUT_TAR_DIR_LOCAL}/%(fclfile)s .
-prescript_4 = ln -s ${INPUT_TAR_DIR_LOCAL}/run_std.fcl .
-```
-
-You can omit/replace/add to these lines as required for your particular job (you could also copy custom Pandora XML files in a similar way). In this case, these fcl files provide the updated fcl settings for writing pndr files and to run reco from the MCC11 detsim files, which use a different geometry to the state of the art DUNE FD simulation/reconstruction chain.
+The first `prescript_1` declaration can be left alone, it simply ensures you're in the expected working directory for the grid node. You can add extra commands here by specifying `prescript_2` etc. 
 
 This particular configuration was only setup to read one input file per job, if you want multiple files per job (as you often will), you should set `ifdh_art = True` instead of the current `False`.
 
@@ -87,42 +80,38 @@ name  = lar
 arg_1 = -c
 arg_2 = %(fclfile)s
 arg_3 = -n
-arg_4 = 5
+arg_4 = 2000
 ```
 
-You may wish to edit this with more parameters as necessary, and perhaps override some in the campaign, but here we have a standard run of `lar` with a FHiCL file to run based on our global parameter set earlier, and we're running over 5 events. This last point is, of course, one you will ultimately want to change, quite possibly to `-1` to run over all events, but this is a good starting point to **test your job** and check that it works before submitting large numbers of jobs. Always test a new campaign on a small scale first, or Fermigrid people will shout at you when a thousand jobs all fail. In general, it's also a good idea to do small tests of an existing campaign that hasn't been used in a while in case something has changed before running on a large scale.
+You may wish to edit this with more parameters as necessary, and perhaps override some in the campaign, but here we have a standard run of `lar` with a FHiCL file to run based on our global parameter set earlier, and we're running over 2000 events (when first testing a job, set this to something small).  This last point is, of course, one you will ultimately want to change, quite possibly to `-1` to run over all events. Always test a new campaign on a small scale first, or Fermigrid people will shout at you when a thousand jobs all fail. In general, it's also a good idea to do small tests of an existing campaign that hasn't been used in a while in case something has changed before running on a large scale.
 
-The final parts are the **job_output** blocks.
+Note also that there is more than one executable block. In this example some post-processing of the output for the `lar` job is required to package up a set of text files into a tarball.
+
+```
+[executable_1]
+name  = tar
+arg_1 = -czf
+arg_2 = VertexSelectionOutputs.tar.gz
+arg_3 = VertexSelection\*.txt
+```
+
+This is unique to this particular campaign, because it is generating feature vectors for vertex BDT training, but it demonstrates the principle that you can run commands other than `lar`, and multiple commands per job. The output from the `lar` step in this stage is a large number of text files called VertexSelection*.txt, so to make them easy to handle post job, they are added to a tarball called VertexSelectionOutputs.tar.gz (for now). Note also the escape `\` for the asterix wildcard.
+
+The final parts are the **job_output** blocks, again, additional blocks can be added `job_output_1` etc.
 
 ```
 [job_output]
-addoutput = nu_dune10kt_*_reco.root
+addoutput = VertexSelectionOutputs.tar.gz
 rename      = unique
-dest      = %(outdir)s
-declare_metadata = False
-metadata_extractor = json
-add_location = False
-
-[job_output_1]
-addoutput = Pandora_*.pndr
-rename      = unique
-dest      = %(outdir)s
-declare_metadata = False
-metadata_extractor = json
-add_location = False
-
-[job_output_2]
-addoutput = Pandora_Geometry.xml
-#rename      = unique
 dest      = %(outdir)s
 declare_metadata = False
 metadata_extractor = json
 add_location = False
 ```
 
-Note, the final four parameters in each block are identical, this is because we want all of our output files to go to the same destination (which we defined in global), and the final three parameters relate to recording output files in samweb - we're not doing this here, and I haven't actually tried this, but hopefully the edits here if you did want to add your files to samweb are fairly straight forward and are probably referenced in the DUNE computing tutorial linked earlier.
+Note, the final four parameters are usually identical in each block, this is because we want all of our output files to go to the same destination (which we defined in global), and the final three parameters relate to recording output files in samweb - we're not doing this here, and I haven't actually tried this, but hopefully the edits here if you did want to add your files to samweb are fairly straight forward and are probably referenced in the DUNE computing tutorial linked earlier.
 
-In terms of what we do care about, first, note we have three output blocks here to cover the three types of file we want. `lar` can produce a lot of output files, many of which you probably won't care about, so the nice thing here is we can select only those files we want to retain (rather than the awful tarball output you get from project.py). Here we want the output ART reco file, so our first block pattern matches to this via `addoutput = nu_dune10kt_*_reco.root`, i.e. we know what our output files should be named for this campaign, so we pattern match that to say we want this file to be copied to our output directory. Of course, if we are running many jobs, we want to ensure the uniqueness of the output file, so we also add `rename      = unique` to rename this file with some extra tags to make it unique (this might not be necessary depending on how you define output files in the fcl itself). The second block pattern matches to our pndr files - these are called Pandora_Events.pndr by default, so the unique rename is definitely important here. Finally, we have the geometry file. We only need one instance of this file, which is identical for all such runs, so we need not bother with uniqueness here. So, here, if we submitted 20 jobs, we'd end up with 20 ART root files, 20 Pandora pndr files and 1 Pandora geometry file in our output directory. Nice. If we decided we only want the pndrs and not the ART root files, we could just drop the job_output block for the root files.
+In terms of what we do care about, first, note we need output blocks for all of the files we want - if you don't specify it here, it won't be copied from the grid node. `lar` can produce a lot of output files, many of which you probably won't care about, so it's nice that we can select only those files we want to retain (rather than the awful tarball output you get from project.py), but use the small scale tests to ensure you aren't missing anything. Each block pattern matches to the `addoutput` specification. Here it's one file, but you can use wildcards here (no escape character needed). Of course, if we are running many jobs, we want to ensure the uniqueness of the output file, so we also add `rename = unique` to rename this file with some extra tags to make it unique (this might not be necessary depending on how you define output files in the fcl itself). So, here, if we submitted 20 jobs, we'd end up with 20 tar.gz files named VertexSelectionOutputs.tar.<unique suffix>.gz.
 
 And that's it for configuration. There's quite a lot here, but actually not too much you need to change.
 
