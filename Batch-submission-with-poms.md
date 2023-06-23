@@ -153,35 +153,52 @@ Finally, `job_setup.ifdh_art` will likely be needed for most jobs, so it should 
 
 ## Providing an authentication proxy
 
-In order to run grid jobs the batch system needs to know how to login as you. This is based on your voms-proxy. The steps are quite straight forward; you may already be familiar with generating a voms-proxy, but there are a couple of extra steps required to make your proxy usable by POMS. In the first instance, login to a Fermilab GPVM and get a kerberos ticket via the usual `kinit` command if you haven't already done so.
 
-Now we need to generate the initial voms-proxy, which you can do via the command:
-
-```
-kx509
-```
-
-This will generate a certificate with some default settings. You can see what those default settings are by issuing the command `voms-proxy-info -all`, which will return something like this:
+In order to run grid jobs the batch system needs to know how to login as you. This is based on your voms-proxy. The steps are quite straight forward; you may already be familiar with generating a voms-proxy, but there are a couple of extra steps required to make your proxy usable by POMS. In the first instance, login to a Fermilab GPVM and run:
 
 ```
-subject   : /DC=org/DC=cilogin/C=US/O=Fermi National Accelerator Laboratory/OU=People/CN=<your name>/CN=UID:<your  id>
-issuer    : /DC=org/DC=cilogin/C=US/O=CILogon Silver CA 1
-identity  : /DC=org/DC=cilogin/C=US/O=CILogon Silver CA 1
-type      : unknown
-strength  : 2048 bits
-path      : /tmp/x509up_u56471
-timeleft  : 167:59:50
-key usage : Digital Signature, Key Enciperment, Data Encipherment
+setup fife_utils
 ```
 
-**You can't use this proxy as is**. It has two issues. The first issue is the time until the certificate expires is too long. POMS will only accept certificates with up to 120 hours of lifetime, whereas this is generated with 168 hours. So, we need to update the proxy to address this. For this we can run `voms-proxy-init -noregen -rfc -voms dune:/dune/Role=Analysis -valid 120:00`. Note we've also specified our role, and set the certificate type to be RFC compliant. If you rerun the `voms-proxy-info -all` command you should now see updated information. A few things will have changed and there will likely be some extra lines too, but the key detail is the lifetime remaining should now be a little less than 120 hours. With this updated certificate, we can now address the second problem; its name. We'll want to copy the certificate specified by the `path` in the `voms-proxy-info` command output to some location on our local system, from where we will upload the certificate to POMS. On your local system be sure you have a kerberos ticket and then execute the following command, replacing the two instances of `<your username>` and also `<path to certificate>` with the values appropriate to your case. **Important: Make sure you scp the file from the dunegpvm that you created the certificate on - the certificate is created in the /tmp directory, which is unique to the gpvm upon which the certificate was generated!**:
+Then simply type
 
 ```
-scp <your username>@dunegpvm01.fnal.gov:<path to certificate> kx509_voms_dune_Analysis_<your username>
+upload_file --experiment=dune --poms_role=analysis --proxy --vaulttoken
 ```
 
-The certificate must have this specific name, or it will not work. Having copied this file locally, we can upload to POMS. On the left-hand side of the POMS interface you should see a **User Data** section including **Uploaded Files**. If you navigate to Uploaded Files you'll see a page similar to the following:
+You should see something like
 
-![Campaign stage](https://github.com/imawby/Warwick-Group/blob/master/proxy.png)
+```
+updating credmon on jobsub01.fnal.gov
+updating credmon on jobsub02.fnal.gov
+updating credmon on jobsub04.fnal.gov
+updating credmon on jobsub05.fnal.gov
+updating credmon on dunegpschedd01.fnal.gov
+updating credmon on dunegpschedd02.fnal.gov
+Fetching options from https://fifebatch.fnal.gov/cigetcertopts.txt
+Checking if /tmp/x509up_u56558 has at least 1.0 hours left
+119.74 hours remaining, enough to reuse
+uploaded: /tmp/vt_dune_Analysis_imawby to POMS server
+uploaded: /tmp/x509up_voms_dune_Analysis_imawby to POMS server
+```
 
-Though you likely won't have any files here the first time you do this. Upload the certificate and you should be good to go. As generated above, the certificate is good for 5 days, so any jobs you execute within that lifetime can use this certificate. Once it expires, delete the proxy from POMS via this page, generate a new proxy as above, and upload that. That's everything!
+You *may* be prompted to do a CILogon authentication and will see something like this instead:
+
+```
+Attempting OIDC authentication with https://htvaultprod.fnal.gov:8200
+
+Complete the authentication at:
+    https://cilogon.org/device/?user_code=ABC-D1E-FGH
+No web open command defined, please copy/paste the above to any web browser
+Waiting for response in web browser
+```
+
+Simply follow the instructions and copy and paste the link into your browser. There is a time limit on it so its best to do it right away. Always choose Fermilab as the identity provider in the menu, even if your home institution is listed. After you hit log on, you’ll get a message saying you approved the access request, and then after a short delay (may be several seconds) you'll see an update in the terminal.
+
+We can check that our certificate has been uploaded to POMS. On the left-hand side of the POMS interface you should see a **User Data** section including **Uploaded Files**. You should now see your certificate, with a name similar to:
+
+```
+x509up_voms_dune_Analysis_imawby
+```
+
+And that's all folks!
