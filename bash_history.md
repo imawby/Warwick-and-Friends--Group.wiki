@@ -7,3 +7,5 @@ You can quickly search through your command history by typing a character or two
 "\e[OB": history-search-forward
 ```
 Just note that once you start cycling through commands, if you decide you just want to get back to a blank command line without executing anything, you'll need to hit `Ctrl-C`.
+
+While at the bash prompt the 'reverse i-search' tool can be invoked by hitting `Ctrl-R`. As you type a partial command in, your command history is fuzzy-search and the most recent match is displayed, continue pressing `Ctrl-R` to cycle through all matches. When a match is displayed press `Enter` to run the command. The 'reverse-i-search' mode can be exited using `Esc` or `Ctrl-C`.
