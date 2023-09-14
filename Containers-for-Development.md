@@ -73,7 +73,7 @@ container (i.e. `/cvmfs/` would become `/cvmfs/`, `/storage/dune` would become
 `/storage/dune`), making the commands a bit shorter.
 
 ```
-singularity shell -B /cvmfs/,/storage/dune,/storage/epp2/phsnjz /cvmfs/singularity.opensciencegrid.org/fermilab/fnal-wn-sl7\:latest/
+apptainer shell -B /cvmfs/,/storage/dune,/storage/epp2/phsnjz /cvmfs/singularity.opensciencegrid.org/fermilab/fnal-wn-sl7\:latest/
 ```
 
 I would recommend playing around, finding which areas you need to get mounted to work
