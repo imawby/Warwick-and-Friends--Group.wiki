@@ -49,7 +49,7 @@ The biggest thing you will likely run into is that the container has its own vir
 file system, separate to the host system. What this means in practice, is that your
 files may not be available by default.
 
-However, you can tell your container to mount folders to your container, effectively
+However, you can tell your container to mount your local folders, effectively
 making them accessible in the container. The default config is setup to mount your home
 folder, and a bunch of other bits like whatever folder you were in when you ran
 `apptainer shell`, and some system folders (`/sys, /proc, /tmp` etc).
