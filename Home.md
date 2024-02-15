@@ -52,3 +52,7 @@ Below are links to descriptions for how to perform certain tasks in git. This is
 [PandoraPFA versioning](https://github.com/imawby/Warwick-Group/wiki/PandoraPFA-versioning)
 
 [Resyncing LArPandora and LArContent with the LArSoft repository](https://github.com/imawby/Warwick-Group/wiki/Resyncing-with-LArSoft)
+
+## Admin
+
+[Checklist for Short-Term Visitors to Fermilab](https://github.com/imawby/Warwick-and-Friends--Group/wiki/Checklist-for-Short%E2%80%90Term-Visitors-to-Fermilab) Aimed primarily at UK-national students; for others it can be a good starting-point.
