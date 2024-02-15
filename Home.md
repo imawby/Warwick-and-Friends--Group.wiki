@@ -55,4 +55,4 @@ Below are links to descriptions for how to perform certain tasks in git. This is
 
 ## Admin
 
-[Checklist for Short-Term Visitors to Fermilab](https://github.com/imawby/Warwick-and-Friends--Group/wiki/Checklist-for-Short%E2%80%90Term-Visitors-to-Fermilab) Aimed primarily at UK-national students; for others it can be a good starting-point.
+[Checklist for Short-Term Visitors to Fermilab](https://github.com/imawby/Warwick-and-Friends--Group/wiki/Checklist-for-Short-Term-Visitors-to-Fermilab) Aimed primarily at UK-national students; for others it can be a good starting-point.
