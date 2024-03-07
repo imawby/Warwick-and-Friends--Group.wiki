@@ -113,7 +113,7 @@ Note, the final four parameters are usually identical in each block, this is bec
 
 In terms of what we do care about, first, note we need output blocks for all of the files we want - if you don't specify it here, it won't be copied from the grid node. `lar` can produce a lot of output files, many of which you probably won't care about, so it's nice that we can select only those files we want to retain (rather than the awful tarball output you get from project.py), but use the small scale tests to ensure you aren't missing anything. Each block pattern matches to the `addoutput` specification. Here it's one file, but you can use wildcards here (no escape character needed). Of course, if we are running many jobs, we want to ensure the uniqueness of the output file, so we also add `rename = unique` to rename this file with some extra tags to make it unique (this might not be necessary depending on how you define output files in the fcl itself). So, here, if we submitted 20 jobs, we'd end up with 20 tar.gz files named VertexSelectionOutputs.tar.<unique suffix>.gz.
 
-# Running over a list of files
+### Running over a list of files
 In [global], define an overridable parameter for the input list, and in order to avoid always running on the first n_events in the list at every job, also define an nskip parameter:
 ```
 inputlist = override_me
