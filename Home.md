@@ -28,6 +28,8 @@ These pages are here to provide useful information on a variety of topics releva
 
 [ProtoDUNE](https://wiki.dunescience.org/wiki/ProtoDUNE-SP_datasets) Where to find information about ProtoDUNE data sets - requires Fermilab service account login
 
+[MetaCat](https://github.com/imawby/Warwick-and-Friends--Group/wiki/Metacat) Dataset queries and modifications.
+
 [SAMWeb](https://github.com/imawby/Warwick-Group/wiki/SAMWeb) File searching/listing, and definitions. 
 
 ## Fermilab
