@@ -55,7 +55,7 @@ USERF tells justIN who you are, while FNALURL specifies the output location for 
 
 # The jobscript
 
-Below is an example jobscript file. More description will follow when I understand every detail better, and once I've tidied this up to make it easier to work with. Most of it doesn't need editing. The key parts are the specification of FCL_FILE, DUNE_VERSION and DUNE_QUALIFIER, which represent the fcl you want to run for the job, and the version of the DUNE software you want to use. There is also some file renaming that takes place near the end
+Below is an example jobscript file (thanks to Leigh, whose script I stole and adapted). More description will follow when I understand every detail better, and once I've tidied this up to make it easier to work with. Most of it doesn't need editing. The key parts are the specification of FCL_FILE, DUNE_VERSION and DUNE_QUALIFIER, which represent the fcl you want to run for the job, and the version of the DUNE software you want to use. There is also some file renaming that takes place near the end
 
 `mv Pandora_Events.pndr Pandora_Events_${fname}.pndr`
 
