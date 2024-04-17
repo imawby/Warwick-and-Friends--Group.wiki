@@ -55,4 +55,74 @@ USERF tells justIN who you are, while FNALURL specifies the output location for 
 
 # The jobscript
 
-...
+Below is an example jobscript file. More description will follow when I understand every detail better, and once I've tidied this up to make it easier to work with. Most of it doesn't need editing. The key parts are the specification of FCL_FILE, DUNE_VERSION and DUNE_QUALIFIER, which represent the fcl you want to run for the job, and the version of the DUNE software you want to use. There is also some file renaming that takes place near the end
+
+`mv Pandora_Events.pndr Pandora_Events_${fname}.pndr`
+
+which will likely change for your job. Further potential updates will include allowing for setup of localProducts if using custom code. Expect this script to be streamlined to make this easier/less error prone in the future.
+
+```
+#!/bin/bash
+# fcl file and DUNE software version/qualifier to be used
+FCL_FILE=${FCL_FILE:-$INPUT_TAR_DIR_LOCAL/pndr.fcl}
+DUNE_VERSION=${DUNE_VERSION:-v09_81_00d02}
+DUNE_QUALIFIER=${DUNE_QUALIFIER:-e26:prof}
+FW_SEARCH_PATH=$INPUT_TAR_DIR_LOCAL:$FW_SEARCH_PATH
+echo $FW_SEARCH_PATH
+
+# number of events to process from the input file
+if [ "$NUM_EVENTS" != "" ] ; then
+ events_option="-n $NUM_EVENTS"
+fi
+
+# First get an unprocessed file from this stage
+did_pfn_rse=`$JUSTIN_PATH/justin-get-file`
+
+if [ "$did_pfn_rse" = "" ] ; then
+  echo "Nothing to process - exit jobscript"
+  exit 0
+fi
+
+# Keep a record of all input DIDs, for pdjson2meta file -> DID mapping
+echo "$did_pfn_rse" | cut -f1 -d' ' >>all-input-dids.txt
+
+# pfn is also needed when creating justin-processed-pfns.txt
+pfn=`echo $did_pfn_rse | cut -f2 -d' '`
+echo "Input PFN = $pfn"
+
+# Setup DUNE environment
+source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
+
+# the xroot lib for streaming non-root files is in testproducts,
+# so add it to the start of the path
+export PRODUCTS=/cvmfs/dune.opensciencegrid.org/products/dune/testproducts:${PRODUCTS}
+setup dunesw "$DUNE_VERSION" -q "$DUNE_QUALIFIER"
+export OMP_NUM_THREADS=${JUSTIN_PROCESSORS}
+
+# Construct outFile from input $pfn
+now=$(date -u +"%Y-%m-%dT_%H%M%SZ")
+Ffname=`echo $pfn | awk -F/ '{print $NF}'`
+fname=`echo $Ffname | awk -F. '{print $1}'`
+
+campaign="justIN.r${JUSTIN_WORKFLOW_ID}s${JUSTIN_STAGE_ID}"
+
+(
+# Do the scary preload stuff in a subshell!
+export LD_PRELOAD=${XROOTD_LIB}/libXrdPosixPreload.so
+echo "$LD_PRELOAD"
+
+lar -c $FCL_FILE $events_option "$pfn" > ${fname}_reco_${now}.log 2>&1
+)
+
+# Subshell exits with exit code of last command
+larExit=$?
+echo "lar exit code $larExit"
+echo "$pfn" > justin-processed-pfns.txt
+mv Pandora_Events.pndr Pandora_Events_${fname}.pndr
+
+ls -lRS
+
+# Create compressed tar file with all log files
+tar zcf `echo "$JUSTIN_JOBSUB_ID.logs.tgz" | sed 's/@/_/g'` *.log
+exit $larExit
+```
