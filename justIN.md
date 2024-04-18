@@ -1,10 +1,10 @@
 justIN manages DUNE workflows on the grid, so you can run jobs at a scale that's not possible/desirable on a GPVM. It can process datasets registered in MetaCat and Rucio, which, at the time of writing, is where all new DUNE productions are going.
 
-There is a justIN tutorial vai the [justIN service](https://justin.dune.hep.ac.uk/docs/tutorials.dune.md) and also an [FD sim/reco tutorial](https://indico.fnal.gov/event/64212/). This page aims to provide a slightly more streamlined set of instructions, but if you want details, follow the tutorials.
+There is a justIN tutorial via the [justIN service](https://justin.dune.hep.ac.uk/docs/tutorials.dune.md) and also an [FD sim/reco tutorial](https://indico.fnal.gov/event/64212/). This page aims to provide a slightly more streamlined set of instructions, but if you want details, follow the tutorials.
 
 # Uploading tokens and proxies to jobsub servers and setting up justIN
 
-You'll need to have run kinit and then you can generated proxies and tokens and upload them to the various jobsub servers. It's recommended to script this somewhere:
+You'll need to have run kinit and then you can generate proxies and tokens and upload them to the various jobsub servers. It's recommended to script this somewhere:
 
 ```
 kx509
