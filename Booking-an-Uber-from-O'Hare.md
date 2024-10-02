@@ -2,8 +2,11 @@
 
 <img width="538" alt="Screenshot 2024-04-08 at 16 01 08" src="https://github.com/imawby/Warwick-and-Friends--Group/assets/56399989/6503f9e7-9127-4b21-81f3-e2c8e4c97fbe">
 
+<img width="538" src="https://github.com/user-attachments/assets/9b83c713-813a-459b-9f79-d0ca9d4bf1cd">
 
 # Step-by-step guide:
+
+
 
 1. These are the O'Hare terminals (the pin shows T2). From London Heathrow, you'll land at T5. I think if you travel with a connection in Ireland, you may land at T2 or T3? **You can only get an Uber from T2 (maybe also T1?)**
 <img width="869" alt="Screenshot 2024-04-08 at 16 03 36" src="https://github.com/imawby/Warwick-and-Friends--Group/assets/56399989/d268e65e-e394-4822-9291-3655b3909ba0">
