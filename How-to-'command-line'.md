@@ -73,6 +73,12 @@ Okay with all this moving it can be hard to work out where we are. The command `
 /home/lar/imawby/commandLineTutorial/anotherDirectory
 ```
 
+# Modifiers
+
+* You can make a new directory with `mkdir <name_of_directory>`
+
+* You can remove a file 
+
 # Command line keyboard shortcuts
 
 'Boooo, I can't use my mouse so it takes me ages to move around on the command line'. No fear! There's lots of keyboard shortcuts that make your like easier. 
@@ -84,17 +90,26 @@ Okay with all this moving it can be hard to work out where we are. The command `
 ```
 aROOTMacro.C       aTextFile.txt      anOutputTree.root 
 ```
-* This also reminds me that it's also quicker to start directory/file names with a lower case letter - then you don't have to faff around with your shift key.
+
+## Making your life easier
+
+* It's quicker to start directory/file names with a lower case letter - then you don't have to faff around with your shift key.
+
+* When on the command line you can hit the up arrow key to see previous commands that you ran (i.e. loop through your bash history). These will be shown in chronological order. You can print the entirety of your bash history with the command `history`.
+
+* You can add [these lines](https://github.com/imawby/Warwick-and-Friends--Group/wiki/bash_history) to your `~/.inputrc` file to allow you to modify the up arrow bash history search such that it only shows commands that begin with the characters you've already typed on your command line.
 
 ## Moving around the command line
 
 These overlap with the keyboard shortcuts in emacs (the best text editor)
 
-* Ctrl-A will take you to the start of the line
+* Ctrl-a will take you to the start of the line
 
-# scroll click
+* Ctrl-e will take you to the end of the line
 
-#
+* Esc-f will jump you forwards an entire word
+
+* Esc-b will jump you backwards an entire word
 
 # Modifiers
 
