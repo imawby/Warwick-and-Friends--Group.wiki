@@ -17,8 +17,15 @@ samweb get-metadata <filename>.root                    # View the metadata for a
 ```
 
 ## Copying files to local storage
+Since the introduction of tokens there is now an extra step post ifdhc setup (see above) to allow transfers to pnfs locations (just once in a session):
 ```
-ifdh cp -D <file access URL> .                         # Copy a file to local storage
+export IFDH_TOKEN_ENABLE=0
+export IFDH_PROXY_ENABLE=1
+unset BEARER_TOKEN_FILE
+```
+Then you can use the following command
+```
+ifdh cp -D file_to_copy .                         # Copy a file
 ```
 
 ## Creating a dataset that's a subset of an existing dataset
