@@ -4,9 +4,9 @@ These pages are here to provide useful information on a variety of topics releva
 
 ## RS & DC
 
-[Documents](RS-&-DC/Documents)
+[Documents](RS-&-DC-Documents)
 
-[Workstream 1 Products](RS-&-DC/Products)
+[Workstream 1 Products](RS-&-DC-Products)
 
 ## Pandora
 [How-To](https://github.com/imawby/Warwick-Group/wiki/Pandora-How-To) Guides (very much under construction, feel free to add!) to various useful procedures for getting things done in Pandora:
