@@ -7,13 +7,13 @@
 git add CMakeLists.txt ChangeLog.txt
 git commit -m "Update version and ChangeLog"
 git push origin master
-git checkout -b feature/dummy
+git switch -c dummy
 # Update Pandora repository versions in CMakeLists.txt to specific versions
 git add CMakeLists.txt
 git commit -m "Update dependencies"
 git tag -a vAB-CD-EF -m "vAB-CD-EF"
 git push --tags origin
-git branch -D feature/dummy
+git branch -D dummy
 ```
 
 ***
@@ -76,7 +76,7 @@ You can now commit and push these changes to the remote repository and move on t
 To tag the new version of PandoraPFA, you'll want to create a new branch from your latest commit. It doesn't really matter what you call this branch, because the branch itself **will not be pushed**. For this explanation we'll use:
 
 ```
-git checkout -b feature/dummy
+git switch -c dummy
 ```
 
 Now we need to update the CMakeLists.txt file to reflect specific Pandora repository versions. Where previously all of the Pandora repositories specified origin/master, you should update them to reflect the versions specified in the ChangeLog. For example (again, note the underscores in LArContent):
@@ -110,7 +110,7 @@ git push --tags origin
 and that tag will now be pushed to the remote repo, without the branch, leaving the master branch pointing at the origin/master branches for the other repositories. Finally, if you might continue to make use of this workspace, you can delete the dummy branch:
 
 ```
-git branch -D feature/dummy
+git branch -D dummy
 ```
 
 All done!
