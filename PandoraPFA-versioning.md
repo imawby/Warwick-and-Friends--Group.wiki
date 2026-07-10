@@ -2,6 +2,7 @@
 **Only intended for people that just need a reminder.**
 
 ```
+# Update versions for LArReco, LArPython and LArMachineLearningData
 # On an up-to-date master branch of PandoraPFA
 # Update the PandoraPFA version in CMakeLists.txt and update ChangeLog.txt.
 git add CMakeLists.txt ChangeLog.txt
@@ -38,6 +39,39 @@ set(PANDORA_MONITORING_VERSION "v05-00-00")
 set(LAR_CONTENT_VERSION "v05_02_01")
 set(EIGEN3_VERSION "3.4.0")
 ```
+
+## Prerequisites
+
+Before we actually update PandoraPFA, you want to ensure all other repositories are at there relevant versions. Typically, an update to LArContent is what drives the need for a new tag, and determines what that tag will be. For consistency, you should tag the LArPython, LArMachineLearningData and LArReco repositories in the same way. For LArPython and LArMachineLearningData, it's not uncommon for there to be no new commits on these repositories. That's fine, just add the new tag to the most recent commit. E.g.
+
+```
+git tag -a vAB-CD-EF -m "vAB-CD-EF"
+git push --tags origin
+```
+
+For LArReco, you should update the `CMakeLists.txt` to reflect the LArContent dependency. The relevant lines are of the form:
+
+```
+project(LArReco VERSION 05.02.01 LANGUAGES CXX)
+...
+if (NOT TARGET PandoraPFA::LArContent)
+    find_package(LArContent 05.02.01 REQUIRED)
+endif()
+if(PANDORA_LIBTORCH)
+    find_package(LArDLContent 05.02.01 REQUIRED)
+endif()
+```
+
+Update the version numbers as appropriate, commit the update, tag and push:
+
+```
+git add CMakeLists.txt
+git commit -m "Update for LArContent vXX.YY.ZZ"
+git tag -a vXX-YY-ZZ -m "vXX-YY-ZZ"
+git push --follow-tags origin master
+```
+
+Now you're ready to update PandoraPFA.
 
 ## Updating the master branch
 
