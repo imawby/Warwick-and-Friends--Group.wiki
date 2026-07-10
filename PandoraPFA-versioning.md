@@ -57,10 +57,10 @@ Next add a new section to the ChangeLog.txt to specify the various repository ve
 --------------------------------------------------------------------------------------------------------------------------------------------
 TAG v05-02-01
 --------------------------------------------------------------------------------------------------------------------------------------------
-set(PandoraSDK_version "v05-00-00")
-set(PandoraMonitoring_version "v05-00-00")
-set(LArContent_version "v05_02_01")
-set(LCContent_version "v03-02-00")
+PandoraSDK: v05-00-00
+PandoraMonitoring: v05-00-00
+LArContent: v05_02_01
+LCContent: v03-02-00
 ```
 
 You can now commit and push these changes to the remote repository and move on to the tagging (**remember, this isn't the standard tagging procedure for other repositories**).
@@ -76,11 +76,10 @@ git switch -c dummy
 Now we need to update the CMakeLists.txt file to reflect specific Pandora repository versions. Where previously all of the Pandora repositories specified origin/master, you should update them to reflect the versions specified in the ChangeLog. For example (again, note the underscores in LArContent):
 
 ```
-set(PandoraSDK_version "v05-00-00")
-set(PandoraMonitoring_version "v05-00-00")
-set(LArContent_version "v05_02_01")
-set(LCContent_version "v03-02-00")
-set(Eigen3_version "3.4.0")
+set(PANDORA_SDK_VERSION "v05-00-00")
+set(PANDORA_MONITORING_VERSION "v05-00-00")
+set(LAR_CONTENT_VERSION "v05_02_01")
+set(EIGEN3_VERSION "3.4.0")
 ```
 
 With those changes made, you can commit the changes on this new branch, but **don't push**. Instead, we want to tag this new commit with the appropriate PandoraPFA version, in this case v05-02-01:
