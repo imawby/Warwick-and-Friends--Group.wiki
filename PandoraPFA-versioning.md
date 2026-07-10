@@ -24,21 +24,19 @@ As new versions of the various Pandora repositories are released, the PandoraPFA
 The principle reason for this is that we want the master branch to always reflect the latest version of any relevant Pandora repository, but if a specific version of the metadata repository is requested, then a specific, consistent set of Pandora repository versions should be linked. As a result, the master branch should always retain repository version information in the CMakeLists.txt file of the form
 
 ```
-set(PandoraSDK_version "origin/master")
-set(PandoraMonitoring_version "origin/master")
-set(LArContent_version "origin/master")
-set(LCContent_version "origin/master")
-set(Eigen3_version "3.3.5")
+set(PANDORA_SDK_VERSION "origin/master")
+set(PANDORA_MONITORING_VERSION "origin/master")
+set(LAR_CONTENT_VERSION "origin/master")
+set(EIGEN3_VERSION "3.4.0")
 ```
 
 while a specific tag would have the form (based on PandoraPFA v05-02-00)
 
 ```
-set(PandoraSDK_version "v05-00-00")
-set(PandoraMonitoring_version "v05-00-00")
-set(LArContent_version "v05_02_00")
-set(LCContent_version "v03-02-00")
-set(Eigen3_version "3.4.0")
+set(PANDORA_SDK_VERSION "v05-00-00")
+set(PANDORA_MONITORING_VERSION "v05-00-00")
+set(LAR_CONTENT_VERSION "v05_02_01")
+set(EIGEN3_VERSION "3.4.0")
 ```
 
 ## Updating the master branch
