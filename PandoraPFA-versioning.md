@@ -28,19 +28,17 @@ set(PandoraSDK_version "origin/master")
 set(PandoraMonitoring_version "origin/master")
 set(LArContent_version "origin/master")
 set(LCContent_version "origin/master")
-set(ExampleContent_version "origin/master")
 set(Eigen3_version "3.3.5")
 ```
 
-while a specific tag would have the form (based on PandoraPFA v03-17-01)
+while a specific tag would have the form (based on PandoraPFA v05-02-00)
 
 ```
-set(PandoraSDK_version "v03-04-01")
-set(PandoraMonitoring_version "v03-05-00")
-set(LArContent_version "v03_20_00")
-set(LCContent_version "v03-01-06")
-set(ExampleContent_version "v03-01-00")
-set(Eigen3_version "3.3.5")
+set(PandoraSDK_version "v05-00-00")
+set(PandoraMonitoring_version "v05-00-00")
+set(LArContent_version "v05_02_00")
+set(LCContent_version "v03-02-00")
+set(Eigen3_version "3.4.0")
 ```
 
 ## Updating the master branch
@@ -50,23 +48,19 @@ The following guidance assumes you've checked out the PandoraPFA repository dire
 Now you should edit the CMakeLists.txt file to update the PandoraPFA version to whichever version is deemed appropriate to reflect the changes being introduced:
 
 ```
-set(${PROJECT_NAME}_VERSION_MAJOR 03)
-set(${PROJECT_NAME}_VERSION_MINOR 17)
-set(${PROJECT_NAME}_VERSION_PATCH 00)
+project(PandoraPFA VERSION 05.02.00 LANGUAGES CXX)
 ```
 
 Next add a new section to the ChangeLog.txt to specify the various repository versions that apply to this update (be sure to maintain consistent formatting, and watch the underscores in the LArContent version - it's a LArSoft thing):
 
 ```
 --------------------------------------------------------------------------------------------------------------------------------------------
-TAG v03-17-00
+TAG v05-02-01
 --------------------------------------------------------------------------------------------------------------------------------------------
-PandoraSDK: v03-04-01
-PandoraMonitoring: v03-05-00
-LArContent: v03_20_00
-LCContent: v03-01-06
-ExampleContent: v03-01-00
-
+set(PandoraSDK_version "v05-00-00")
+set(PandoraMonitoring_version "v05-00-00")
+set(LArContent_version "v05_02_01")
+set(LCContent_version "v03-02-00")
 ```
 
 You can now commit and push these changes to the remote repository and move on to the tagging (**remember, this isn't the standard tagging procedure for other repositories**).
@@ -82,17 +76,17 @@ git switch -c dummy
 Now we need to update the CMakeLists.txt file to reflect specific Pandora repository versions. Where previously all of the Pandora repositories specified origin/master, you should update them to reflect the versions specified in the ChangeLog. For example (again, note the underscores in LArContent):
 
 ```
-set(PandoraSDK_version "v03-04-01")
-set(PandoraMonitoring_version "v03-05-00")
-set(LArContent_version "v03_20_00")
-set(LCContent_version "v03-01-06")
-set(ExampleContent_version "v03-01-00")
+set(PandoraSDK_version "v05-00-00")
+set(PandoraMonitoring_version "v05-00-00")
+set(LArContent_version "v05_02_01")
+set(LCContent_version "v03-02-00")
+set(Eigen3_version "3.4.0")
 ```
 
-With those changes made, you can commit the changes on this new branch, but **don't push**. Instead, we want to tag this new commit with the appropriate PandoraPFA version, in this case v03-17-00:
+With those changes made, you can commit the changes on this new branch, but **don't push**. Instead, we want to tag this new commit with the appropriate PandoraPFA version, in this case v05-02-01:
 
 ```
-git tag -a v03-17-00 -m "v03-17-00"
+git tag -a v05-02-01 -m "v05-02-01"
 ```
 
 You can check that the commit is correctly tagged using:
